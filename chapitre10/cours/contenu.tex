@@ -569,17 +569,17 @@ disques ouverts et fermés... ko}
 \end{proof}
 
 \section{Dérivabilité d'une série entière de variable réelle}
+\subsection{Théorèmes}
 
-\danger{Ceci ne s'applique qu'aux séries entières de variable \textbf{réelle} !!}
+\notedanger{Ceci ne s'applique qu'aux séries entières de variable \textbf{réelle} !}
 
 \begin{theoreme}{}{}
     Soit $\sum_{n \geqslant 0} a_n x^n$ une série entière de rayon de convergence $R_a > 0$.
-    Notons \[\fonction{f_a}{]-R_a, R_a[}{\C}{x}{\sum_{n = 0}^{+\infty} a_n x^n}\] alors 
-    $f_a$ est de classe $\mathscr {C}^\infty$ sur $]-R_a, R_a[$ et 
+    Notons : \[\fonction{f_a}{]-R_a, R_a[}{\C}{x}{\sum_{n = 0}^{+\infty} a_n x^n}\]
+    alors $f_a$ est de classe $\mathscr {C}^\infty$ sur $]-R_a, R_a[$ et 
     $\forall k \in \N$, $\forall x \in ]-R_a, R_a[$,
     \[f^{(k)}_a(x) = \sum_{n = k}^{+\infty} n (n - 1) \cdots (n - k + 1) a_n x^{n - k}\]
 \end{theoreme}
-
 
 \begin{remarque}
     Attention, si la puissance sur le $x$ est par exemple $2n$, alors il ne faut pas forcément 
@@ -602,7 +602,7 @@ disques ouverts et fermés... ko}
 
 \begin{corollaire}{}{}
     Soit $\sum_{n \geqslant 0} a_n x^n$ une série entière de rayon de convergence $R_a > 0$ 
-    et \[\fonction{f_a}{]-R_a, R_a[}{\C}{x}{\sum_{n = 0}^{+\infty} a_n x^n}\] sa somme. 
+    et : \[\fonction{f_a}{]-R_a, R_a[}{\C}{x}{\sum_{n = 0}^{+\infty} a_n x^n}\] sa somme. 
 
     Alors $\forall n \in \N, \, a_n = \frac{f_a^{(n)}(0)}{n!}$ donc 
     $\forall x \in ]-R_a, R_a[$, 
@@ -616,8 +616,8 @@ disques ouverts et fermés... ko}
 \begin{corollaire}{}{}
     Soient $\sum_{n \geqslant 0} a_n x^n$ et $\sum_{n \geqslant 0} b_n x^n$ deux séries entières
     de rayon de convergence respectifs $R_a$ et $R_b$ non nuls. S'il existe $\alpha > 0$ tel que 
-    $\alpha \leqslant \min(R_a, R_b)$ et 
-    \[\forall x \in ]0, \alpha[, \, \sum_{n = 0}^{+\infty} a_n x^n = \sum_{n = 0}^{+\infty} b_n x^n\]
+    $\alpha \leqslant \min(R_a, R_b)$ et :
+    \[\forall x \in [0, \alpha[, \, \sum_{n = 0}^{+\infty} a_n x^n = \sum_{n = 0}^{+\infty} b_n x^n\]
     alors $\forall n \in \N, \, a_n = b_n$.
 \end{corollaire}
 
@@ -633,9 +633,22 @@ disques ouverts et fermés... ko}
 
 \subsection{Application à la recherche de solutions d'équations différentielles}
 
+\uline{\textbf{Méthode :}}
+\begin{enumerate}
+    \item Une bonne idée pour trouver une solution est de la chercher comme somme d'une série entière de rayon de convergence $R > 0$.
+    \item Analyse : on suppose que la fonction est développable en série entière de rayon strictement positif.
+    \begin{enumerate}
+        \item On calcule les dérivées de la fonction et on remplace dans l'équation.
+        \item On simplifie, on fait des changement d'indices pour avoir $x^n$ dans toutes les sommes.
+        \item On regroupe les sommes et on fait apparaitre une somme nulle (car $R > 0$).
+        \item On en déduit les $a_n$.
+    \end{enumerate}
+    \item Synthèse : on prend les $a_n$ comme on l'a fait dans l'analyse, on vérifie que le rayon de convergence est strictement positif et on dit que par les calculs de l'analyse la fonction trouvée est solution.
+\end{enumerate}
+
 \begin{exemple}
-    On cherche une solution à l'équa diff $x y'' + 3 y' + x^3 y = 0$ équa diff linéaire homogène 
-    du second ordre à coefs non constants polynomiaux. 
+    On cherche une solution à l'équation différentielle $x y'' + 3 y' + x^3 y = 0$ équation différentielle linéaire homogène 
+    du second ordre à coefficients non constants polynomiaux. 
 
     On cherche une solution somme d'une série entière $\displaystyle y(x) = \sum_{n = 0}^{+\infty} a_n x^n$
     de rayon de convergence $R > 0$.
@@ -643,20 +656,20 @@ disques ouverts et fermés... ko}
     Soit $y $ une telle série entière. Sa somme est de classe $\mathscr {C}^\infty$ et 
     $\displaystyle \forall x \in ]-R, R[$, 
     
-    $\displaystyle y'(x) = \sum_{n = 1}^{+\infty} n a_n x^{n - 1}$ et
-    $\displaystyle y''(x) = \sum_{n = 2}^{+\infty} n (n - 1) a_n x^{n - 2}$.
-    Donc 
-    \begin{align}
+    \[\displaystyle y'(x) = \sum_{n = 1}^{+\infty} n a_n x^{n - 1} ~ \text{et} ~
+    \displaystyle y''(x) = \sum_{n = 2}^{+\infty} n (n - 1) a_n x^{n - 2}\]
+    Donc :
+    \begin{align*}
         G(x) & = xy''(x) + 3y'(x) + x^3y(x) \\
         & = \sum_{n = 2 }^{+ \infty   } n (n - 1) a_n x^{n - 1} + 3 \sum_{n = 1}^{+\infty} n a_n x^{n - 1} + \sum_{n = 0}^{+\infty} a_n x^{n + 3} 
-    \end{align}
+    \end{align*}
 
     Changement d'indices pour avoir partout $x^n$ :
-    \begin{align}
+    \begin{align*}
         G(x) & = \sum_{p = 1}^{+\infty} (p + 1) p a_{p + 1} x^p + 3 \sum_{p = 0}^{+\infty} (p + 1) a_{p + 1} x^p + \sum_{p = 3}^{+\infty} a_{p - 3} x^p \\
         & = 2 a_2 x + 6 a_3 x^2 + 3 a_1 + 6 a_2 x + 9 a_3 x^2 + \sum_{p = 3}^{+\infty} \left( (p + 1) p a_{p + 1} + 3 (p + 1) a_{p + 1} + a_{p - 3} \right) x^p \\
         & = 3 a_1 + 8 a_2 x + 15 a_3 x^2 + \sum_{p = 3}^{+\infty} \left( (p + 1)(p + 3) a_{p + 1} + a_{p - 3} \right) x^p
-    \end{align}
+    \end{align*}
 
     $y$ est solution de l'équa diff si et seulement si $\forall x \in ]-R, R[, \, G(x) = 0$ 
     ssi $\left\{ \begin{matrix}
@@ -672,9 +685,9 @@ disques ouverts et fermés... ko}
     Posons $\forall n \in \N, \left\{ 
         \begin{matrix}
             b_n & = a_{4 n } \\
-            c_n & = a_{ 1 + 4n} \\
-            d_n & = a_{2 + 4n} \\
-            e_n & = a_{3 + 4n}
+            c_n & = a_{4n + 1} \\
+            d_n & = a_{4n + 2} \\
+            e_n & = a_{4n + 3}
         \end{matrix}
     \right.$ (obtenus par récurrence) et donc 
     $\forall n \in \N, c_n = d_n = e_n = 0$ et donc $y$ est solution ssi 
@@ -686,14 +699,14 @@ disques ouverts et fermés... ko}
         \end{matrix}
     \right.$
 
-    et donc par récurrence $ b_n = \frac{(-1)^n a_0}{4^n(2n + 1)!}$
+    et donc par récurrence $b_n = \frac{(-1)^n a_0}{4^n(2n + 1)!}$
     
-    Donc $y$ est solution ssi $\forall x \in ]-R, R[, \, y(x) = \sum_{n = 0}^{+\infty} \frac{(-1)^n a_0}{4^n (2n + 1)!} x^{4n}$
+    Donc $y$ est solution ssi $\ds \forall x \in ]-R, R[, \, y(x) = \sum_{n = 0}^{+\infty} \frac{(-1)^n a_0}{4^n (2n + 1)!} x^{4n}$
     avec $a_0 \in \R$. 
 
     Vérifions que cette série entière est de rayon strictement supérieur à 0.
 
-    Soit $\varphi > 0$ et $u_n = \frac{(-1)^n \rho^n}{4^n (2n + 1)!}$.
+    Soit $\rho > 0$ et $u_n = \frac{(-1)^n \rho^n}{4^n (2n + 1)!}$.
 
     \begin{align}
         \left| \frac{u_{n + 1}}{u_n} \right| & = \left| \frac{\rho^{4n + 4}}{4^{n + 1} (2n + 3)!} \times \frac{4^n (2n + 1)!}{\rho^{4n} } \right| \\
@@ -707,37 +720,39 @@ disques ouverts et fermés... ko}
 
 \section{Fonctions développables en série entière}
 
-\begin{definitionnt}{Fonction de variable complexe développable en série entière}{}
+\begin{definition}{Fonction de variable complexe développable en série entière}{}
     Soit $A \subset \C$ et $\fonction{f}{A}{\C}{z}{f(z)}$ et $R > 0$. On dit que $f$ est développable
     en série entière sur le disque ouvert $B(0, R)$ ssi $B(0, R) \subset A$ et il 
-    existe $\sum_{n \geqslant 0 } a_n z^n$ série entière de rayon de convergence au moins $R$ telle que
+    existe $\sum_{n \geqslant 0 } a_n z^n$ série entière de rayon de convergence au moins $R$ telle que :
     \[\forall z \in B(0, R), \, f(z) = \sum_{n = 0}^{+\infty} a_n z^n\]
-\end{definitionnt}
+\end{definition}
 
 \begin{exemple}
-    La fonction exponentielle est développable en série entière sur $\C$ car 
+    La fonction exponentielle est développable en série entière sur $\C$ car :
     \[\forall z \in \C, \, e^z = \sum_{n = 0}^{+\infty} \frac{z^n}{n!}\]
 
     \lvspace $\forall z \in \C$ tel que $|z| < 1$,
     \[\frac 1 {1 - z} = \sum_{n = 0}^{+\infty} z^n\]
 \end{exemple}
 
-\begin{definitionnt}{Fonction de variable réelle développable en série entière}{}
-    Soit $A \subset \R$ et $\fonction{f}{A}{\R}{x}{f(x)}$ et $R > 0$. On dit que $f$ est développable
+\begin{definition}{Fonction de variable réelle développable en série entière}{}
+    Soit $A \subset \R$ et $\fonction{f}{A}{\C}{x}{f(x)}$ et $R > 0$. On dit que $f$ est développable
     en série entière sur l'intervalle ouvert $]-R, R[$ ssi $]-R, R[ \subset A$ et il 
     existe $\sum_{n \geqslant 0 } a_n x^n$ série entière de rayon de convergence au moins $R$ telle que
     \[\forall x \in ]-R, R[, \, f(x) = \sum_{n = 0}^{+\infty} a_n x^n\]
-\end{definitionnt}
+\end{definition}
+
+\marginenote{Remarque (HP)}{On a ici les fonctions développables en $0$, les fonctions développables partout sont dites \emph{holomorphes} ou \emph{analytiques}.}
 
 \begin{proposition}{}{}
     Soit $f$ développable en série entière sur $] - R, R[$ alors $f$ est de classe
-    $\mathscr {C}^\infty$ sur $]-R, R[$ et 
+    $\mathscr {C}^\infty$ sur $]-R, R[$ et :
     \[\forall x \in ]-R, R[, 
     f(x) = \sum_{n = 0}^{+\infty} \frac{f^{(n)}(0)}{n!} x^n\]
 \end{proposition}
 
 \begin{proof}
-    III 1)
+    Voir section 10.3.1.
 \end{proof}
 
 \begin{remarque}
@@ -757,9 +772,9 @@ disques ouverts et fermés... ko}
 \subsection{Opérations}
 
 \begin{proposition}{Stabilité des fonctions développables en série entière}{}
-    Soient $f, g$ développables en série entière sur $]-R, R[$, $\alpha \in \C$, alors 
-    $f + g$, $\alpha f$, $fg$, $f'$ et $x \mapsto \int_0^x f(t) dt$ le sont aussi. 
-
+    Soient $f, g$ développables en série entière sur $]-R, R[$, $\alpha \in \C$, alors :
+    \[f + g, ~ \alpha f, ~ fg, ~ f' ~ \text{et} ~ x \mapsto \int_0^x f(t) \dt\]
+    le sont aussi. 
 \end{proposition}
 
 On a alors, en notant $\displaystyle \forall x \in ]-R, R[, \, f(x) = \sum_{n = 0}^{+\infty} a_n x^n$ et
@@ -799,7 +814,7 @@ On a alors, en notant $\displaystyle \forall x \in ]-R, R[, \, f(x) = \sum_{n = 
         \item $\displaystyle \frac 1 {1 - x} = \sum_{n = 0}^{+\infty} x^n$,
         \item $\displaystyle \frac 1 { 1 + x} = \sum_{n = 0}^{+\infty} (-1)^n x^n$,
         \item $\displaystyle \ln(1 - x) = - \sum_{n = 1}^{+\infty} \frac{x^n}{n}$,
-        \item $\displaystyle \ln(1 + x) = \sum_{n = 1}^{+\infty} (-1)^{n - 1} \frac{x^n}{n}$,
+        \item $\displaystyle \ln(1 + x) = \sum_{n = 1}^{+\infty} (-1)^{n + 1} \frac{x^n}{n}$,
         \item $\displaystyle \arctan(x) = \sum_{n = 0}^{+\infty} (-1)^n \frac{x^{2n + 1}}{2n + 1}$
         \item Soit $\alpha \in \R \setminus \N, $
         $\displaystyle (1 + x)^\alpha =  1 + \sum_{n = 1}^{+\infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1)}{n! } x^n$
@@ -828,15 +843,16 @@ On a alors, en notant $\displaystyle \forall x \in ]-R, R[, \, f(x) = \sum_{n = 
     $g(0) = 1 = (1 + 0)^\alpha = f(0)$ où $f(x) = (1 + x)^\alpha$. 
 
     De plus, $f$ est $\mathscr C^1$ et $\forall x \in ]-1, 1[, \, f'(x) = \alpha (1 + x)^{\alpha - 1} = \frac \alpha {1 + x} f(x)$.
+
     Donc $(1 + x) f'(x) = \alpha f(x)$. 
 
-    Or $\forall x \in ]-1, 1[, \, g$ est aussi $\mathscr C^1$ et
+    Or $\forall x \in ]-1, 1[, \, g$ est aussi $\mathscr C^1$ et :
     \[g'(x) = \sum_{n = 1 }^{+ \infty  } \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1) x^{n - 1}}{(n - 1 )! }\] car série entière 
-    Donc 
+    Donc :
     \begin{align*}
-        (1 + x) g'(x) & = \displaystyle \sum_{n = 1 }^{+ \infty   } \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1) x^{n - 1}}{(n - 1)!} + \sum_{n = 1 }^{+ \infty   } \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1) }{(n + 1)!} x^n \\
-        & = \sum_{p = 0 }^{+ \infty    } \frac{\alpha (\alpha - 1) \cdots (\alpha - p)}{p!} x^p + \sum_{n = 1 }^{+ \infty   } \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1)}{(n - 1)!} x^n \\
-        & = \alpha + \sum_{n = 1 }^{+ \infty   } \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1)}{n! } (\alpha - n + n) x^n \\
+        (1 + x) g'(x) & = \displaystyle \sum_{n = 1}^{+\infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1) x^{n - 1}}{(n - 1)!} + \sum_{n = 1}^{+\infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1) }{(n - 1)!} x^n \\
+        & = \sum_{p = 0 }^{+ \infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - p)}{p!} x^p + \sum_{n = 1 }^{+ \infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1)}{(n - 1)!} x^n \\
+        & = \alpha + \sum_{n = 1 }^{+ \infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1)}{n! } (\alpha - n + n) x^n \\
         & = \alpha g(x)
     \end{align*}
 

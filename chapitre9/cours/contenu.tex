@@ -232,7 +232,7 @@ $A \subset E$.
 \end{proposition}
 
 \begin{exemple}
-    $\fonction{f_n}{[0, 1]}{\R} x {x^n}$ on a $f_n \xrightarrow{CS} 0$
+    $\fonction{f_n}{[0, 1[}{\R} x {x^n}$ on a $f_n \xrightarrow{CS} 0$
     car à $x$ fixé, $x^n \to 0$.
 
     Posons $x_n = \sqrt[n]{\frac 1 2}$, on a $x_n \in [0, 1[$ et 
@@ -509,18 +509,19 @@ $A \subset E$.
     \begin{enumerate}
         \item On suppose que $(f_n)$ converge uniformément sur $A$ vers $g$. Alors $g$ est continue sur $A$.
 
-        \item \uline{Variante locale :}
+        \item Variante locale :
          On suppose que $(f_n)$ converge simplement sur $A$ vers $g$ et que pour tout $a \in A$,
         il existe $A'$ ouvert tel que $a \in A', \, A' \subset A$ tel que $(f_n)$ converge uniformément vers $g$ sur $A'$.
         Alors $g$ est continue sur $A$.
 
-        \item \uline{Variante sur $\R$ :}
+        \item Variante sur $\R$ :
         Soit $(f_n)$ une suite de fonctions continues de $\R$ dans $E'$ qui converge simplement vers $g$. 
-        On suppose que pour tout $\alpha > 0, \, f_n$ converge uniformément sur $[-\alpha, \alpha]$ vers $g$.
+        On suppose que pour tout $\alpha > 0, \, (f_n)$ converge uniformément sur $[-\alpha, \alpha]$ vers $g$.
         Alors $g$ est continue sur $\R$.
 
-        \item \uline{Variante sur $\R^+_*$ :} Soit $(f_n)$ suite de fonctions continues de $\R_+^*$ dans $E'$ qui converge simplement vers $g$. 
-        On suppose que pour tout $0<a<b, \, f_n$ converge uniformément sur $[a, b]$ vers $g$.
+        \item Variante sur $\R^+_*$ :
+        Soit $(f_n)$ suite de fonctions continues de $\R_+^*$ dans $E'$ qui converge simplement vers $g$. 
+        On suppose que pour tout $0<a<b, \, (f_n)$ converge uniformément sur $[a, b]$ vers $g$.
         Alors $g$ est continue sur $\R_+^*$.
     \end{enumerate}
     

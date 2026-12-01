@@ -1,13 +1,29 @@
 
 
 \section{Énoncés des Exercices}
+\subsection{Convergence simple}
+
+\begin{exercice}[Exercice 9 Analyse]
+\begin{enumerate}
+    \item Soit $X$ un ensemble, $\left( g_{n}\right)$ une suite de fonctions de $X$ dans $\C$ et $g$ une fonction de $X$ dans $\C$.\\
+    Donner la définition de la convergence uniforme sur $X$ de la suite de fonctions $\left(g_n\right)$ vers la fonction $g$.
+
+    \item On pose $f_{n}(x) =\dfrac{n+2}{n+1}\mathrm{e}^{-n x^{2}} \cos(\sqrt{n}x)$.
+    \begin{enumerate}
+        \item Étudier la convergence simple de la suite de fonctions $\left(f_{n}\right)$.
+        \item La suite de fonctions  $\left(f_{n}\right)$ converge-t-elle uniformément sur $\left[0,+\infty\right[$ ?
+        \item Soit $a>0$. La suite de fonctions $\left(f_{n}\right)$ converge-t-elle uniformément sur $[a,+\infty[$ ?
+        \item La suite de fonctions  $\left(f_{n}\right)$ converge-t-elle uniformément sur $]0,+\infty[$? 
+    \end{enumerate}
+\end{enumerate}
+\end{exercice}
 
 % --- Exercice 1 ---
 \begin{exercice}
-Soit $(f_n)_{n\in\N}$ une suite de fonctions d'un intervalle $I$ de $\R$ dans $\R$ convergeant uniformément sur $I$ vers une fonction $f$.
+Soit $(f_n)$ une suite de fonctions d'un intervalle $I$ de $\R$ dans $\R$ convergeant uniformément sur $I$ vers une fonction $f$.
 On pose :
-$$ \forall x \in I, \quad g_n(x) = \frac{f_n(x)}{1+f_n^2(x)} $$
-Montrer que $(g_n)_{n\in\N}$ converge uniformément sur $I$.
+$$ \forall x \in I, ~ g_n(x) = \frac{f_n(x)}{1+f_n^2(x)} $$
+Montrer que $(g_n)$ converge uniformément sur $I$.
 \end{exercice}
 
 % --- Exercice 2 ---
@@ -18,6 +34,15 @@ Montrer que $(g_n)_{n\in\N}$ converge uniformément sur $I$.
     \textit{Indication : Diviser l'étude en deux temps, sur $[0, 1[$ et $[1, +\infty[$. On déterminera d'abord la limite simple qui est une fonction affine par morceaux.}
 
     \item Montrer la convergence et déterminer la limite de la suite définie par $\ds u_n = \int_0^1 \frac{1}{1+x+\dots+x^n} \dx$. 
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 10 Analyse]
+On pose $f_{n}\left(x\right) =\left(x^{2}+1\right) \dfrac{ne^{x}+xe^{-x}}{n+x}$.
+\begin{enumerate}
+    \item Démontrer que la suite de fonctions $\left(f_{n}\right)$ converge uniformément sur $[0,1]$.
+    \item Calculer
+    $\underset{n\rightarrow +\infty}{\lim}\displaystyle\int_{0}^{1}\left( x^{2}+1\right) \frac{ne^{x}+xe^{-x}}{n+x}\dx$.
 \end{enumerate}
 \end{exercice}
 
@@ -93,8 +118,38 @@ On pose pour $x>0$, $u_n(x) = \frac{\sqrt{x} \ln n}{1+x n^2}$.
 \newpage
 \section{Corrections}
 
-% --- Correction 1 ---
 \begin{correction}{1}
+\begin{enumerate}
+    \item $(g_n)$ converge uniformément vers $g$ sur $X$ si et seulement si $\forall \varepsilon > 0, \exists n_0 \in \N, \forall n \geqslant n_0, \forall x \in X, |g_n(x) - g(x)| < \varepsilon$.
+
+    Ce qui est équivalent à $\forall \varepsilon > 0, \exists n_0 \in \N, \forall n \geqslant n_0, \|g_n - g\|_{\infty} < \varepsilon$.
+
+    \item
+    \begin{enumerate}
+        \item On fixe $x \in \R$.
+
+        Si $x = 0$, $f_n(x) \to 1$.
+
+        Sinon par croissance comparée $f_n(x) \to 0$.
+
+        Donc $f_n \to g : x \mapsto 1 ~ \text{si} ~ x = 0, ~ 0 ~ \text{sinon}$.
+        
+        \item Pour tout $n$, $f_n$ est continue sur $\R$ par opérations sur les fonctions continues.
+        Or $g$ n'est pas continue en $0$ donc $(f_n)$ ne converge pas uniformément sur $[0,+\infty[$.
+
+        \item Soit $\varepsilon > 0$, $\forall x \in [a, +\infty[, |f_n(x)| \leqslant \frac{n+2}{n+1} e^{-nx^2} \leqslant \frac{n+2}{n+1} e^{-na^2} \to 0$.
+
+        Donc $(f_n)$ est uniformément convergente sur $[a, +\infty[$.
+
+        \item Prenons $x_n = \frac 1 {\sqrt{n}}$, $\forall n \in \N, f_n(x_n) = \frac{n+2}{n+1} e^{-1} \cos(1) \to \frac{\cos(1)} e \neq 1$.
+
+        Donc $(f_n)$ ne converge pas uniformément sur $]0,+\infty[$.
+    \end{enumerate}
+\end{enumerate}    
+\end{correction}
+
+% --- Correction 1 ---
+\begin{correction}{2}
 Soit $x \in I$. Puisque $(f_n)$ converge uniformément (CU) vers $f$ sur $I$, elle converge simplement (CS).
 On a donc $f_n(x) \to f(x)$.
 Par continuité de la fonction $t \mapsto \frac{t}{1+t^2}$, on a :
@@ -121,7 +176,7 @@ Conclusion : $(g_n)$ converge uniformément vers $g$ sur $I$.
 \end{correction}
 
 % --- Correction 2 ---
-\begin{correction}{2}
+\begin{correction}{3}
 \begin{enumerate}
     \item 
     Pour $x \in \R^+$, $f_n(x) = \frac{1}{\sum_{k=0}^n x^k} = \frac{1}{\frac{1-x^{n+1}}{1-x}} = \frac{1-x}{1-x^{n+1}}$ (si $x \neq 1$).
@@ -149,8 +204,27 @@ Conclusion : $(g_n)$ converge uniformément vers $g$ sur $I$.
 \end{enumerate}
 \end{correction}
 
+\begin{correction}{4}
+\begin{enumerate}
+    \item
+    Convergence simple : $f_n \to g = (x \mapsto (1 + x^2)e^x)$.
+    
+    On fixe $n \in \N$, $\forall x \in [0,1], |f_n(x) - g(x)| = |(1 + x^2)| \left| \frac{ne^x + xe^{-x} - (n + x)e^x}{n+x}\right| \leqslant 2 \left| \frac 1 n\right| \to 0$
+    indépendamment de $x$ donc $(f_n)$ converge uniformément.
+
+    \item Comme $(f_n)$ converge uniformément sur $[0,1]$ et que les $f_n$ sont continues, on peut échanger limite et intégrale, on a :
+    \begin{align*}
+        \underset{n\rightarrow +\infty}{\lim}\displaystyle\int_{0}^{1}\left( x^{2}+1\right) \frac{ne^{x}+xe^{-x}}{n+x}\dx &= \int_0^1 (1 + x^2) e^x \dx \\
+        &= e - 1 + [x^2e^x]_0^1 - \int_0^1 2xe^x \dx \\
+        &= 2e - 1 - \left([2xe^x]_0^1 - \int_0^1 2e^x\dx\right) \\
+        &= 2e - 3
+    \end{align*}
+    
+\end{enumerate}
+\end{correction}
+
 % --- Correction 3 ---
-\begin{correction}{3}
+\begin{correction}{5}
 Soit $x \in [0, 1]$.
 \begin{itemize}
     \item Si $x = 0$, $f_n(0) = 0$.
@@ -176,7 +250,7 @@ On a $\lim \int \neq \int \lim$. Cela confirme l'absence de convergence uniforme
 \end{correction}
 
 % --- Correction 4 ---
-\begin{correction}{4}
+\begin{correction}{6}
 \begin{enumerate}
     \item Soit $x \in \R^+$. Pour $n$ assez grand ($n>x$), $f_n(x) = \left(1-\frac x n\right)^n = e^{n \ln(1-\frac x n)}$.
 
@@ -203,7 +277,7 @@ On a $\lim \int \neq \int \lim$. Cela confirme l'absence de convergence uniforme
 \end{enumerate}
 \end{correction}
 
-\begin{correction}{5}
+\begin{correction}{7}
 \begin{itemize}
     \item 
     Étude de la convergence simple :
@@ -225,7 +299,7 @@ On a $\lim \int \neq \int \lim$. Cela confirme l'absence de convergence uniforme
 \end{correction}
 
 % --- Correction 6 ---
-\begin{correction}{6}
+\begin{correction}{8}
 \begin{enumerate}
     \item \textbf{Domaine et continuité :}
     La série est $\sum u_n(x)$ avec $u_n(x) = \frac{1}{1+n^2 x^2}$.
@@ -263,7 +337,7 @@ On a $\lim \int \neq \int \lim$. Cela confirme l'absence de convergence uniforme
 \end{correction}
 
 % --- Correction 7 ---
-\begin{correction}{7}
+\begin{correction}{9}
 \begin{enumerate}
     \item \textbf{Convergence :}
     Terme général $v_n(x) = \arctan(x+n) - \arctan n$.
@@ -291,7 +365,7 @@ On a $\lim \int \neq \int \lim$. Cela confirme l'absence de convergence uniforme
 \end{correction}
 
 % --- Correction 8 ---
-\begin{correction}{8}
+\begin{correction}{10}
 \textbf{a) Convergence :}
 Série alternée $u_n(x) = (-1)^{n+1} \ln(1+\frac{1}{nx})$.
 Pour $x$ fixé, $|u_n(x)| \searrow 0$. D'après le CSSA (Critère Spécial des Séries Alternées), la série converge simplement sur $\R^*$.
@@ -313,7 +387,7 @@ Donc $f(x) = \frac{\ln 2}{x} + O(\frac{1}{x^2})$, d'où $f(x) \sim \frac{\ln 2}{
 \end{correction}
 
 % --- Correction 9 ---
-\begin{correction}{9}
+\begin{correction}{11}
 \textbf{1. Convergence simple :}
 Fixons $x > 0$. $u_n(x) = \frac{\sqrt{x} \ln n}{1+x n^2} \sim_{n\to+\infty} \frac{\sqrt{x} \ln n}{x n^2} = \frac{\ln n}{\sqrt{x} n^2}$.
 C'est un $o(1/n^{3/2})$ (par croissance comparée). Série de Riemann convergente.

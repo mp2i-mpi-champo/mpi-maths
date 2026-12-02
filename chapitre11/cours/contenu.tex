@@ -1,4 +1,4 @@
-$\K = \R$ ou $\K = \C$ (ou éventuellement un sous corps de $\C$, et la plupart du temps 
+$\K = \R$ ou $\K = \C$ (ou éventuellement un sous-corps de $\C$, la plupart du temps 
 les résultats restent valables avec $\K$ quelconque). 
 
 Soit $E$ un $\K$-espace vectoriel. 
@@ -16,29 +16,28 @@ Soit $E$ un $\K$-espace vectoriel.
         de scalaires tels que $x = \displaystyle \sum_{j \in J} x_j e_j$.
         En notant pour $i \in I \setminus J$, $x_i = 0$ on a alors une famille de scalaires 
         $(x_i)_{i \in I}$ presque nulle et on autorisera la notation 
-        
         $x = \sum_{i \in I} x_i e_i$ qui 
         est bien une somme finie.
     \end{itemize}
+
+    Dans ce cas tout vecteur de $E$ s'écrit de manière unique comme combinaison linéaire de vecteurs de la base.
+    Les coefficients de cette combinaison linéaire sont appelés les coordonnées de $x$ dans la base.
 \end{definition}
 
 \begin{remarque}
     Avec l'axiome du choix, on peut montrer que tout espace vectoriel possède une base.
 \end{remarque}
 
-\subsection{Exemple 1, \texorpdfstring{$\K[X]$}{K[X]}}
+\subsection{Propriétés dans \texorpdfstring{$\K[X]$}{K[X]}}
 
 \begin{theoreme}{Des degrés étagés}{}
     Toute famille de polynômes non nuls de degrés deux à deux distincts est libre.
 \end{theoreme}
 
-\begin{theoreme}{Des degrés echelonnés}{}
+\begin{theoreme}{Des degrés échelonnés}{}
     Soit $(P_i)_{i \in \N}$ famille de polynômes de $\K[X]$ tels que pour tout $i \in \N$,
-
     $\deg(P_i) = i$. Alors $(P_i)_{i \in \N}$ est une base de $\K[X]$.
 \end{theoreme}
-
-
 
 \begin{exemple}
     Si $a \in \K$, $((X - a)^n)_{n \in \N}$ est une base de $\K[X]$.
@@ -47,62 +46,58 @@ Soit $E$ un $\K$-espace vectoriel.
     car par la formule de Taylor, $\displaystyle P(X) = \sum_{n=0}^{\deg(P)} \frac{P^{(n)}(a)}{n!} (X - a)^n$. 
 \end{exemple}
 
-\subsection{Exemple 2 : \texorpdfstring{$\mathscr M_n(\K)$}{Mn(K)}}
+\subsection{Dans \texorpdfstring{$\mathscr M_n(\K)$}{Mn(K)}}
 
 Les matrices élémentaires $(E_{i,j})_{\substack{1 \leqslant i \leqslant n \\ 1 \leqslant j \leqslant p}}$ 
-définies par : 
-
-\begin{itemize}
-    \item $\forall i_0 \in \ninter 1 n,$
-    \item $\forall j_0 \in \ninter 1 p $ 
-    \item $\forall i \in \ninter 1 n $ 
-    \item $\forall j \in \ninter 1 n$  
-\end{itemize}
-
-$(E_{i_0, j_0})_{i,j} = \delta_i^{i_0} \delta_j^{j_0} = \begin{cases}
+définies par : \\ 
+$\forall i_0 \in \ninter 1 n,
+\forall j_0 \in \ninter 1 p,
+\forall i \in \ninter 1 n, 
+\forall j \in \ninter 1 p,$  
+\[(E_{i_0, j_0})_{i,j} = \delta_i^{i_0} \delta_j^{j_0} = \begin{cases}
     1 & \text{si } (i,j) = (i_0, j_0) \\
     0 & \text{sinon}
-\end{cases}$
+\end{cases}\]
 
 forment une base de $\mathscr M_{n, p}(\K)$. Si $A = (a_{i, j})_{\substack{1 \leqslant i \leqslant n \\ 1 \leqslant j \leqslant p}} \in \mathscr M_{n, p}(\K)$, 
-ses coordonnées dans cette base sont les $a_{i, j}$ et 
-$$A = \sum_{i=1}^n \sum_{j=1}^p a_{i, j} E_{i, j}.$$
+ses coordonnées dans cette base sont les $a_{i, j}$ et :
+\[A = \sum_{i=1}^n \sum_{j=1}^p a_{i, j} E_{i, j}\]
 
+\subsection{Dans l'espace vectoriel des polynômes trigonométriques (LHP)}
 
-\subsection{Exemple 3 : ev des polynômes trigonométriques (LHP)}
-
-On pose $\forall k \in \Z$, $\fonction{e_k}{\R}{\C}{x}{e^{ikx}}$ 
-et $\forall n \in \N^*$, $\fonction{\gamma_n}{\R}{\R}{x}{\cos(nx)}$ 
-
-et 
-$\fonction{s_n}{\R}{\R}{x}{\sin(nx)}$.
-
+On pose $\forall k \in \Z$, $\fonction{e_k}{\R}{\C}{x}{e^{ikx}}$,
+$\forall n \in \N^*$, $\fonction{\gamma_n}{\R}{\R}{x}{\cos(nx)}$ 
+et $\fonction{s_n}{\R}{\R}{x}{\sin(nx)}$.
 
 Notons $\forall N \in \N$, $E_N = \Vect\left( (e_k)_{-N \leqslant k \leqslant N} \right)$ et 
-$E = \bigcup_{N \in \N} E_N = \Vect(e_k)_{k \in \Z}$.
+$\ds E = \bigcup_{N \in \N} E_N = \Vect(e_k)_{k \in \Z}$.
 
 Alors $E$ est appelé espace vectoriel des polynômes trigonométriques, et 
 $E_N$ ceux de degré au plus $N$.
 
-La famille des $(e_k)_{k \in \Z}$ est libre donc $\dim(E_n) = 2N + 1$ 
+\begin{proposition}{}{}
+    La famille des $(e_k)_{k \in \Z}$ est libre donc $\dim(E_n) = 2N + 1$.
+\end{proposition}
 
 \begin{proof}
     Soit $J \subset \Z$ fini et $(\lambda_k)_{k \in J}$ une famille de complexes, et supposons que 
-     $\sum_{j \in J} \lambda_j e_j = 0$. 
+     $\ds \sum_{j \in J} \lambda_j e_j = 0$. 
 
-     Alors $\forall x \in \R$, $\sum_{k \in J} \lambda_k e^{ikx} = 0$ 
-    donc $\sum_{k \in J} \lambda_k (e^{ix}) ^k = 0$.
+     Alors $\ds \forall x \in \R, \sum_{k \in J} \lambda_k e^{ikx} = 0$ 
+    donc $\ds \sum_{k \in J} \lambda_k (e^{ix}) ^k = 0$.
 
-    Donc $P = \sum_{k \in J} \lambda_k X^k$ s'annule sur $\U$, donc a une 
+    Donc $\ds P = \sum_{k \in J} \lambda_k X^k$ s'annule sur $\U$, donc a une 
     infinité de racines et donc $P = 0$, donc pour tout $k \in J$, $\lambda_k = 0$
     d'où la liberté de la famille $(e_k)_{k \in \Z}$.
 \end{proof}
 
+\begin{proposition}{}{}
 Si $f \in E_N$, ses coordonnées dans cette base sont notées $c_k$ ou $c_k(f)$ et 
-$\displaystyle f = \sum_{k=-N}^N c_k(f) e_k$ et appelés coefs de Fourrier exponentiels 
+$\displaystyle f = \sum_{k=-N}^N c_k(f) e_k$ et appelés coefficients de Fourier exponentiels 
 de $f$.
 
-De plus $\forall k \in \Z, \, \frac 1 {2 \pi} \int_{- \pi }^\pi f(x) e^{-ikx} \mathrm{d}x = c_k(f)$.
+De plus $\ds \forall k \in \Z, \, c_k(f) = \frac 1 {2 \pi} \int_{- \pi }^\pi f(x) e^{-ikx} \dx$.
+\end{proposition}
 
 \begin{proof}
     \begin{align}
@@ -110,16 +105,18 @@ De plus $\forall k \in \Z, \, \frac 1 {2 \pi} \int_{- \pi }^\pi f(x) e^{-ikx} \m
         & = \frac 1 {2 \pi} \sum_{j=-N}^N c_j(f) \int_{- \pi }^\pi e^{i(j-k)x} \mathrm{d}x 
     \end{align}
 
-    Or si $j \neq k$, $\int_{- \pi }^\pi e^{i(j-k)x} \mathrm{d}x = \left[ \frac{e^{i(j-k)x}}{i(j-k)} \right]_{- \pi }^\pi = 0$
+    Or si $j \neq k$, $\ds \int_{-\pi}^\pi e^{i(j-k)x} \mathrm{d}x = \left[ \frac{e^{i(j-k)x}}{i(j-k)} \right]_{- \pi }^\pi = 0$.
 \end{proof}
 
+\begin{proposition}{}{}
 La famille formée de $(e_0) \cup (\gamma_n)_{n \in \N} \cup (s_n)_{n \in \N}$ forme une base de $E$ et 
 $\forall N \in \N$ la famille formée de $(e_0) \cup (\gamma_k)_{1 \leqslant k \leqslant N} \cup (s_k)_{1 \leqslant k \leqslant N}$
 forme une base de $E_N$.
+\end{proposition}
 
-De plus, si $\displaystyle f = \sum_{k = -N }^{N } c_k(f) e_k = c_0(f)e_0 + \sum_{k=1}^N a_n(f) \gamma_n + b_n(f) s_n$
+De plus, si $\displaystyle f = \sum_{k = -N }^{N } c_k(f) e_k = c_0(f)e_0 + \sum_{k=1}^N a_n(f) \gamma_n + b_n(f) s_n$.
 
-Les $a_n(f)$ et $b_n(f)$ sont appelés coefs de Fourrier trigonométriques de $f$ et on a 
+Les $a_n(f)$ et $b_n(f)$ sont appelés coefficients de Fourier trigonométriques de $f$ et on a 
 $\forall n \in \N^*$,
 \begin{align}
     a_n(f) & = c_n(f) + c_{-n}(f) \\
@@ -131,28 +128,27 @@ et $\forall k \in \Z$, $c_k(f) = \left\{ \begin{matrix}
     i \frac{a_k(f) + ib_k(f) }{2 } & \text{si } k < 0 \\
 \end{matrix} \right.$
 
-et $\forall n \in \N^*$, $a_n(f) = \frac 1 \pi \int_{- \pi }^\pi f(x) \cos(nx) \mathrm{d}x$ et
-$b_n(f) = \frac 1 \pi \int_{- \pi }^\pi f(x) \sin(nx) \mathrm{d}x$.
+et $\forall n \in \N^*$, $\ds a_n(f) = \frac 1 \pi \int_{-\pi}^\pi f(x) \cos(nx) \dx$ et
+$\ds b_n(f) = \frac 1 \pi \int_{-\pi}^\pi f(x) \sin(nx) \dx$.
 
 \begin{proof}
     Notons $B_n = (e_0) \cup (\gamma_k)_{1 \leqslant k \leqslant N} \cup (s_k)_{1 \leqslant k \leqslant N}$.
 
-    On a par les formules d'Euler $B_N$ famille de $E_N$
+    On a par les formules d'Euler $B_N$ famille de $E_N$.
 
-    Si $f \in E_N$, $f = \sum_{k=-N}^N c_k(f) e_k$ et 
-
-    $\forall x , $
-    \begin{align}
+    Si $\ds f \in E_N, f = \sum_{k=-N}^N c_k(f) e_k$ et 
+    $\forall x,$ 
+    \begin{align*}
             f(x) & = c_0(f) + \sum_{k=1}^N c_k(f) e^{ikx} + c_{-k}(f) e^{-ikx} \\
             & = c_0(f) + \sum_{k=1}^N \left( c_k(f) (\cos(kx) + i \sin(kx)) + c_{-k}(f) (\cos(kx) - i \sin(kx)) \right) \\
             & = c_0(f) + \sum_{k=1}^N \left( (c_k(f) + c_{-k}(f)) \cos(kx) + i (c_k(f) - c_{-k}(f)) \sin(kx) \right)
-    \end{align}
+    \end{align*}
 
     Donc $f \in \Vect (B_N)$ donc $B_N$ est génératrice de $E_N$.
 
     Or $\Card (B_N) = \dim E_N = 2N + 1$ donc $B_N$ base de $E_N$.
 
-    Donc $B = \bigcup_{N \in \N} B_N$ libre et génératrice donc base de $E$.\\
+    Donc $\ds B = \bigcup_{N \in \N} B_N$ libre et génératrice donc base de $E$.\\
     De plus si $f \in E_N$, 
     \begin{align}
         f(x) & = c_0(f) + \sum_{k=1}^N a_n(f) \cos(nx) + b_n(f) \sin(nx) \\
@@ -166,51 +162,47 @@ $b_n(f) = \frac 1 \pi \int_{- \pi }^\pi f(x) \sin(nx) \mathrm{d}x$.
 
 \begin{definition}{Somme de sous espaces vectoriels}{}
     Soient $F_1, \dots, F_p$ des sous-espaces vectoriels de $E$. On définit la somme $S$ de ces sous espaces par : 
-    $S = F_1 + F_2 + \dots + F_p = \sum_{j = 1 }^{p } F_j = \Vect \left( \bigcup_{j=1}^p F_j \right)$.
-
+    $\ds S = F_1 + F_2 + \dots + F_p = \sum_{j = 1}^p F_j = \Vect \left( \bigcup_{j=1}^p F_j \right)$.
     On a alors :
-    \[
-        S = \left\{ y \in E \mid \exists (x_1, \dots, x_p) \in F_1 \times \dots \times F_p, y = \sum_{j=1}^p x_j \right\}
-    \]
-
+    \[S = \left\{ y \in E \mid \exists (x_1, \dots, x_p) \in F_1 \times \dots \times F_p, y = \sum_{j=1}^p x_j \right\}\]
 \end{definition}
 
-\begin{definition}
-    {Somme directe}{}
-    On dit que la somme $S = F_1 + F_2 + \dots + F_p$ est directe et on note 
-    $$S = F_1 \oplus F_2 \oplus \dots \oplus F_p = \bigoplus_{j=1}^p F_j$$
+\begin{definition}{Somme directe}{}
+    On dit que la somme $S = F_1 + F_2 + \dots + F_p$ est directe et on note :
+    \[S = F_1 \oplus F_2 \oplus \dots \oplus F_p = \bigoplus_{j=1}^p F_j\]
     ssi $\forall y \in S, \, \exists ! (u_1, \dots, u_p) \in F_1 \times \dots \times F_p$ tel que 
-    $y = \sum_{j=1}^p u_j$.
+    $\ds y = \sum_{j=1}^p u_j$.
 
-    Cela équivaut à $$\forall (u_1, \dots, u_p) \in F_1 \times \dots \times F_p, \, \sum_{j=1}^p u_j = 0 \implies \forall j \in \ninter 1 p, u_j = 0$$
+    Cela équivaut à :
+    \[\forall (u_1, \dots, u_p) \in F_1 \times \dots \times F_p, \, \sum_{j=1}^p u_j = 0 \implies \forall j \in \ninter 1 p, u_j = 0\]
 \end{definition}
 
 \begin{definition}{Supplémentaire}{}
     On dit que $(F_1, \dots, F_p)$ sont des supplémentaires dans $E$ ssi leur somme 
-    est directe et 
-    $$E = \bigoplus_{j=1}^p F_j.$$
-    
+    est directe et :
+    \[E = \bigoplus_{j=1}^p F_j\]
 \end{definition}
 
 \begin{proposition}{}{}
-    Soient $F$ et $G$ deux sous espaces vectoriels de $E$, alors $$E = F \oplus G \iff
+    Soient $F$ et $G$ deux sous espaces vectoriels de $E$, alors :
+    \[E = F \oplus G \iff
     \begin{cases}
         E = F + G \\
         F \cap G = \{0_E\}
-    \end{cases}$$
+    \end{cases}\]
 \end{proposition}
 
 \begin{exemple}
     $E = \K[X]$ et $A \in \K[X]$ tel que $\deg A \geqslant 1$.
 
-    Notons $n = \deg A - 1 \geqslant 0$, alors $E = AK[X] \oplus \K_{n}[X]$ par division 
+    Notons $n = \deg A - 1 \geqslant 0$, alors $E = A\K[X] \oplus \K_{n}[X]$ par division 
     euclidienne. 
 \end{exemple}
 
 \begin{theoreme}{}{}
     Soient $F_1, \dots, F_p$ des sous espaces vectoriels supplémentaires dans $E$.
-    Alors si $\forall j \in \ninter{1}{p}$ $\displaystyle G_j = \bigoplus_{\substack{k = 1 \\ k \neq j}} F_k$,
-    on a $E = F_i \oplus G_j$. 
+    Alors si $\forall j \in \ninter{1}{p}$, $\displaystyle G_j = \bigoplus_{\substack{k = 1 \\ k \neq j}} F_k$,
+    on a $E = F_j \oplus G_j$. 
 
     Le projecteur $\pi_j$ sur $F_j$ parallèlement à $G_j$ est appelé $j^{\text{eme}}$ projecteur associé à la somme directe. 
 
@@ -219,7 +211,6 @@ $b_n(f) = \frac 1 \pi \int_{- \pi }^\pi f(x) \sin(nx) \mathrm{d}x$.
 
 \begin{proof}
     $\forall x \in E, \, \exists (x_1, \dots, x_p) \in F_1 \times \dots \times F_p$ tel que
-
     $\displaystyle x = \sum_{j=1}^p x_j = x_j + \sum_{\substack{k=1 \\ k \neq j}}^p x_k$.
 
     Donc $E = F_j + G_j$.
@@ -242,7 +233,7 @@ $b_n(f) = \frac 1 \pi \int_{- \pi }^\pi f(x) \sin(nx) \mathrm{d}x$.
     Donc $\pi_j(x) = x_j$ 
 \end{proof}
 
-\subsection{Cas de la dimension finie }
+\subsection{Cas de la dimension finie}
 
 Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$. 
 
@@ -251,7 +242,7 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
     Soit pour tout $j \in \ninter{1}{p}$, $B_j$ une base de $F_j$.
 
     Alors la famille $\displaystyle B = \bigcup_{j=1}^p B_j$ concaténation de ces bases est une base de $E$
-    que l'on appelle \emph{base adaptée} à la somme directe.
+    que l'on appelle \textbf{base adaptée} à la somme directe.
 \end{theoreme}
 
 \begin{theoreme}{}{}
@@ -327,7 +318,7 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
     c'est une base de $S$ donc la somme est directe.
 \end{proof}
 
-\begin{propositionnt}{caractérisation somme directe par props équivalentes}{}
+\begin{proposition}{Caractérisation somme directe par props équivalentes}{}
     Soient $F$ et $G$ deux sous espaces vectoriels de $E$. Alors $2$ des propositions 
     suivantes impliquent toutes les autres : 
     \begin{itemize}
@@ -336,10 +327,10 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
         \item $\dim E = \dim F + \dim G$
         \item $F \cap G = \{0_E\}$
     \end{itemize}
-\end{propositionnt}
+\end{proposition}
 
 \section{Applications linéaires}
-\begin{theorement}{caractérisation application linéaire par image d'une base}{}
+\begin{theoreme}{caractérisation application linéaire par image d'une base}{}
     Soient $E$ et $F$ deux $\K$-espaces vectoriels, et soit $B = (e_i)_{i \in I}$ une base
     de $E$, et $C = (f_i)_{i \in I}$ une famille de vecteurs de $F$ indexée par le même ensemble $I$.
 
@@ -353,7 +344,7 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
         \item $u$ est surjective ssi $C$ est génératrice de $F$
         \item $u$ est bijective ssi $C$ est une base de $F$
     \end{itemize}
-\end{theorement}
+\end{theoreme}
 
 \subsection{Théorème du rang }
 

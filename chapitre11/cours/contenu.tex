@@ -330,7 +330,8 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
 \end{proposition}
 
 \section{Applications linéaires}
-\begin{theoreme}{caractérisation application linéaire par image d'une base}{}
+
+\begin{theoreme}{Caractérisation application linéaire par image d'une base}{}
     Soient $E$ et $F$ deux $\K$-espaces vectoriels, et soit $B = (e_i)_{i \in I}$ une base
     de $E$, et $C = (f_i)_{i \in I}$ une famille de vecteurs de $F$ indexée par le même ensemble $I$.
 
@@ -346,12 +347,12 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
     \end{itemize}
 \end{theoreme}
 
-\subsection{Théorème du rang }
+\subsection{Théorème du rang}
 
 \begin{theoreme}{Du rang, dimension infinie}{}
     Soient $E$ et $F$ deux $\K$-espaces vectoriels de dimension quelconque et $u \in \mathscr L(E, F)$.
-    On suppose qu'il existe $S$ un supplémentaire de $\ker(u)$ dans $E$, c'est-à-dire
-    $E = \ker(u) \oplus S$.
+    On suppose qu'il existe $S$ un supplémentaire de $\Ker(u)$ dans $E$, c'est-à-dire
+    $E = \Ker(u) \oplus S$.
 
     Alors l'application $\fonction{\tilde u}{S}{\im(u)}{x}{u(x)}$ est bien définie et est une 
     application bijective c'est-à-dire un isomorphisme d'espaces vectoriels.
@@ -360,12 +361,12 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
 \begin{proof}
     Soit $x \in S$, alors $u(x) \in \im (u)$ donc $\tilde u$ est bien définie.
 
-    Soient $x, y \in S$, $\alpha \in \K$ et donc 
-    \begin{align}
+    Soient $x, y \in S$, $\alpha \in \K$ et donc :
+    \begin{align*}
         \tilde u (\alpha x + y) & = u(\alpha x + y) \\
         & = \alpha u(x) + u(y) \\
         & = \alpha \tilde u (x) + \tilde u (y)
-    \end{align}
+    \end{align*}
 
     Soit $x \in \ker (\tilde u)$, alors $\tilde u(x) = 0$ donc $u(x) = 0$ 
     donc $x \in \ker (u) $ or $x \in S$ et $S \cap \ker (u) = \{0_E\}$ car 
@@ -384,13 +385,11 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
     et soit $u \in \mathscr L(E, F)$. Alors $\im u $ est de dimension finie appelée 
     rang de $u$ et notée $\rg(u)$ et on a :
     \[
-        \rg(u) + \dim(\ker(u)) = \dim E
+        \rg(u) + \dim(\Ker(u)) = \dim E
     \]
 \end{theoreme}
 
-\idee{
-    Théorème précédent
-}
+\idee{Théorème précédent.}
 
 \begin{proof}
     On applique le théorème précédent. $S$ existe car on est en dimension finie,
@@ -407,8 +406,8 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
 
     De plus l'image réciproque par $f$ de la base canonique de $\K^{n+1}$ est une base de 
     $\K_n[X]$ notée $(L_0, \dots, L_n)$ appelée base des polynômes d'interpolation de Lagrange.
-    Elle vérifie $\forall i, j \in \ninter{0}{n}, \, L_i(\alpha_j) = \delta_{i}^{j}$ et
-    $$L_i = \prod_{\substack{j=0 \\ j \neq i}}^n \frac{X - \alpha_j}{\alpha_i - \alpha_j}$$
+    Elle vérifie $\forall i, j \in \ninter{0}{n}, \, L_i(\alpha_j) = \delta_{i}^{j}$ et :
+    \[L_i = \prod_{\substack{j=0 \\ j \neq i}}^n \frac{X - \alpha_j}{\alpha_i - \alpha_j}\]
 
     Ainsi, pour $\beta_0, \dots, \beta_n \in \K^{n + 1}$, le polynôme $P = \sum_{i=0}^n \beta_i L_i$ est
     l'unique polynôme tel que $\forall i, \, P(\alpha_i) = \beta_i$.

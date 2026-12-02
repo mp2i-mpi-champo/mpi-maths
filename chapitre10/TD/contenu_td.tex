@@ -113,23 +113,28 @@ $$ (x^{2}-x)y''+(x+4)y'-y=0 $$
 
 % --- Exercice 23 ---
 \begin{exercice}
-a) Déterminer les solutions développables en série entière de $4xy''+2y'-y=0$. 
-b) Résoudre cette équation sur $\R^{+*}$ en posant $x=t^{2}$. 
+\begin{enumerate}
+    \item Déterminer les solutions développables en série entière de $4xy''+2y'-y=0$. 
+    \item Résoudre cette équation sur $\R^{+*}$ en posant $x=t^{2}$. 
+\end{enumerate}
 \end{exercice}
 
 % --- Exercice 24 ---
 \begin{exercice}
-1) Montrer qu'il existe un polynôme $P_{n}$ de degré $n+1$ à coefficients positifs tel que $\forall x\in\interoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$, $\tan^{(n)}(x)=P_{n}(\tan x)$. 
-2) Montrer la convergence absolue sur $\interoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ de la série de Taylor de $\tan$ : $\forall x\in\interoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$, $g(x)=\sum_{n=0}^{+ \infty}a_{n}x^{n}$. 
-Trouver une relation de récurrence entre les $(a_{n})_{n\in\N}$. 
-3) En déduire que $\tan$ est développable en série entière sur $\interoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$. 
+\begin{enumerate}
+    \item Montrer qu'il existe un polynôme $P_{n}$ de degré $n+1$ à coefficients positifs tel que $\forall x\in\interoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$, $\tan^{(n)}(x)=P_{n}(\tan x)$. 
+    \item Montrer la convergence absolue sur $\interoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$ de la série de Taylor de $\tan$ : $\forall x\in\interoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$, $\ds g(x)=\sum_{n=0}^{+ \infty}a_{n}x^{n}$. 
+    Trouver une relation de récurrence entre les $(a_{n})$.
+    \item  En déduire que $\tan$ est développable en série entière sur $\interoo{-\frac{\pi}{2}}{\frac{\pi}{2}}$. 
+\end{enumerate}
 \end{exercice}
 
 % --- Exercice 25 ---
 \begin{exercice}
 Soit $\sum a_{n}x^{n}$ une série entière de rayon de convergence égal à 1. 
 On suppose que la série $\sum a_{n}$ est convergente. 
-On note pour tout $n$, $r_{n}=\sum_{k=n}^{+\infty}a_{k}$ et pour tout $x\in\inter{0}{1}$, $R_{n}(x)=\sum_{k=n}^{+\infty}a_{k}x^{k}$. 
+On note pour tout $n$, $\ds r_{n}=\sum_{k=n}^{+\infty}a_{k}$ et pour tout $x\in\inter{0}{1}$, $\ds R_{n}(x)=\sum_{k=n}^{+\infty}a_{k}x^{k}$. 
+
 En remarquant que $a_{n}=r_{n}-r_{n+1}$, montrer qu'alors la série de fonctions $\sum a_{n}x^{n}$ converge uniformément sur $\inter{0}{1}$. 
 Que peut-on en déduire pour la somme de la série entière ? 
 \end{exercice}
@@ -181,6 +186,24 @@ Avec les conditions initiales $f(0)=1$ et $f'(0)=0$, on trouve $A = \frac{2}{3}$
 D'où $f(x) = \frac{e^x}{3} + \frac{2}{3}\exp\left(-\frac{x}{2}\right)\cos\left(\frac{\sqrt{3}}{2}x\right)$. 
 \end{correction}
 
+\begin{correction}{13}
+\begin{enumerate}
+    \item $\| \frac{r^{4n}}{(4n)!}\| \to 0$ donc est bornée pour tout $r$ donc $R = +\infty$.
+    \item DSE par produit de Cauchy.
+    \item Du calcul... ! Cadeau... de Noël !
+    \item $c_0 = c_1 = c_2 = c_3 = 0$ par DL puis récurrence...
+
+    Donc $f = g$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{14}
+Soit $r > 0$. $u_n = b_n r^n$, $u_{2n+1} = 0$ (donc bornée).
+
+$u_{2n} = a_n r^{2n}$ bornée si $r < \sqrt R$.
+Donc $R_b = \sqrt R$.
+\end{correction}
+
 % --- Correction 15 ---
 \begin{correction}{15}
 On a $a_n = \frac{n^3-n^2-n+3}{n!}$. 
@@ -212,6 +235,19 @@ Comme $f(0)=0$, on a $a_0 = 0$, et par récurrence $a_{2n}=0$.
 Pour les coefficients d'indice impair, $a_{2n+1} = \frac{2}{2n+1} a_{2n-1}$, d'où on déduit $a_{2n+1} = \frac{4^n n!}{(2n+1)!}$. 
 
 Donc $\ds \forall x \in \R, f(x) = \sum_{n=0}^{+\infty} \frac{4^n n!}{(2n+1)!} x^n$.
+\end{correction}
+
+\begin{correction}{17}
+$\sum a_n$ converge donc la série entière est de rayon $R_a \geqslant 1$.    
+
+$\forall n \in \N, 0 \leqslant b_n \leqslant b_0$ par récurrence.
+Donc $R_b \leqslant 1$ car $\sum b_0 x^n$ est de rayon 1.
+
+$|z| < 1$, $(1 - f(z))g(z) = g(z) - f(z)g(z) = b_0 > 0$.
+
+Donc $g(z) = \frac{b_0}{1 - f(z)}$.
+
+Par le théorème radial d'Abel $f(x) \limit x 1 +\infty$, donc $g(x) \limit x 1 +\infty$ si $\sum b_n$ convergait on aurait $g(x) \to \sum b_n$, absurde.
 \end{correction}
 
 % --- Correction 18 ---
@@ -257,7 +293,7 @@ Développements en série entière :
 % --- Correction 21 ---
 \begin{correction}{21}
 Soit $R$ le rayon de la série $\sum a_n z^n$. 
-D'après la formule d'Hadamard :
+D'après la formule de Cauchy-Hadamard :
 $$ \frac{1}{R} = \limsup_{n \to +\infty} |a_n|^{1/n} $$ 
 Notons $R'$ le rayon de la série $\sum |a_n|^\alpha z^n$. 
 $$ \frac{1}{R'} = \limsup_{n \to +\infty} (|a_n|^\alpha)^{1/n} = \limsup_{n \to +\infty} (|a_n|^{1/n})^\alpha = \left( \limsup_{n \to +\infty} |a_n|^{1/n} \right)^\alpha $$ 
@@ -284,6 +320,11 @@ Pour $n=4$, on a $0 \times a_5 = 3a_4 = 0$, donc $a_5$ est quelconque.
 Pour $n \geqslant 5$, $a_{n+1} = \frac{n-1}{n-4}a_n$ donc $a_n = \frac{(n-2)(n-3)(n-4)}{6} a_5$. 
 
 La solution générale est $\ds y(x) = a_0 \left(1 + \frac{x}{4}\right) + a_5 \sum_{n=5}^{+\infty} \frac{(n-2)(n-3)(n-4)}{6} x^n$. 
+
+Réciproquement une telle fonction est bien développement en série entière avec $R = 1$,
+elle est solution de l'équation différentielle par les calculs de l'analyse.
+
+Donc les sols développables en séries entières sont un espace vectoriel de dimension 2 de base $f: x \mapsto 1 \frac x 4$ et $g: x \mapsto \frac{x^5}{6} \sum_{p=5}^{+\infty} (p-2)(p-3)(p-4) = \frac{x^5}{6(1-x)^4}$. 
 \end{correction}
 
 % --- Correction 23 ---
@@ -309,18 +350,21 @@ $$ y_1(x) = \sum_{n=0}^{+\infty} \frac{x^n}{(2n)!} \quad \text{et} \quad y_2(x) 
 
 % --- Correction 24 ---
 \begin{correction}{24}
-\textbf{1.} Montrons par récurrence que $\tan^{(n)}(x) = P_n(\tan x)$ avec $P_n$ polynôme à coefficients positifs de degré $n+1$. 
-\begin{itemize}
- \item Pour $n=0$, $\tan^{(0)}(x) = \tan x$. $P_0(X) = X$. Degré 1, coeff positif. 
- \item Pour $n=1$, $\tan'(x) = 1 + \tan^2 x$. $P_1(X) = 1+X^2$. Degré 2, coeffs positifs. 
- \item Hérédité : Supposons $\tan^{(n)}(x) = P_n(\tan x)$. 
- $\tan^{(n+1)}(x) = (P_n(\tan x))' = P_n'(\tan x) \times \tan'(x) = P_n'(\tan x) (1+\tan^2 x)$. 
- Posons $P_{n+1}(X) = P_n'(X)(1+X^2)$. 
- Si $P_n$ est de degré $n+1$ à coefficients positifs, alors $P_n'$ est de degré $n$ à coefficients positifs. 
- Le produit par $(1+X^2)$ (coeffs positifs) donne un polynôme à coefficients positifs de degré $n+2$. 
-\end{itemize}
-L'hypothèse est vérifiée. 
-\textbf{2.} Convergence de la série de Taylor. 
+\begin{enumerate}
+    \item Montrons par récurrence que $\tan^{(n)}(x) = P_n(\tan x)$ avec $P_n$ polynôme à coefficients positifs de degré $n+1$. 
+    \begin{itemize}
+        \item Pour $n=0$, $\tan^{(0)}(x) = \tan x$. $P_0(X) = X$. Degré 1, coeff positif. 
+        \item Pour $n=1$, $\tan'(x) = 1 + \tan^2 x$. $P_1(X) = 1+X^2$. Degré 2, coeffs positifs. 
+        \item Hérédité : Supposons $\tan^{(n)}(x) = P_n(\tan x)$. 
+        $\tan^{(n+1)}(x) = (P_n(\tan x))' = P_n'(\tan x) \times \tan'(x) = P_n'(\tan x) (1+\tan^2 x)$. 
+        Posons $P_{n+1}(X) = P_n'(X)(1+X^2)$. 
+
+        Si $P_n$ est de degré $n+1$ à coefficients positifs, alors $P_n'$ est de degré $n$ à coefficients positifs. 
+         Le produit par $(1+X^2)$ (coeffs positifs) donne un polynôme à coefficients positifs de degré $n+2$. 
+    \end{itemize}
+    L'hypothèse est vérifiée. 
+
+    \item Convergence de la série de Taylor. 
 Les coefficients de Taylor sont $a_n = \frac{\tan^{(n)}(0)}{n!} = \frac{P_n(0)}{n!}$. 
 Comme $P_n$ a des coefficients positifs, $P_n(0) \ge 0$, donc $a_n \ge 0$. 
 Relation de récurrence : On sait que $\tan' = 1 + \tan^2$. 
@@ -330,10 +374,11 @@ On identifie :
 $$ (n+1)a_{n+1} = \delta_{n,0} + \sum_{k=0}^n a_k a_{n-k} $$ 
 (avec $\delta_{0,0}=1$ et 0 sinon, car le terme constant de $1+\tan^2$ est 1). 
 Cette relation permet de calculer les $a_n$ de proche en proche. 
-\textbf{3.} DSE de $\tan$. 
+    \item DSE de $\tan$. 
 La série $\sum a_n x^n$ a un rayon de convergence $R$. 
 Comme $\tan$ est singulière en $\pi/2$, on s'attend à $R = \pi/2$. 
 Ici on peut déduire le DSE de la relation différentielle et de l'unicité, validée sur l'intervalle de convergence. 
+\end{enumerate}
 \end{correction}
 
 % --- Correction 25 ---

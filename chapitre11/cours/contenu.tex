@@ -431,12 +431,12 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
 
     En évaluant en $\alpha_i$, on obtient $\lambda$. 
 
-    Ainsi $\displaystyle f \left( \sum_{i = 0 }^{n } \beta_i L_i \right) = \sum_{i = 0 }^{n } f(L_i) \beta_i = (\beta_0, \dots, \beta_n)$
+    Ainsi $\displaystyle f \left( \sum_{i = 0}^n \beta_i L_i \right) = \sum_{i = 0}^n f(L_i) \beta_i = (\beta_0, \dots, \beta_n)$
 \end{proof}
 
 \subsection{Formes linéaires}
 
-\begin{definition}{Dual, LHP}{}
+\begin{definition}{Dual - LHP}{}
     L'espace vectoriel $\mathscr L(E, \K)$ des applications linéaires de $E$ dans $\K$ est appelé 
     espace dual de $E$ et noté $E^*$.
 
@@ -452,7 +452,7 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
     il existe une forme linéaire non nulle $f \in E^*$ telle que $H = \ker(f)$.
 \end{definition}
 
-\begin{proposition}{Caractérisation hyperplan}{}
+\begin{proposition}{Caractérisation hyperplans}{}
     Soit $H$ un sous-espace vectoriel de $E$. $H$ est un hyperplan de $E$ ssi il existe $D$ droite de $E$ telle que 
     $E = H \oplus D$, c'est-à-dire ssi $\exists a \in E \setminus \{0_E\}, \, E = H \oplus \Vect a$ 
     et alors $\forall a \in E \setminus H, \, E = H \oplus \Vect a$.
@@ -490,24 +490,24 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
     Donc $H = \ker \varphi$ et donc $H$ est un hyperplan de $E$.
 \end{proof}
 
-\begin{corollaire}{hyperplans et dim}{}
+\begin{corollaire}{Hyperplans et dimension}{}
     Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$. 
 
     Alors les hyperplans de $E$ sont exactement les sous espaces vectoriels de dimension $n - 1$.
 
     Si $B = (e_1, \dots, e_n)$ est une base de $E$ et $\varphi$ une forme linéaire non nulle, en posant 
     $\forall i \in \ninter 1 n$, $\varphi(e_i) = a_i \in \K$, on a 
-    $\forall x \in E, $ si $x = \sum_{i=1}^n x_i e_i$,
-    $$\varphi(x) = \sum_{i=1}^n a_i x_i$$
+    $\forall x \in E, $ si $\ds x = \sum_{i=1}^n x_i e_i$,
+    \[\varphi(x) = \sum_{i=1}^n a_i x_i\]
 
     Une forme linéaire est une combinaison linéaire des coordonnées. 
 
     Ainsi, en posant $H = \ker \varphi$, on a $x \in H$ ssi $\sum_{i=1}^n a_i x_i = 0$.
 \end{corollaire}
 
-\subsubsection{Complément HP en dimension finie}
+\subsection{Complément en dimension finie - HP}
 
-\begin{definition}{}{}
+\begin{definition}{Base duale}{}
 
     Soit $B = (e_1, \dots, e_n)$ une base de $E$, $\K$-espace vectoriel de dimension finie $n$. 
 
@@ -524,12 +524,15 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
     $\dim E^* = \dim \mathscr L (E, K) = \dim E = n$. 
 
     Donc $B^*$ a le bon caridnal. Soient $(\lambda_1, \dots, \lambda_n) \in K^n$ tels que
-    $\sum_{i=1}^n \lambda_i e_i^* = 0$.
+    $\ds \sum_{i=1}^n \lambda_i e_i^* = 0$.
 
-    Alors $\forall j \in \ninter 1 n$, $\left( \sum_{i=1}^n \lambda_i e_i^*(e_j) \right) = 0$ donc
+    Alors $\forall j \in \ninter 1 n$, $\ds \left( \sum_{i=1}^n \lambda_i e_i^*(e_j) \right) = 0$ donc
     $\lambda_j = 0$ et la famille est libre. 
-    
 \end{proof}
+
+\begin{remarque}
+    Le dual du dual est appelé bidual, et on montrerait que c'est l'espace de départ en dimension finie.
+\end{remarque}
 
 \begin{exemple}
     Dans $\R^3$, posons $e_1 = (1, 2, 1), e_2 = (1, 0, 0) , e_3 = (1, -1, 0)$.
@@ -546,7 +549,6 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
     Soit $C = (\varphi_1, \dots, \varphi_n)$ une base de $E^*$. Alors il existe une unique base $B$ de $E$ dont $C$
     est la base duale, c'est-à-dire telle que $C = B^*$. 
     $B$ est appelée base antéduale de $C$.
-    
 \end{theoreme}
 
 \begin{proof}
@@ -582,9 +584,7 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
     Sa base antéduale est la base de Lagrange $(L_0, \dots, L_n)$ car $\forall i, j \in \ninter 0 n$, $\varphi_i(L_j) = L_j(\alpha_i) = \delta_i^j$.
 \end{exemple}
 
-\begin{exemple}
-    Formule des 3 niveaux 
-
+\begin{exemple}[Formule des trois niveaux]
     Posons $E = \R_3[X]$ et considérons $0 < 1 \in \R$, ainsi que les formes linéaires 
 
     $\varphi_1 : P \mapsto P(0)$, $\varphi_2 : P \mapsto P\left( \frac{1}{2 } \right)$, $\varphi_3 : P \mapsto P(1)$
@@ -626,8 +626,6 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
     $\int_0^1 t^2 - \frac 3 2 t + \frac 1 2 \mathrm d t = \alpha (-1)(- \frac 1 2 )$ donc $\alpha = \frac 1 6$.
 \end{exemple}
 
-
-
 \subsection{Lien avec les sommes directes}
 
 \begin{theoreme}{Application linéaire définie par morceaux}{}
@@ -650,24 +648,24 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
 
     Donc $u$ existe et est unique. 
 
-    Peut aussi se faire par analyse synthèse pour être plus rigoureux, mais vraiment 
-    big flemme. 
+    Peut aussi se faire par analyse synthèse pour être plus rigoureux.
 \end{proof}
 
-
-\section{Matrices }
+\section{Matrices}
 \subsection{Matrices de Vandermonde}
+
+\marginenote{Remarque}{La définir en lignes ne changerait pas le résultat.}
 
 \begin{definition}{Matrice de Vandermonde et son déterminant}{}
     \index{Vandermonde!Déterminant}
-    Soient $a_1, \dots, a_n \in \K$. On définit 
-    $$ V (a_1, \dots, a_n) = \begin{pmatrix}
+    Soient $a_1, \dots, a_n \in \K$. On définit :
+    \[V (a_1, \dots, a_n) = \begin{pmatrix}
         1 & a_1 & a_1^2 & \dots & a_1^{n-1} \\
         1 & a_2 & a_2^2 & \dots & a_2^{n-1} \\
         \vdots & \vdots & \vdots & & \vdots \\
         1 & a_n & a_n^2 & \dots & a_n^{n-1}
-    \end{pmatrix}$$ et alors 
-    $$ \det V(a_1, \dots, a_n) = \prod_{1 \leqslant i < j \leqslant n} (a_j - a_i) $$
+    \end{pmatrix}\] et alors :
+    \[\det V(a_1, \dots, a_n) = \prod_{1 \leqslant i < j \leqslant n} (a_j - a_i)\]
 \end{definition}
 
 \idee{
@@ -684,11 +682,11 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
 
     Soient $a_1, \dots, a_{n+1} \in \K$.
 
-    \uindent{Cas 1 } Si deux des $a_i$ sont égaux. 
+    \uline{Cas 1 :} Si deux des $a_i$ sont égaux. 
 
-    \svspace La matrice a 2 lignes égales donc son déterminent est nul et le produit est aussi nul, d'où l'égalité. 
+    \svspace La matrice a 2 lignes égales donc son déterminant est nul et le produit est aussi nul, d'où l'égalité. 
 
-    \uindent{Cas 2 } Si tous les $a_i$ sont deux à deux distincts.
+    \uline{Cas 2 :} Si tous les $a_i$ sont deux à deux distincts.
 
     Posons $\forall x \in \K$, $P(x) = \det V(a_1, \dots, a_n, x) = \begin{vmatrix}
         1 & a_1 & a_1^2 & \dots & a_1^{n-1} & a_1^n \\
@@ -701,7 +699,7 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
     En développant par rapport à la dernière ligne, 
     
     $P(x) = \displaystyle \sum_{k=0}^n \beta_k x^k$ avec 
-    $\beta_n = \det V(a_1, \dots, a_n) = \prod_{1 \leqslant i < j \leqslant n} (a_j - a_i) \neq 0$ par 
+    $\ds \beta_n = \det V(a_1, \dots, a_n) = \prod_{1 \leqslant i < j \leqslant n} (a_j - a_i) \neq 0$ par 
     hypothèse de récurrence.
 
     $\beta_n \neq 0$ donc $P$ est un polynôme de degré $n$ et $\forall i \in \ninter 1 n$, $P(a_i) = 0$ car deux lignes égales.
@@ -714,8 +712,8 @@ Soit $E$ un $\K$-espace vectoriel de dimension finie $n \geqslant 1$.
 \subsection{Déterminant d'une matrice carrée}
 
 \begin{proposition}{Formule du déterminant (taille 2 et 3)}{}
-    Pour $A = (a_{i,j})_{1 \leqslant i, j \leqslant n} \in M_n(\K)$, on a
-    $\displaystyle \det A = \sum_{\sigma \in S_n} \epsilon(\sigma) \prod_{i=1}^n a_{\sigma(i), i}$
+    Pour $A = (a_{i,j})_{1 \leqslant i, j \leqslant n} \in \mathscr M_n(\K)$, on a
+    $\displaystyle \det A = \sum_{\sigma \in S_n} \varepsilon(\sigma) \prod_{i=1}^n a_{\sigma(i), i}$
 
     En particulier, $\det \begin{pmatrix}
         a & b \\
@@ -738,19 +736,19 @@ Pour le déterminant 3*3, règle de Sarus :
 
 \begin{definition}{Matrice par blocs}{}
     Soient $n, p \in \N^*$ et $N, P \geqslant 1$, $n_1, \dots, n_N, p_1, \dots, p_P \in \N^*$ tels que
-    $n = \sum_{i=1}^N n_i$ et $p = \sum_{j=1}^P p_j$.
+    $\ds n = \sum_{i=1}^N n_i$ et $\ds p = \sum_{j=1}^P p_j$.
 
     Soit $A = (a_{i,j})_{\substack{1 \leqslant i \leqslant n \\ 1 \leqslant j \leqslant p}}$,
     soit $I \in \ninter 1 N$ et $J \in \ninter 1 P$. On définit le bloc 
     $(I, J)$ extrait de la matrice $A$ comme étant la matrice notée $A^{I, J} \in \mathscr M_{n_I, p_J} (\K) $ définie 
-    par $\forall a \in \ninter 1 {n_I}, \, \forall b \in \ninter 1 {p_J}, \, A^{I, J}_{a, b} = a$
+    par $\forall a \in \ninter 1 {n_I}, \, \forall b \in \ninter 1 {p_J}, \, A^{I, J}_{a, b} = a$.
 
-    et on note $A$ par blocs 
-    $$ A = \begin{pmatrix}
+    Et on note $A$ par blocs :
+    \[A = \begin{pmatrix}
         A^{1, 1} & \dots & A^{1, P} \\
         \vdots & & \vdots \\
         A^{N, 1} & \dots & A^{N, P}
-    \end{pmatrix} $$
+    \end{pmatrix}\]
 \end{definition}
 
 \begin{proposition}{Interprétation des blocs par des applications linéaires}{}
@@ -774,7 +772,7 @@ Pour le déterminant 3*3, règle de Sarus :
     Alors $A^{I, J} = \mathscr M_{B_J, C_I}(\Pi_I \circ u|_{E_J})$.
 \end{proposition}
 
-\subsubsection{Opérations par blocs de taille compatible }
+\subsubsection{Opérations par blocs de taille compatible}
 
 \begin{proposition}{Combinaison linéaire de matrices par blocs}{}
     Soient $A, B \in \mathscr M_{n, p}(\K)$ décomposées par blocs selon les mêmes partitions des entiers 
@@ -786,7 +784,7 @@ Pour le déterminant 3*3, règle de Sarus :
 \end{proposition}
 
 \begin{proof}
-    Ces matrices ont même taille et même coefs. 
+    Ces matrices ont même taille et mêmes coefficients. 
 \end{proof}
 
 \begin{proposition}{Produit de matrices par blocs}{}
@@ -872,10 +870,9 @@ Pour le déterminant 3*3, règle de Sarus :
     $\forall I > J, \, A^{I, J} = 0$
 
     Même chose pour triangulaire inférieur. 
-    
 \end{definition}
 
-\begin{theoreme}{Déterminant matrice triangulaire par blocs }{}
+\begin{theoreme}{Déterminant matrice triangulaire par blocs}{}
     Le déterminant d'une matrice triangulaire par blocs est égal au produit 
     des déterminants des blocs diagonaux. 
 \end{theoreme}
@@ -888,14 +885,14 @@ Pour le déterminant 3*3, règle de Sarus :
 \begin{proof}
     Par récurrence sur $N$. 
 
-    \uindent{Pour $N = 2$ } 
+    \uline{Pour $N = 2$ :} 
 
     $A = \begin{pmatrix}
         B & C \\
         0 & D 
     \end{pmatrix}$ avec $B \in \mathscr M_{n_1}(\K), \, D \in \mathscr M_{n_2}(\K)$ avec $ n = n_1 + n_2$. 
 
-    Si $B$ n'est pas inversible, ses colonnes forment une famille liéee de vecteurs de $K^{n + 1}$. Donc les 
+    Si $B$ n'est pas inversible, ses colonnes forment une famille liée de vecteurs de $\K^{n + 1}$. Donc les 
     $n_1$ premiers vecteurs colonne de $A$ forment une famille liée par la même combinaison linéaire. 
 
     Donc $A$ non inversible, donc $\det A = 0 = 0 \times \det D = \det B \times \det D$. 

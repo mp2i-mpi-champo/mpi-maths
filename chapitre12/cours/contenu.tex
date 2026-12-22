@@ -254,10 +254,10 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
 
 \subsection{Lien entre sous-espaces propres }
 
-\begin{theorement}{Nature famille de vecteurs propres associée à des valeurs propres distinctes}{}
+\begin{theoreme}{Nature famille de vecteurs propres associée à des valeurs propres distinctes}{}
     Toute famille de vecteurs propres pour un même endomorphisme 
     associés à des valeurs propres deux à deux distinctes est libre. 
-\end{theorement}
+\end{theoreme}
 
 \idee{
     Par récurrence sur le cardinal de la famille.
@@ -448,7 +448,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     
 \end{definition}
 
-\begin{propositionnt}{lien entre éléments propres d'un endomorphisme et de sa matrice dans une base}{}
+\begin{proposition}{lien entre éléments propres d'un endomorphisme et de sa matrice dans une base}{}
     Soit $E$ un $\K$-espace vectoriel de dimension finie $n$, 
     $B = (e_1, \ldots, e_n)$ une base de $E$ et $u \in \mathscr L(E)$, 
     $A = M_B(u) \in \mathscr M_n(\K)$. 
@@ -463,7 +463,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
         ssi $X$ est un vecteur propre de $A$.
     \end{itemize}
     Donc en particulier, $\Sp(u) = \Sp(A)$.
-\end{propositionnt}
+\end{proposition}
 
 
 \begin{proposition}{Matrices semblables et spectre}{}
@@ -1049,10 +1049,10 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     $u$ est diagonalisable.
 \end{proof}
 
-\begin{corollairent}{caractérisation dimensionnelle d'un endomorphisme diagonalisable}{}
+\begin{corollaire}{caractérisation dimensionnelle d'un endomorphisme diagonalisable}{}
     Soit $u \in \mathscr L(E)$ de spectre $\Sp(u) = \{\lambda_1, \ldots, \lambda_p\}$.
     Alors $u$ est diagonalisable ssi $\displaystyle \sum_{j = 1 }^{p } \dim E_{\lambda_j}(u) = \dim E$.
-\end{corollairent}
+\end{corollaire}
 
 \begin{proof}
     $u$ diagonalisable ssi $\displaystyle E = \bigoplus_{j = 1 }^{ p } E_{\lambda_j}(u)$
@@ -1405,14 +1405,14 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     $\chi_u = (X - 1)^2$ et $\dim E_1(u) = 1 < 2$.
 \end{exemple}
 
-\begin{propositionnt}{drapeau complet stable par un endomorphisme trigonalisable}{}
+\begin{proposition}{drapeau complet stable par un endomorphisme trigonalisable}{}
     Soit $u \in \mathscr L(E)$ triagonalisable dans une base $B = (e_1, \ldots, e_n)$.
 
     Alors $e_1$ est vecteur propre de $u$, et plus généralement 
     $\forall k \in \ninter 1 n$, $F_k = \Vect(e_1, \ldots, e_k)$ est stable par $u$.
 
     On dit (HP) que $(F_1, \dots, F_n)$ forment un drapeau complet de sous-espaces vectoriels stables par $u$.
-\end{propositionnt}
+\end{proposition}
 
 \begin{definition}{Matrice trigonalisable}{}
     \index{Matrice!trigonalisable}
@@ -1429,11 +1429,11 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     Identique à la preuve de la proposition sur la diagonalisabilité.
 \end{proof}
 
-\begin{theorement}{caractérisation trigonalisable par le polynôme caractéristique}{}
+\begin{theoreme}{caractérisation trigonalisable par le polynôme caractéristique}{}
     Un endomorphisme est trigonalisable ssi son polynôme caractéristique est scindé. 
 
     Il en est de même pour les matrices carrées.
-\end{theorement}
+\end{theoreme}
 
 \idee{Par récurrence.}
 
@@ -1864,18 +1864,18 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     De plus il est de degré minimal, donc $\mu_A = X^3 - 2X^2 - 2X + 4$.
 \end{exemple}
 
-\begin{theorement}{dimension de l'algèbre des polynômes d'un endomorphisme}{}
+\begin{theoreme}{dimension de l'algèbre des polynômes d'un endomorphisme}{}
     Soit $u \in \mathscr L(E)$ un $\K$-espace vectoriel de dimension finie, 
     de polynôme minimal $\mu_u$. 
 
     Alors $\dim \K[u] = \deg \mu_u$ et $(\id, u, \ldots, u^{\deg \mu_u - 1})$ est une base de $\K[u]$.
-\end{theorement}
+\end{theoreme}
 
-\begin{theorement}{dimension de l'algèbre des polynômes d'une matrice}{}
+\begin{theoreme}{dimension de l'algèbre des polynômes d'une matrice}{}
     Soit $A \in \mathscr M_n(\K)$ de polynôme minimal $\mu_A$.
 
     Alors $\dim \K[A] = \deg \mu_A$ et $(I_n, A, \ldots, A^{\deg \mu_A - 1})$ est une base de $\K[A]$.
-\end{theorement}
+\end{theoreme}
 
 \begin{proof}
     Considérons $d = \deg \mu_A$ et $\fonction{\tilde \varphi_A}{\K_{d - 1}[X]}{\mathbb K[A]}{P}{P(A)}$.

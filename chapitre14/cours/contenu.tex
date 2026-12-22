@@ -281,7 +281,7 @@ Soit $f : \Omega \to F$ une application et $a \in \Omega$.
     Or $\frac 8 5 \neq 1 + \frac 1 2$ donc $df(a)$ n'est pas linéaire : absurde. 
 \end{exemple}
 
-\begin{propositionnt}{caractérisation de la différentiabilité à l'aide des dérivées partielles}{}
+\begin{proposition}{caractérisation de la différentiabilité à l'aide des dérivées partielles}{}
     Soit $f : \Omega \to F$ et $a \in \Omega$. 
 
     Posons $B = (e_1, \ldots, e_p)$ une base de $E$ telle que $\forall x \in E, 
@@ -295,7 +295,7 @@ Soit $f : \Omega \to F$ une application et $a \in \Omega$.
 
     et en ce cas 
     $$df(a)(h) = \sum_{j = 1 }^{p } h_j \frac{\partial f}{\partial x_j} (a)$$
-\end{propositionnt}
+\end{proposition}
 
 \begin{proof}
     $\Rightarrow$ Si $f$ est différentiable en $a$, on a $f(a + h) = f(a) + df(a)(h) + ||h|| \varepsilon (h)$
@@ -1304,7 +1304,7 @@ Sauras-tu la / les trouver ?
     \noindent \textbf{Conclusion :} On a montré les deux inclusions, donc $T_{x_0}X = \Vect\left( (1, f'(t_0)) \right)$.
 \end{proof}
 
-\begin{propositionnt}{graphe d'une fonction de deux variables}{}
+\begin{proposition}{graphe d'une fonction de deux variables}{}
     Soit $\Omega$ un ouvert de $\R^3$ et $U$ un ouvert de $\R^2$, 
     $\fonction{f}{U}{\R}{(t, u)}{f(t, u)}$. On considère le graphe de $f$, 
     noté $X$ : 
@@ -1314,7 +1314,7 @@ Sauras-tu la / les trouver ?
     Soit $x \in X$ et $(t, u) \in U$ tel que $x = (t, u, f(t, u))$. Alors
     l'espace tangent à $X$ en $x$ est donné par :
     $$T_xX = \Vect\left( \left(1, 0, \frac{\partial f}{\partial t}(t, u)\right), \left(0, 1, \frac{\partial f}{\partial u}(t, u)\right) \right)$$
-\end{propositionnt}
+\end{proposition}
 
 \begin{proof}
     Avec le théorème suivant ou comme dans la proposition précédente.
@@ -1431,7 +1431,7 @@ lignes de niveau. Le taupin avisé se rendra alors compte de son intérêt.
     $$T_{x_0}X = \Vect\left( (1, 0, \frac{\partial f}{\partial t}(t_0, u_0)), (0, 1, \frac{\partial f}{\partial u}(t_0, u_0)) \right)$$
 \end{exemple}
 
-\begin{propositionnt}{graphe d'une fonction de n variables}{}
+\begin{proposition}{graphe d'une fonction de n variables}{}
     Soit $U$ un ouvert de $\R^n$ et $f : U \to \R$ de classe $\mathscr C^1$.
     On considère le graphe de $f$, 
     $$X = \{(x, f(x)), x \in U\} \subset \R^{n+1}$$
@@ -1441,7 +1441,7 @@ lignes de niveau. Le taupin avisé se rendra alors compte de son intérêt.
 
     Alors $X = g^{-1}(\{0\})$ et pour $x \in U$,
     $$T_{(x, f(x))}X =  \Vect \left( \left(1, 0, \ldots, 0, \frac{\partial f}{\partial x_1}(x) \right), \ldots, \left(0, \ldots, 0, 1, \frac{\partial f}{\partial x_n}(x) \right) \right)$$
-\end{propositionnt}
+\end{proposition}
 
 \idee{
     Caractérisation par une ligne de niveau.
@@ -2312,13 +2312,13 @@ une altitude constante.}
 \lvspace
 \avspace
 
-\begin{propositionnt}{condition nécessaire d'optimalité sous contraintes}{}
+\begin{proposition}{condition nécessaire d'optimalité sous contraintes}{}
     Soit $\Omega$ ouvert de $E$ et $f : \Omega \to \R$. Soit $X \subset \Omega$ non vide, et 
     $x \in X$. 
 
     Si $f_{|_X}$ présente en $x$ un extremum local et si $f$ est différentiable en $x$ alors 
     pour tout $v \in T_xX$, $df(x)(v) = 0$, c'est-à-dire que $\grad f(x) \perp v$. 
-\end{propositionnt}
+\end{proposition}
 
 \idee{
     Prendre un voisinage et composer avec un chemin, puis formule différentielle de la composition.

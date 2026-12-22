@@ -274,7 +274,7 @@
   vbase,
   colback=white,
   fontupper=\itshape
-}{corrollaire}
+}{corollaire}
 
 \newenvironment{exemple}[1][]{%
   \refstepcounter{coursenv}%
@@ -285,12 +285,6 @@
 }{%
   \end{tcolorbox}%
 }
-
-\newenvironment{theorement}[2]{\begin{theoreme}{#1}{#2}}{\end{theoreme}}
-\newenvironment{propositionnt}[2]{\begin{proposition}{#1}{#2}}{\end{proposition}}
-\newenvironment{corollairent}[2]{\begin{corollaire}{#1}{#2}}{\end{corollaire}}
-\newenvironment{proprietent}[2]{\begin{propriete}{#1}{#2}}{\end{propriete}}
-\newenvironment{definitionnt}[2]{\begin{definition}{#1}{#2}}{\end{definition}}
 
 \theoremstyle{remark}
 \newtheorem*{remarque}{Remarque}
@@ -401,11 +395,11 @@
     fontupper=\itshape
   }{proposition_xens}
 
-  \newtcbtheorem[use counter=coursenv, number within=chapitre]{corrollaire_xens}{Corollaire}{
+  \newtcbtheorem[use counter=coursenv, number within=chapitre]{corollaire_xens}{Corollaire}{
     vxensbase,
     colback=white,
     fontupper=\itshape
-  }{corrollaire_xens}
+  }{corollaire_xens}
 
   \newenvironment{exemple_xens}[1][]{%
     \refstepcounter{coursenv}%
@@ -429,7 +423,7 @@
   \NewDocumentEnvironment{definition_xens}{m m +b}{}{}
   \NewDocumentEnvironment{theoreme_xens}{m m +b}{}{}
   \NewDocumentEnvironment{proposition_xens}{m m +b}{}{}
-  \NewDocumentEnvironment{corrollaire_xens}{m m +b}{}{}
+  \NewDocumentEnvironment{corollaire_xens}{m m +b}{}{}
   \NewDocumentEnvironment{exemple_xens}{O{} +b}{}{}
   \NewDocumentEnvironment{xens}{O{} +b}{}{}
 \fi

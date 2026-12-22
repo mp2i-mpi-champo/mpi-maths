@@ -43,7 +43,7 @@ $a(t) \in \mathscr L(E)$ !}
 
 \subsection{Système différentiel équivalent}
 
-\begin{propositionnt}{Système différentiel équivalent à une équation différentielle linéaire}{}
+\begin{proposition}{Système différentiel équivalent à une équation différentielle linéaire}{}
     \index{Equation differentielle@\'Equation différentielle!Systeme differentiel@Système différentiel}
     Soient $b_1, \dots, b_n \in \mathscr C(I, \K)$, 
     $\forall i, j \in \ninter{1}{n}, a_{i,j} \in \mathscr C(I, \K)$
@@ -56,7 +56,7 @@ $a(t) \in \mathscr L(E)$ !}
     \end{pmatrix}$, $A(t) = (a_{i, j}(t))_{1 \leq i, j \leq n}$ et $B(t) = \begin{pmatrix}
         b_1(t) \\ \vdots \\ b_n(t)
     \end{pmatrix}$
-\end{propositionnt}
+\end{proposition}
 
 \begin{exemple}
     $(S) \begin{cases}
@@ -474,7 +474,7 @@ $\alpha_0, \dots, \alpha_{n-1}, \beta \in \mathscr C(I, \K)$, $t_0 \in I$ et $y_
     et $x \in \mc 1 (I, E)$ unique solution du problème de Cauchy.
 \end{remarque}
 
-\begin{corollairent}{Existence et unicité d'une solution à un problème de Cauchy sous forme matricielle}{}
+\begin{corollaire}{Existence et unicité d'une solution à un problème de Cauchy sous forme matricielle}{}
     Soit 
     \begin{itemize}
         \item $A \in \mathscr C(I, \mathscr M_n(\K))$
@@ -488,9 +488,9 @@ $\alpha_0, \dots, \alpha_{n-1}, \beta \in \mathscr C(I, \K)$, $t_0 \in I$ et $y_
         \forall t \in I, \, X'(t) = A(t) X(t) + B(t) \\
         X(t_0) = X_0
     \end{cases}$$
-\end{corollairent}
+\end{corollaire}
 
-\begin{theorement}{Existence et unicité d'une solution à un problème de Cauchy pour une équation différentielle linéaire scalaire d'ordre n}{}
+\begin{theoreme}{Existence et unicité d'une solution à un problème de Cauchy pour une équation différentielle linéaire scalaire d'ordre n}{}
     Soient $\alpha_0, \dots, \alpha_{n-1}, \beta \in \mathscr C(I, \K)$, $t_0 \in I$ et $y_0, \dots, y_{n-1} \in \K$.
 
     Alors le théorème de Cauchy linéaire montre que $\exists ! x \in \mc n (I, \K)$ 
@@ -500,20 +500,20 @@ $\alpha_0, \dots, \alpha_{n-1}, \beta \in \mathscr C(I, \K)$, $t_0 \in I$ et $y_
         \item $\forall t \in I$, $x^{(n)}(t) = \ds \sum_{i = 0}^{n - 1} \alpha_i(t) x^{(i)}(t) + \beta(t)$
         \item $\forall i \in \ninter{0}{n - 1}, x^{(i)}(t_0) = y_i$
     \end{itemize} 
-\end{theorement}
+\end{theoreme}
 
 \subsection{Cas des équations homogènes}
 
 \marginenote{Vigilance !}{Ce sont ici des fonctions $x$ différentes, que l'on évalue en un même $t_0$. }    
 
-\lvspace \avspace \begin{theorement}{Structure de l'ensemble des solutions d'une équation différentielle linéaire homogène}{}
+\lvspace \avspace \begin{theoreme}{Structure de l'ensemble des solutions d'une équation différentielle linéaire homogène}{}
     Soit $a \in \mathscr C(I, \mathscr L(E))$ et $\mathscr S = \{ x \in \mathscr C^1(I, E), \forall t \in I, x'(t) = a(t)(x(t)) \}$ 
     l'ensemble des solutions de l'équation différentielle linéaire homogène.
 
     Alors $\mathscr S$ est un $\K$-espace vectoriel de dimension $n$ avec $n = \dim E$. 
 
     De plus si on fixe $t_0 \in I$, $\fonction{\varphi_{t_0}}{\mathscr S}{E}{x}{x(t_0)}$ est un isomorphisme. 
-\end{theorement}
+\end{theoreme}
 
 \begin{proof}
     $\mathscr S$ est un $\K$ espace vectoriel car $\mathscr S \subset \mc 1(I, E)$ 
@@ -542,13 +542,13 @@ $\alpha_0, \dots, \alpha_{n-1}, \beta \in \mathscr C(I, \K)$, $t_0 \in I$ et $y_
 
 \subsubsection{Complément LHP}
 
-\begin{definitionnt}{Système fondamental de solutions d'une équation différentielle linéaire homogène}{}
+\begin{definition}{Système fondamental de solutions d'une équation différentielle linéaire homogène}{}
     Soit $a \in \mathscr C(I, \mathscr L(E))$ et 
     $(E_0) : x'(t) = a(t)(x(t))$ une équation différentielle linéaire homogène.
 
     Soit $\mathscr S_0$ l'ensemble des solutions de $(E_0)$. Une base de 
     $(y_1, \dots, y_n)$ de $\mathscr S_0$ est appelée système fondamental de solutions de $\mathscr S_0$.
-\end{definitionnt}
+\end{definition}
 
 \begin{exemple}
     $(E_0) : X'(t) = \begin{pmatrix}
@@ -589,7 +589,7 @@ $\alpha_0, \dots, \alpha_{n-1}, \beta \in \mathscr C(I, \K)$, $t_0 \in I$ et $y_
     $\mathscr S_0 = \Vect (Y_1, Y_2)$ et $(Y_1, Y_2)$ est un système fondamental de solutions.
 \end{exemple}
 
-\begin{definitionnt}{Wronskien d'une famille de solutions d'une équation différentielle linéaire homogène}{}
+\begin{definition}{Wronskien d'une famille de solutions d'une équation différentielle linéaire homogène}{}
     \index{Wronskien}
     Soit $B$ une base de $E$ et $y_1, \dots, y_n$ des solutions de $(E_0)$. 
     On définit $$\fonction{w_B} I \K t {\det_B (y_1(t), \dots, y_n(t))}$$
@@ -598,7 +598,7 @@ $\alpha_0, \dots, \alpha_{n-1}, \beta \in \mathscr C(I, \K)$, $t_0 \in I$ et $y_
     En général, on écrit $(E_0)$ sous forme matricielle et $\forall t \in I$, 
     $X'(t) = A(t) X(t)$ et 
     $y_1, \dots, y_n$ sont à valeurs dans $\mathscr M_{n, 1}(\K)$, et $B$ est la base canonique. 
-\end{definitionnt}
+\end{definition}
 
 \begin{exemple}
     Posons $y_1(t) = \begin{pmatrix}
@@ -782,7 +782,7 @@ de la matrice 2*2 formée par les vecteurs $\varphi_0(x_0)$ et $\varphi_0(x_1)$.
 
 \danger{Les résultats précédents tels que Cauchy linéaire ne sont plus valables dans ce cas.}
 
-\lvspace \avspace \begin{definitionnt}{\'Equations différentielles linéaires scalaires d'ordre n non résolues}{}
+\lvspace \avspace \begin{definition}{\'Equations différentielles linéaires scalaires d'ordre n non résolues}{}
     \index{Equation differentielle@\'Equation différentielle!Lineaire scalaire d'ordre n non resolue@Linéaire scalaire d'ordre n non résolue}
     On appelle équation différentielle linéaire scalaire d'ordre $n$ non résolue toute
     équation de la forme
@@ -798,7 +798,7 @@ de la matrice 2*2 formée par les vecteurs $\varphi_0(x_0)$ et $\varphi_0(x_1)$.
 
     On définit l'équation homogène associée $(E_0) : \sum_{i = 0}^{n} \alpha_i(t) x^{(i)}(t) = 0$.
     Donc il est clair que l'ensemble des solutions de $(E_0)$ est un $\K$-espace vectoriel.
-\end{definitionnt}
+\end{definition}
 
 Méthode : on résout cette équation sur les intervalles où $\alpha_n(t)$ ne s'annule pas, car 
 Cauchy linéaire s'y applique. 
@@ -1016,14 +1016,14 @@ En notant $\forall t \in I$, $X(t) = \begin{pmatrix}
     Ces séries sont absolument convergentes. 
 \end{definition}
 
-\begin{propositionnt}{Propriétés de l'exponentielle d'une matrice ou d'un endomorphisme}{}
+\begin{proposition}{Propriétés de l'exponentielle d'une matrice ou d'un endomorphisme}{}
     \begin{itemize}
         \item  Si $A = \Diag (\lambda_1, \dots, \lambda_n)$, alors $e^A = \Diag (e^{\lambda_1}, \dots, e^{\lambda_n})$.
         \item Si $A, B \in \mathscr M_n(\K)$ vérifient $A = PBP\inv$ avec $P \in GL_n(\K)$, alors $e^A = P e^B P\inv$.
         \item Si $A \in \mathscr M_n(\K)$ telle que $\chi_A$ est scindé, alors 
         $\Sp(e^A) = \{e^\lambda, \lambda \in \Sp(A)\}$. 
     \end{itemize}
-\end{propositionnt}
+\end{proposition}
 
 \begin{proof}
     Soit $A = \Diag(\lambda_1, \dots, \lambda_n)$, alors $A^n = \Diag (\lambda_1^n, \dots, \lambda_n^n)$ et donc
@@ -1084,11 +1084,11 @@ En notant $\forall t \in I$, $X(t) = \begin{pmatrix}
 \end{exemple}
 
 
-\begin{theorement}{Exponentielle d'une somme de matrices ou d'endomorphismes qui commutent}{}
+\begin{theoreme}{Exponentielle d'une somme de matrices ou d'endomorphismes qui commutent}{}
     Soient $A, B \in \mathscr M_n(\K)$ qui commutent. Alors $e^{A + B} = e^A e^B$ = $e^B e^A$.
     
     Soient $a, b \in \mathscr L(E)$ qui commutent. Alors $e^{a + b} = e^a e^b$ = $e^b e^a$.
-\end{theorement}
+\end{theoreme}
 
 \danger{On ne peut pas utiliser le produit de Cauchy avec les matrices !!}
 
@@ -1113,11 +1113,11 @@ En notant $\forall t \in I$, $X(t) = \begin{pmatrix}
     \end{align}
 \end{proof}
 
-\begin{corollairent}{Invertibilité de l'exponentielle d'une matrice ou d'un endomorphisme}{}
+\begin{corollaire}{Invertibilité de l'exponentielle d'une matrice ou d'un endomorphisme}{}
     Pour $A \in \mathscr M_n(\K)$, $e^A \in GL_n(\K)$ et $(e^A)\inv = e^{-A}$.
 
     Pour $a \in \mathscr L(E)$, $e^a \in GL(E)$ et $(e^a)\inv = e^{-a}$.
-\end{corollairent}
+\end{corollaire}
 
 \begin{proof}
     $A(-A) = (-A)A$, donc : 
@@ -1621,7 +1621,7 @@ avec
     Le wronskien ne s'annule jamais donc $(x_1, x_2)$ base de l'espace des solutions. 
 \end{exemple}
 
-\begin{theorement}{Méthode de variation des constantes pour l'équation différentielle linéaire scalaire d'ordre 2}{}
+\begin{theoreme}{Méthode de variation des constantes pour l'équation différentielle linéaire scalaire d'ordre 2}{}
     On considère $(E) : x''(t) = p(t) x(t) + q(t) x'(t) + b(t)$ avec $p, q, b \in \mathscr C(I, \K)$ et $x \in \mc 2(I, \K)$ inconnue.
 
     \svspace
@@ -1640,7 +1640,7 @@ avec
     \lambda_1'(t) x_1(t) + \lambda_2'(t) x_2(t) = 0 \\
     \lambda_1'(t) x_1'(t) + \lambda_2'(t) x_2'(t) = b(t)
     \end{cases}$
-\end{theorement}
+\end{theoreme}
 
 \begin{remarque}
     Le système a toujours des solutions car son déterminant est le wronskien de $x_1$ et $x_2$ qui ne s'annule jamais.
@@ -1722,14 +1722,14 @@ avec
 
 \subsection{Complément LHP sur l'équation différentielle linéaire scalaire homogène d'ordre 2}
 
-\begin{propositionnt}{méthode LHP de variation de la constante pour la recherche d'une 2eme solution de l'équation homogène}{}
+\begin{proposition}{méthode LHP de variation de la constante pour la recherche d'une 2eme solution de l'équation homogène}{}
     On considère $x''(t) = p(t) x(t) + q(t) x'(t)$ avec $p, q \in \mathscr C(I, \K)$ et $x \in \mc 2(I, \K)$ inconnue.
     
     On suppose que l'on connait $x_1$ solution de l'équation et que $x_1$ ne s'annule pas sur $I$. 
 
     Alors il existe $\lambda \in \mc 1(I, \K)$ telle que en posant $x_2(t) = \lambda(t) x_1(t)$
     alors $(x_1, x_2)$ est un système fondamental de solutions. 
-\end{propositionnt}
+\end{proposition}
 
 \begin{proof}
     Avec cette définition on a $x_2' = \lambda' x_1 + \lambda x_1'$ et 

@@ -9,7 +9,7 @@
 \RequirePackage{kvoptions}
 \SetupKeyvalOptions{family=prepa, prefix=prepa@}
 \DeclareBoolOption[false]{td}
-\DeclareBoolOption[true]{xens}
+\DeclareBoolOption[false]{xens}
 \ProcessKeyvalOptions*
 
 % =============================================================================
@@ -38,6 +38,7 @@
 \RequirePackage{pgfplots}
 \RequirePackage{titletoc}
 \RequirePackage{enumitem}
+\RequirePackage{luacode}
 \RequirePackage[hidelinks]{hyperref}
 
 \setmainfont{fbb}[
@@ -218,64 +219,34 @@
       description color=vorange!95!black,
     },
     vexstyle/.style={
-    enhanced,
-    breakable,
-    sharp corners,
-    width=\dimexpr\linewidth-1.8pt\relax,
-    boxrule=0.4pt,
-    colframe=black!25,
-    interior style={left color=vorange!3, right color=white},
-    borderline west={1.8pt}{0pt}{vorange},
-    left=9pt,
-    right=9pt,
-    top=10pt,
-    bottom=7pt,
-    fonttitle=\bfseries\color{vorange!90!black},
-    attach boxed title to top left={
-      xshift=10pt,
-      yshift=-\tcboxedtitleheight/2
-    },
-    boxed title style={
+      enhanced,
+      breakable,
       sharp corners,
-      boxrule=0pt,
-      colframe=white,
-      colback=white,
-      left=4pt,
-      right=4pt,
-      top=0pt,
-      bottom=0pt,
-    }
-  },
-    xensblock/.style={
-    enhanced,
-    breakable,
-    sharp corners,
-    width=\dimexpr\linewidth-1.8pt\relax,
-    boxrule=0.4pt,
-    colframe=dangerred!70!black,
-    colback=dangerred!8,
-    interior style={left color=dangerred!12, right color=dangerred!4},
-    borderline west={1.8pt}{0pt}{dangerred},
-    left=9pt,
-    right=9pt,
-    top=10pt,
-    bottom=7pt,
-    fonttitle=\bfseries\upshape\color{black},
-    attach boxed title to top left={
-      xshift=10pt,
-      yshift=-\tcboxedtitleheight/2
-    },
-    boxed title style={
-      sharp corners,
+      width=\dimexpr\linewidth-1.8pt\relax,
       boxrule=0.4pt,
-      colframe=dangerred!80!black,
-      colback=white,
-      left=6pt,
-      right=6pt,
-      top=1pt,
-      bottom=1pt,
+      colframe=black!25,
+      interior style={left color=vorange!3, right color=white},
+      borderline west={1.8pt}{0pt}{vorange},
+      left=9pt,
+      right=9pt,
+      top=10pt,
+      bottom=7pt,
+      fonttitle=\bfseries\color{vorange!90!black},
+      attach boxed title to top left={
+        xshift=10pt,
+        yshift=-\tcboxedtitleheight/2
+      },
+      boxed title style={
+        sharp corners,
+        boxrule=0pt,
+        colframe=white,
+        colback=white,
+        left=4pt,
+        right=4pt,
+        top=0pt,
+        bottom=0pt,
+      }
     }
-  }
 }
 
 \newtcbtheorem[use counter=coursenv, number within=chapitre]{definition}{Définition}{
@@ -325,144 +296,143 @@
 \newtheorem*{remarque}{Remarque}
 
 % =============================================================================
-% CARTES XENS : ACTIVATION / DÉSACTIVATION
+% CARTES XENS
 % =============================================================================
-\newif\ifxensactif
 \ifprepa@xens
-  \xensactiftrue
-\else
-  \xensactiffalse
-\fi
+  \tcbset{
+    xensblock/.style={
+      enhanced,
+      breakable,
+      sharp corners,
+      width=\dimexpr\linewidth-1.8pt\relax,
+      boxrule=0.4pt,
+      colframe=dangerred!70!black,
+      colback=dangerred!8,
+      interior style={left color=dangerred!12, right color=dangerred!4},
+      borderline west={1.8pt}{0pt}{dangerred},
+      left=9pt,
+      right=9pt,
+      top=10pt,
+      bottom=7pt,
+      fonttitle=\bfseries\upshape\color{black},
+      attach boxed title to top left={
+        xshift=10pt,
+        yshift=-\tcboxedtitleheight/2
+      },
+      boxed title style={
+        sharp corners,
+        boxrule=0.4pt,
+        colframe=dangerred!80!black,
+        colback=white,
+        left=6pt,
+        right=6pt,
+        top=1pt,
+        bottom=1pt,
+      }
+    },
+    vxensbase/.style={
+      enhanced,
+      sharp corners,
+      boxrule=0.4pt,
+      colframe=black!85,
+      width=\dimexpr\linewidth-1.8pt\relax,
+      drop shadow={dangerred!60, xshift=1.8pt, yshift=-1.8pt},
+      left=8pt,
+      right=8pt,
+      top=6pt,
+      bottom=6pt,
+      unbreakable,
+      fonttitle=\bfseries\upshape\color{dangerred!95!black},
+      theorem style=plain,
+      separator sign={\textnormal{\upshape~--~}},
+      terminator sign={~:~},
+      description font=\itshape,
+      description color=dangerred!95!black,
+    },
+    vxensexstyle/.style={
+      enhanced,
+      breakable,
+      sharp corners,
+      width=\dimexpr\linewidth-1.8pt\relax,
+      boxrule=0.4pt,
+      colframe=black!25,
+      interior style={left color=dangerred!3, right color=white},
+      borderline west={1.8pt}{0pt}{dangerred},
+      left=9pt,
+      right=9pt,
+      top=10pt,
+      bottom=7pt,
+      fonttitle=\bfseries\color{dangerred!90!black},
+      attach boxed title to top left={
+        xshift=10pt,
+        yshift=-\tcboxedtitleheight/2
+      },
+      boxed title style={
+        sharp corners,
+        boxrule=0pt,
+        colframe=white,
+        colback=white,
+        left=4pt,
+        right=4pt,
+        top=0pt,
+        bottom=0pt,
+      }
+    }
+  }
 
-\newcommand{\xensactiver}{\xensactiftrue}
-\newcommand{\xensdesactiver}{\xensactiffalse}
+  \newtcbtheorem[use counter=coursenv, number within=chapitre]{definition_xens}{Définition}{
+    vxensbase,
+    frame empty,
+    colback=white,
+    no shadow,
+    interior style={left color=dangerred!20, right color=white},
+    fontupper=\normalfont\upshape
+  }{definition_xens}
 
-\newcommand{\xenstitle}[2]{%
-  \ifstrempty{#2}{%
-    Complément HP~--~#1%
+  \newtcbtheorem[use counter=coursenv, number within=chapitre]{theoreme_xens}{Théorème}{
+    vxensbase,
+    colback=dangerred!20,
+    fontupper=\itshape
+  }{theoreme_xens}
+
+  \newtcbtheorem[use counter=coursenv, number within=chapitre]{proposition_xens}{Proposition}{
+    vxensbase,
+    colback=white,
+    fontupper=\itshape
+  }{proposition_xens}
+
+  \newtcbtheorem[use counter=coursenv, number within=chapitre]{corrollaire_xens}{Corollaire}{
+    vxensbase,
+    colback=white,
+    fontupper=\itshape
+  }{corrollaire_xens}
+
+  \newenvironment{exemple_xens}[1][]{%
+    \refstepcounter{coursenv}%
+    \begin{tcolorbox}[
+      vxensexstyle,
+      title={Exemple \thecoursenv\ifblank{#1}{}{\textnormal{~--~(#1)}}}
+    ]%
   }{%
-    Complément HP~--~#1~--~(#2)%
-  }%
-}
+    \end{tcolorbox}%
+  }
 
-% --- Définition xens ---
-\NewEnviron{definition_xens}[2][]{%
-  \ifxensactif
-    \refstepcounter{coursenv}%
+  \newenvironment{xens}[1][]{%
     \begin{tcolorbox}[
       xensblock,
-      title={\xenstitle{Définition \thecoursenv}{#1}}%
+      title={Complément HP\ifblank{#1}{}{\textnormal{~--~(#1)}}}
     ]%
-      \ifstrempty{#2}{}{\textbf{#2}~: }%
-      \BODY
+  }{%
     \end{tcolorbox}%
-  \fi
-}
-
-% --- Théorème xens ---
-\NewEnviron{theoreme_xens}[2][]{%
-  \ifxensactif
-    \refstepcounter{coursenv}%
-    \begin{tcolorbox}[
-      xensblock,
-      title={\xenstitle{Théorème \thecoursenv}{#1}}%
-    ]%
-      \ifstrempty{#2}{}{\textbf{#2}~: }%
-      \BODY
-    \end{tcolorbox}%
-  \fi
-}
-
-% --- Proposition xens ---
-\NewEnviron{proposition_xens}[2][]{%
-  \ifxensactif
-    \refstepcounter{coursenv}%
-    \begin{tcolorbox}[
-      xensblock,
-      title={\xenstitle{Proposition \thecoursenv}{#1}}%
-    ]%
-      \ifstrempty{#2}{}{\textbf{#2}~: }%
-      \BODY
-    \end{tcolorbox}%
-  \fi
-}
-
-% --- Corollaire xens ---
-\NewEnviron{corollaire_xens}[2][]{%
-  \ifxensactif
-    \refstepcounter{coursenv}%
-    \begin{tcolorbox}[
-      xensblock,
-      title={\xenstitle{Corollaire \thecoursenv}{#1}}%
-    ]%
-      \ifstrempty{#2}{}{\textbf{#2}~: }%
-      \BODY
-    \end{tcolorbox}%
-  \fi
-}
-
-% --- Exemple xens ---
-\NewEnviron{exemple_xens}[1][]{%
-  \ifxensactif
-    \refstepcounter{coursenv}%
-    \begin{tcolorbox}[
-      xensblock,
-      title={\xenstitle{Exemple \thecoursenv}{#1}}%
-    ]%
-      \BODY
-    \end{tcolorbox}%
-  \fi
-}
-
-% --- Variantes non titrées ---
-\NewEnviron{theoreme_xensnt}[2]{%
-  \ifxensactif
-    \refstepcounter{coursenv}%
-    \begin{tcolorbox}[xensblock, title={\xenstitle{Théorème \thecoursenv}{#1}}]%
-      \ifstrempty{#2}{}{\textbf{#2}~: }%
-      \BODY
-    \end{tcolorbox}%
-  \fi
-}
-\NewEnviron{proposition_xensnt}[2]{%
-  \ifxensactif
-    \refstepcounter{coursenv}%
-    \begin{tcolorbox}[xensblock, title={\xenstitle{Proposition \thecoursenv}{#1}}]%
-      \ifstrempty{#2}{}{\textbf{#2}~: }%
-      \BODY
-    \end{tcolorbox}%
-  \fi
-}
-\NewEnviron{corollaire_xensnt}[2]{%
-  \ifxensactif
-    \refstepcounter{coursenv}%
-    \begin{tcolorbox}[xensblock, title={\xenstitle{Corollaire \thecoursenv}{#1}}]%
-      \ifstrempty{#2}{}{\textbf{#2}~: }%
-      \BODY
-    \end{tcolorbox}%
-  \fi
-}
-\NewEnviron{definition_xensnt}[2]{%
-  \ifxensactif
-    \refstepcounter{coursenv}%
-    \begin{tcolorbox}[xensblock, title={\xenstitle{Définition \thecoursenv}{#1}}]%
-      \ifstrempty{#2}{}{\textbf{#2}~: }%
-      \BODY
-    \end{tcolorbox}%
-  \fi
-}
-
-% --- Environnement générique xens ---
-\NewEnviron{xens}[1][]{%
-  \ifxensactif
-    \begin{tcolorbox}[
-      xensblock,
-      title={\xenstitle{Complément HP}{#1}}%
-    ]%
-      \BODY
-    \end{tcolorbox}%
-  \fi
-}
+  }
+\else
+  \NewDocumentEnvironment{definition_xens}{m m +b}{}{}
+  \NewDocumentEnvironment{theoreme_xens}{m m +b}{}{}
+  \NewDocumentEnvironment{proposition_xens}{m m +b}{}{}
+  \NewDocumentEnvironment{corrollaire_xens}{m m +b}{}{}
+  \NewDocumentEnvironment{exemple_xens}{O{} +b}{}{}
+  \NewDocumentEnvironment{xens}{O{} +b}{}{}
+\fi
 
 % =============================================================================
 % NOTES DANS LA MARGE

@@ -25,11 +25,11 @@ de dimension finie.
     $\Rightarrow$ Si $f$ est dérivable en $a$, posons $V = f'(a)$ et $\varepsilon(t) = \frac{f(t) - f(a)}{t - a } - f'(a)$ si 
     $t \neq a$ et $\varepsilon(a) = 0$. 
 
-    Alors $\varepsilon$ vérifie l'égalité et $\varepsilon$ continue en $a$ car 
+    Alors $\varepsilon$ vérifie l'égalité et $\varepsilon$ est continue en $a$ car 
     $\displaystyle \frac{f(t) - f(a)}{t-a} \xrightarrow[t \to a]{} f'(a)$, c'est-à-dire 
     $\varepsilon(t) \xrightarrow[t \to a]{} 0$.
 
-    $\Leftarrow$ Si $\varepsilon$ et $V$ existent, $\displaystyle \frac{f(t) - f(a)}{t-a} = V + \varepsilon(t) \limit t a V$
+    $\Leftarrow$ Si $\varepsilon$ et $V$ existent, $\displaystyle \frac{f(t) - f(a)}{t-a} = V + \varepsilon(t) \limit t a V$.
     Donc $f$ dérivable en $a$ et $f'(a) = V$.
 \end{proof}
 
@@ -59,7 +59,7 @@ a un DL2 mais n'est pas dérivable deux fois.
         \item Soit $t$ un instant et $f(t)$ la position d'un point matériel à l'instant 
         $t$, alors $f'(t)$ est le vecteur vitesse à l'instant $t$. 
 
-        \item Si $f'(a) \neq 0$, $T = \{ f(a) + hf'(a), \, h \in \R\}$ est la tangeante à la courbe à l'instant 
+        \item Si $f'(a) \neq 0$, $T = \{ f(a) + hf'(a), \, h \in \R\}$ est la tangente à la courbe à l'instant 
         $a$. 
 
         \item $C = \{ f(t), \, t \in I\}$ est le support de la courbe paramétrée par $f$.  
@@ -238,7 +238,7 @@ a un DL2 mais n'est pas dérivable deux fois.
 }
 
 \begin{exemple}
-    $\fonction f \R {\R^2} t {\begin{cases} (t, 0)~\text{si}~x > 0\\(0,t)~\text{sinon}\end{cases}}$ admet un point anguleux en $0$.
+    $\fonction f \R {\R^2} t {\begin{cases} (t, 0)~\text{si}~t > 0\\(0,t)~\text{sinon}\end{cases}}$ admet un point anguleux en $0$.
 \end{exemple}
 
 \subsection{Dérivabilité sur un intervalle}
@@ -398,7 +398,7 @@ a un DL2 mais n'est pas dérivable deux fois.
 
     où $\varepsilon_3(t) = B(f(a), \varepsilon_2(t)) + (t - a)(B(f'(a), g'(a)) + B(f'(a), \varepsilon_2(t)) + B(\varepsilon_1(t), g'(a)) + B(\varepsilon_1(t), \varepsilon_2(t))) + B(\varepsilon_1(t), g(a))$.
 
-    Or $B$ est continue car bilinéaire en dimention finie, donc 
+    Or $B$ est continue car bilinéaire en dimension finie, donc 
     $\varepsilon_3(t) \xrightarrow[t \to a]{} B(f(a), 0) + B(f'(a), g'(a)) + B(0, g(a)) + 0 (B(f'(a), 0) + B(0, g'(a)) + B(0, 0)) = 0$
 
     Donc $B(f, g)$ dérivable en $a$ et $(B(f, g))'(a) = B(f'(a), g(a)) + B(f(a), g'(a))$.
@@ -631,10 +631,10 @@ est libre.
 
 \idee[-0.25cm]{Tout cela se démontrerait "facilement" avec des DL.}
 
-La droite tangeante à la courbe est dirigée par $f^{(p)}(a)$ et 
+La droite tangente à la courbe est dirigée par $f^{(p)}(a)$ et 
 il existe quatre types de points : 
 \begin{itemize}
-    \item $p$ impair, $q$ pair : point ordinaire, toute droite passant par $f(a)$ traverse alors la courbe, sauf la tangeante.
+    \item $p$ impair, $q$ pair : point ordinaire, toute droite passant par $f(a)$ traverse alors la courbe, sauf la tangente.
     \item $p$ impair, $q$ impair : point d'inflexion, toute droite passant par $f(a)$ traverse alors la courbe. 
     \item $p$ pair, $q$ impair : point de rembroussement de première espèce. 
     \item $p$ pair, $q$ pair : point de rembroussement de seconde espèce, aucune droite ne traverse la courbe.

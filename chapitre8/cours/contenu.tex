@@ -133,7 +133,7 @@ $(\Z, +,\times)$, $(\Q,+,\times)$, $(\R, +, \times)$ et $(\C, +, \times)$ sont d
 
     $\Z[i] \subset \C$ qui est un anneau.
 
-    $1_C = 1 = 1 + 0i \in \Z[i]$.
+    $1_\C = 1 = 1 + 0i \in \Z[i]$.
 
     Soient $x_1, x_2 \in \Z[i]$, avec $x_1 = a_1 + b_1 i$ et $x_2 = a_2 + b_2 i$,
     où $(a_1, b_1), (a_2, b_2) \in \Z^2$.
@@ -195,7 +195,7 @@ On les appelle idéaux triviaux de $A$.
         \[a \cdot x = a \cdot (ny) = n(ay) \in n\Z = I.\]
         Donc $I$ est un idéal de $\Z$.
 
-        \item Posons $A \subset \R^{\N}$ les suites bornées, muni de l'addition et de la multiplication terme à terme
+        \item L'ensemble $A \subset  \R^{\N}$ des suites bornées muni de l'addition et de la multiplication terme à terme
         est un anneau.
 
         Donc $I = \left\{(u_n)_{n \in \N} \in \R^{\N} \mid \lim\limits_{n \to +\infty} u_n = 0\right\}$ est un idéal de $A$.
@@ -327,7 +327,7 @@ aka l'hypothèse d'intégrité.}
 
     Soient $a, b, c \in A$. Supposons que $a \mid b$ et $b \mid c$.
     Alors il existe $u, v \in A$ tels que $b = a \cdot u$ et $c = b \cdot v$.
-    Donc $c = bua$ donc $a \mid c$ (transitivité).
+    Donc $c = auv$ donc $a \mid c$ (transitivité).
 
     \avspace $1 \iff \exists c \in A, \, b = a \cdot c \iff b = ac$.
 
@@ -359,7 +359,7 @@ aka l'hypothèse d'intégrité.}
     $b = au$ et $a = bv$. 
 
     Donc $b = buv$, donc $b(1 - uv) = 0$. Or $A$ est intègre donc 
-    $b = 0$ donc $a = 0$ donc $u = 1$ convient ou $b \neq 0$ donc $1 - uv = 0$, donc $v \in A^*$ convient. 
+    $b = 0$ donc $a = 0$ donc $u = 1$ convient ou $b \neq 0$ donc $1 - uv = 0$, donc $u \in A^*$ convient. 
 
     Si $a = bu$ avec $u \in A^*$, alors $b \mid a $ et $b = au^{-1}$ donc $a \mid b$.
 \end{proof}
@@ -490,7 +490,7 @@ Soit $(A, +, \cdot)$ un anneau.
 \end{exemple}
 
 \begin{definition}{Sous-corps}{}
-    Soit $\K$ un corps et $L \subset K$. On dit que $L$ est un sous-corps de $\K$ (ou 
+    Soit $\K$ un corps et $L \subset \K$. On dit que $L$ est un sous-corps de $\K$ (ou 
     que $\K$ est une extension de $L$) ssi $(L, +, \cdot)$ est un corps et 
     $1_L = 1_K$.
 \end{definition}
@@ -620,7 +620,7 @@ que simultanément.}
     \[c_1 \Z + c_2 \Z + \cdots + c_n \Z = d \Z\]
 
     $d$ est appelé le \textbf{plus grand commun diviseur} de $c_1, c_2, \ldots, c_n$, et 
-    on obtient l'associativité en utilisant la définiton. 
+    on obtient l'associativité en utilisant la définition. 
 \end{proposition}
 
 \begin{theoreme}{Lien PPCM et idéaux dans $\Z$}{}
@@ -658,7 +658,7 @@ que simultanément.}
 \end{proof}
 
 \begin{proposition}{Théorème de Gauss}{}
-    Soient $a,b,c \in \Z$ tels que $a \mid bc$ et $\pgcd(a,b) = 1$ alors $a | c$.        
+    Soient $a,b,c \in \Z$ tels que $a \mid bc$ et $\pgcd(a,b) = 1$ alors $a \mid c$.        
 \end{proposition}
 
 \begin{proposition}{}{}
@@ -714,7 +714,7 @@ Soient $a, b \in \Z$. On cherche $u, v \in \Z$ tels que $au + bv = \pgcd(a, b)$.
     
 \end{theoreme}
 
-\marginenote{Mémo}{Il faut croiser : le PGCD utilise le mini et le PPCM le maxi.}
+\marginenote{Mémo}{Il faut croiser : le PGCD utilise le $\min$ et le PPCM le $\max$.}
 
 \begin{proposition}{PGCD PPCM avec valuations $p$-adiques}{}
     Soient $a, b \in \Z \setminus \{0, -1, 1\}$ décomposés en 

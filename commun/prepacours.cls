@@ -9,7 +9,7 @@
 \RequirePackage{kvoptions}
 \SetupKeyvalOptions{family=prepa, prefix=prepa@}
 \DeclareBoolOption[false]{td}
-\DeclareBoolOption[false]{xens}
+\DeclareBoolOption[true]{xens}
 \ProcessKeyvalOptions*
 
 % =============================================================================
@@ -38,7 +38,7 @@
 \RequirePackage{pgfplots}
 \RequirePackage{titletoc}
 \RequirePackage{enumitem}
-\RequirePackage{luacode}
+% \RequirePackage{luacode}
 \RequirePackage[hidelinks]{hyperref}
 
 \setmainfont{fbb}[

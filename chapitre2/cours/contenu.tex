@@ -1,3 +1,4 @@
+% !TEX program = xelatex
 Dans tout le chapitre, $\K = \R$ ou $\C$.
 
 On prendra $(E, N)$ un $\K$-espace vectoriel normé.
@@ -119,6 +120,46 @@ On prendra $(E, N)$ un $\K$-espace vectoriel normé.
 
     Donc $v_n \limit{n}{+\infty} \ell$.
 \end{proof}
+
+
+\begin{xens}[Trouver un équivalent grâce à Cesàro]
+    \begin{proposition_xens}{Si $\lim_{n\to+\infty} u_{n+1}-u_n \in \mathbb R^*$}{}
+        Soit $(u_n)_{n \in \mathbb{N}^*}$ une suite et $v_n = u_{n+1} - u_n$. Si $\exists l \in \mathbb{R}^*,\ \lim_{n\to+\infty} v_n = l$, alors :
+        
+        D'après le théorème de Cesàro, $\frac{1}{n} \sum_{k=1}^{n-1} v_k \underset{n\to+\infty}{=} l + o(1)$, donc $u_n \underset{n\to+\infty}{=} ln + u_1 + o(n)$, d'où :
+        $$u_n \underset{n\to+\infty}{\sim} ln$$
+    \end{proposition_xens}
+
+    \begin{proposition_xens}{si $\lim_{n\to+\infty}u_{n+1}-u_n=0$}{}
+        Soit $(u_n)_{n \in \mathbb{N}^*}$ une suite à termes strictement positifs telle que $\lim_{n\to+\infty} u_n = 0$ (ou $+\infty$) et $u_{n+1} \underset{n\to+\infty}{\sim} u_n$.
+        
+        S'il existe $\alpha \in \mathbb{R}^*$ et $l \in \mathbb{R}^*$ tels que :
+        $$\lim_{n\to+\infty} \left(u_{n+1}^\alpha - u_n^\alpha\right) = l$$
+        Alors, d'après le théorème de Cesàro appliqué à $v_n = u_{n+1}^\alpha - u_n^\alpha$ :
+        $$u_n^\alpha \underset{n\to+\infty}{\sim} ln \quad \text{d'où} \quad u_n \underset{n\to+\infty}{\sim} (ln)^{\frac{1}{\alpha}}$$
+        
+        \textit{Méthode pratique pour trouver $\alpha$ :} On effectue un développement limité de $u_{n+1}^\alpha - u_n^\alpha = u_n^\alpha \left[ \left(\frac{u_{n+1}}{u_n}\right)^\alpha - 1 \right]$ et on choisit $\alpha$ pour que le terme dominant soit constant non nul.
+    \end{proposition_xens}
+    \begin{exemple_xens}{Si $l \in \mathbb{R}^*$:}{}
+        Soit $u_{n+1} = u_n + \frac{2n+1}{n+1}$ avec $u_1 = 1$.
+        
+        On pose $v_n = u_{n+1} - u_n = \frac{2n+1}{n+1} \underset{n\to+\infty}{\longrightarrow} 2 \in \mathbb{R}^*$.
+        
+        Par Cesàro : $\frac{1}{n} \sum_{k=1}^{n-1} v_k = \frac{u_n - u_1}{n} \underset{n\to+\infty}{\longrightarrow} 2$, donc $u_n = 2n + u_1 + o(n)$, d'où :
+        $$u_n \underset{n\to+\infty}{\sim} 2n$$
+    \end{exemple_xens}
+
+    \begin{exemple_xens}{Si $l = 0$:}{}
+        Soit $u_{n+1} = \sin(u_n)$ avec $u_1 \in ]0, \pi[$ (ainsi $u_n > 0$ et $u_n \to 0$).
+        
+        On choisit $\alpha = -2$ et on effectue un développement limité quand $u_n \to 0$ :
+        $u_{n+1}^{-2} - u_n^{-2} = \frac{1}{\left(u_n - \frac{u_n^3}{6} + o(u_n^3)\right)^2} - \frac{1}{u_n^2} = \frac{1}{u_n^2}\left(\frac{1}{1 - \frac{u_n^2}{3} + o(u_n^2)} - 1\right) = \frac{1}{u_n^2}\left(\frac{u_n^2}{3} + o(u_n^2)\right) \underset{n\to+\infty}{\longrightarrow} \frac{1}{3}$
+        
+        Par Cesàro, $\frac{u_n^{-2} - u_1^{-2}}{n} \underset{n\to+\infty}{\longrightarrow} \frac{1}{3}$, donc $u_n^{-2} \underset{n\to+\infty}{\sim} \frac{n}{3}$, d'où :
+        $$u_n \underset{n\to+\infty}{\sim} \sqrt{\frac{3}{n}}$$
+    \end{exemple_xens}
+\end{xens}
+
 
 \subsection{Théorèmes liés à l'ordre dans \texorpdfstring{$\R$}{R}}
 

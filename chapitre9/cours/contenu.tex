@@ -684,6 +684,58 @@ La convergence uniforme sur tout segment entraîne la convergence simple sur $I$
 Comme $h$ est continue sur $I$, sa primitive $H$ est de classe $\mathcal{C}^1$ avec $H' = h$. Par conséquent, $g$ est de classe $\mathcal{C}^1$ sur $I$ et $g' = H' = h$.
 \end{proof}
 
+
+\begin{xens}[]
+    \begin{theoreme_xens}{Dérivation alternative}{th:derivation}
+    Soit $(f_n)$ suite de fonctions de classe $\mathscr{C}^1$ de $I$ dans $E'$, $a \in I$.
+    On suppose que : 
+    \begin{itemize}
+        \item $(f_n)$ converge simplement vers $g$ en $a$
+        \item $(f_n')$ converge uniformément sur tout segment de $I$ vers $h : I \to E'$.
+    \end{itemize}
+
+    alors $(f_n)$ converge uniformément sur tout segment vers $g$ et $g$ est de classe $\mathscr{C}^1$, 
+    avec $g' = h$.
+    \end{theoreme_xens}
+
+    \begin{proof}
+        C'est exactement la même preuve, l'hypothèse de convergence simple sur tout le segment n'est pas utilisé, mais pour utiliser ce résultat, il faut refaire la preuve car il n'est pas au programme.
+    \end{proof}
+
+    \begin{exemple_xens}
+
+    \textbf{Énoncé:}
+
+    Soit $\varphi \in \mathcal{C}^1(\mathbb{R}, \mathbb{R})$ telle que $|\varphi'| \leqslant k < 1$. On définit la suite de fonctions $(f_n)_{n \in \mathbb{N}}$ par récurrence :
+    \[
+    f_0(x) = 0, \qquad \forall n \in \mathbb{N},\; \forall x \in \mathbb{R},\quad f_{n+1}(x) = \int_0^x \varphi\big(f_n(t)\big)\,\mathrm{d}t.
+    \]
+
+    \begin{enumerate}
+        \item Montrer que chaque $f_n$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}$ et vérifie $f_n(0) = 0$.
+        \item Montrer que $(f'_n)$ converge uniformément sur tout segment de $\mathbb{R}$ vers une fonction $h$ à préciser.
+        \item En déduire que $(f_n)$ converge uniformément sur tout segment vers une solution $g \in \mathcal{C}^1(\mathbb{R}, \mathbb{R})$ du problème de Cauchy $g' = \varphi \circ g$, $g(0) = 0$.
+    \end{enumerate}
+
+    \textbf{Idée de la preuve:}
+    \begin{enumerate}
+        \item Par récurrence sur $n$, $f_n \in \mathcal{C}^1(\mathbb{R}, \mathbb{R})$, $f_n(0) = 0$, et pour tout $n \in \mathbb{N}$, $f'_{n+1} = \varphi \circ f_n$.
+
+        \item Par l'inégalité des accroissements finis, $|\varphi(u) - \varphi(v)| \leqslant k |u - v|$. Pour tout $x \in \mathbb{R}$,
+        \[
+        |f_{n+1}(x) - f_n(x)| \leqslant k \left|\int_0^x |f_n(t) - f_{n-1}(t)|\,\mathrm{d}t\right|.
+        \]
+        Sur tout segment $S = [-M, M]$, une récurrence fournit une majoration du type $\|f_{n+1} - f_n\|_{\infty, S} \leqslant C \frac{(kM)^n}{n!}$ (ou par lemme de Gronwall), d'où la convergence uniforme de $(f_n)$ sur $S$ vers une fonction $g$. Comme $\varphi$ est continue, $(f'_{n+1}) = (\varphi \circ f_n)$ converge uniformément sur $S$ vers $h = \varphi \circ g$.
+
+        \item On a $f_n(0) = 0 \to 0$ (convergence simple en un point) et $(f'_n)$ converge uniformément sur tout segment vers $h$. Le théorème de dérivation en version convergence en un point entraîne directement que $(f_n)$ converge uniformément sur tout segment vers $g \in \mathcal{C}^1(\mathbb{R}, \mathbb{R})$, avec $g(0) = 0$ et $g' = h = \varphi \circ g$.
+    \end{enumerate}
+    \textbf{Note:}
+    Ne pas hésiter à essayer de faire la preuve avec le théorème général, mais cela risque d'être moche. De manière général, utiliser ce théorème quand la suite $(f_n)$ n'est pas donnée explicitement.
+        \end{exemple_xens}
+
+\end{xens}
+
+
 \begin{theoreme}{Généralisation à la classe $\mathscr{C}^k$}{}
     Soit $(f_n)$ une suite de fonctions de classe $\mathscr{C}^k$ sur $I$. 
 

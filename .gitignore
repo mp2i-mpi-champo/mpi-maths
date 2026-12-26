@@ -80,3 +80,5 @@ anki_cache.json
 
 test_images.py
 find_images.py
+
+.vimrc

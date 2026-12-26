@@ -663,35 +663,25 @@ Dans toute cette partie on prend $E = \R$ et $I$ un intervalle d'intérieur non 
     Puis inégalité triangulaire intégrale et unicité de la limite. 
 }
 
+
 \begin{proof}
-    Fixons $a \in I$, et posons $\forall n \in \N, F_n(x) = \int_{a}^{x } f_n'(t) dt$.
+Fixons $a \in I$ et posons, pour tout $n \in \mathbb{N}$ et tout $x \in I$ :
+\[
+F_n(x) = \int_a^x f'_n(t) \, \mathrm{d}t \qquad \text{et} \qquad H(x) = \int_a^x h(t) \, \mathrm{d}t.
+\]
+Les fonctions $f'_n$ sont continues et $(f'_n)$ converge uniformément sur tout segment vers $h$, donc $h$ est continue sur $I$. Par le théorème d'intégration, $(F_n)$ converge uniformément sur tout segment de $I$ vers $H$.
 
-    $f'_n$ est continue, leur suite converge uniformément sur tout segment vers $h$. 
+Soit $S$ un segment inclus dans $I$. Quitte à remplacer $S$ par le segment engendré par $S \cup \{a\}$, supposons $a \in S$. Pour tout $n \in \mathbb{N}$ et tout $x \in I$, on a $f_n(x) = f_n(a) + F_n(x)$. Posons $J(x) = g(a) + H(x)$. Pour tout $x \in S$ :
+\[
+N'\big(f_n(x) - J(x)\big) \leqslant N'\big(F_n(x) - H(x)\big) + N'\big(f_n(a) - g(a)\big) \leqslant \|F_n - H\|_{\infty, S} + N'\big(f_n(a) - g(a)\big).
+\]
+Par convergence uniforme de $(F_n)$ vers $H$ sur $S$ et convergence simple de $(f_n)$ vers $g$ en $a$, le membre de droite tend vers $0$. Ainsi, $(f_n)$ converge uniformément vers $J$ sur $S$.
 
-    Donc $(F_n)$ converge uniformément sur tout segment vers $H : x \mapsto \int_a^x h(t) dt$.
-
-    \avspace Soit $S$ segment inclus dans $I$ et $x \in S$. 
-    
-    On a $f_n(x) - H(x) = F_n(x) + f_n(a) - H(x)$ et donc :
-
-    \begin{align*}
-        N'(f_n(x) - \int_{a }^{x } h(t) dt - f_n(a)) & \leqslant N'(F_n(x) - H(x)) \\
-        & \leqslant ||F_n - H||_{\infty, S} \\
-        & \to 0 \text{ et indépendant de } x
-    \end{align*}
-
-    Posons alors $J(x) = H(x) + f_n(a)$. On a $f_n$ converge uniformément sur tout segment vers 
-    $J$ car :
-    
-    \begin{align*}
-        N'(f_n(x) - J(x)) & \leqslant N'(f_n(x) - H(x) - f_n(a)) + N'(f_n(a) - g(a)) \\
-        & \leqslant |x - a| ||F_n - H||_{\infty, S} + N'(f_n(a) - g(a)) \\
-        & \to 0 ~ \text{et indépendant de} ~ x ~ \text{comme vu dans la preuve du théorème de l'intégration}
-    \end{align*}
-
-    Donc convergence simple, donc $J = g$ par unicité de la limite. 
-
-    $H$ est $\mathscr {C}^1$ donc $g$ aussi et $g' = h = H'$.
+La convergence uniforme sur tout segment entraîne la convergence simple sur $I$. Par unicité de la limite simple, $g = J$, soit :
+\[
+\forall x \in I, \quad g(x) = g(a) + \int_a^x h(t) \, \mathrm{d}t.
+\]
+Comme $h$ est continue sur $I$, sa primitive $H$ est de classe $\mathcal{C}^1$ avec $H' = h$. Par conséquent, $g$ est de classe $\mathcal{C}^1$ sur $I$ et $g' = H' = h$.
 \end{proof}
 
 \begin{theoreme}{Généralisation à la classe $\mathscr{C}^k$}{}

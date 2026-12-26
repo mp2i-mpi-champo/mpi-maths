@@ -38,7 +38,7 @@
 \RequirePackage{pgfplots}
 \RequirePackage{titletoc}
 \RequirePackage{enumitem}
-% \RequirePackage{luacode}
+\RequirePackage{luacode}
 \RequirePackage[hidelinks]{hyperref}
 
 \setmainfont{fbb}[

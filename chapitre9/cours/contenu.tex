@@ -974,6 +974,42 @@ On considère $f : \displaystyle x \mapsto \sum_{n = 0}^{+ \infty} u_n(x)$.
     \end{align*}
 \end{proof}
 
+\begin{xens}[Fifty shades of lemme de Riemann-Lebesgue]
+  Prérequis : chapitre d'intégration généralisée.
+
+  \begin{proposition_xens}{Cas $\mathrm{C}^1$ sur un segment}
+    Soit $f \in \mathrm{C}^1([a,b])$, $\displaystyle \lim_{x\to +\infty} \int_a^b f(t)e^{ixt}\,\mathrm{d}t = 0$.
+  \end{proposition_xens}
+    \begin{proof}
+      Intégration par parties :
+      \[\int_a^b f(t)e^{ixt}\,\mathrm{d}t = \frac{f(b)e^{ixb}-f(a)e^{ixa}}{ix} - \frac{1}{ix}\int_a^b f'(t)e^{ixt}\,\mathrm{d}t,\]
+      d'où $\displaystyle \left|\int_a^b f(t)e^{ixt}\,\mathrm{d}t\right| \leqslant \frac{|f(b)|+|f(a)|}{x} + \frac{1}{x}\int_a^b |f'(t)|\,\mathrm{d}t \to 0$.
+    \end{proof}
+
+  \begin{proposition_xens}{Fonction en escalier sur un segment}
+    Soit $f$ en escalier sur $[a,b]$, $\displaystyle \lim_{x\to +\infty} \int_a^b f(t)e^{ixt}\,\mathrm{d}t = 0$.
+  \end{proposition_xens}
+    \begin{proof}
+      Pour $f = \mathbf{1}_{[c,d]}$ ($[c,d]\subseteq [a,b]$), $\displaystyle \left|\int_a^b f(t)e^{ixt}\,\mathrm{d}t\right| = \left|\frac{e^{ixd}-e^{ixc}}{ix}\right| \leqslant \frac{2}{x} \to 0$. Conclusion par linéarité.
+    \end{proof}
+
+  \begin{proposition_xens}{Fonction continue par morceaux sur un segment}
+    Soit $f$ continue par morceaux sur $[a,b]$, $\displaystyle \lim_{x\to +\infty} \int_a^b f(t)e^{ixt}\,\mathrm{d}t = 0$.
+  \end{proposition_xens}
+    \begin{proof}
+      Soit $\varepsilon>0$ et $\varphi$ en escalier telle que $\|f-\varphi\|_\infty \leqslant \varepsilon$. Par le cas en escalier, il existe $X\in\mathbb{R}$ tel que pour $x\geqslant X$, $\left|\int_a^b \varphi(t)e^{ixt}\,\mathrm{d}t\right| \leqslant \varepsilon$, d'où par inégalité triangulaire $\left|\int_a^b f(t)e^{ixt}\,\mathrm{d}t\right| \leqslant ((b-a)+1)\varepsilon$.
+    \end{proof}
+
+  \begin{proposition_xens}{Généralisation}
+    Soit $f$ intégrable et $I$ un intervalle quelconque,
+    $\displaystyle \lim_{x\to +\infty} \int_I f(t)e^{ixt}\,\mathrm{d}t = 0$.
+  \end{proposition_xens}
+    \begin{proof}
+      Soit $\varepsilon>0$. Comme $f$ est intégrable, il existe un segment $J \subseteq I$ tel que $\displaystyle 0\leqslant \int_I |f| - \int_J |f| \leqslant \varepsilon$. On déduit du cas sur un segment : $\exists X\in\mathbb{R},\ \forall x\in\mathbb{R},\ x\geqslant X \Longrightarrow \left|\int_J f(t)e^{ixt}\,\mathrm{d}t\right| \leqslant \varepsilon$. On combine par inégalité triangulaire, pour tout $x\geqslant X$ :
+      \[\left|\int_I f(t)e^{ixt}\,\mathrm{d}t\right| \leqslant \left|\int_{I\setminus J} f(t)e^{ixt}\,\mathrm{d}t\right| + \left|\int_J f(t)e^{ixt}\,\mathrm{d}t\right| \leqslant \int_{I\setminus J} |f(t)|\,\mathrm{d}t + \varepsilon \leqslant 2\varepsilon.\]
+    \end{proof}
+\end{xens}
+
 \begin{theoreme}{Théorème de Weierstrass}{}
     Toute fonction continue \textbf{d'un segment} à valeurs dans $\K$ est limite uniforme sur ce segment 
     d'une suite de fonctions polynomiales à coefficients dans $\K$.

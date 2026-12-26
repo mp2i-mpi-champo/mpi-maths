@@ -1,3 +1,4 @@
+% !TEX program = xelatex
 On prendra $\K = \C$ ou $\K = \R$ et $(E,N)$ un $\K$-espace vectoriel normé.
 
 \section{Définitions}
@@ -408,6 +409,16 @@ Donc $B$ est un $\K$-espace vectoriel.
     \end{itemize}
 \end{proof}
 
+\begin{xens}[Critère de condensation de Cauchy]
+    \begin{proposition_xens}{}{}
+        Soit $u_n$ une suite indéxée par $\mathbb N^*$ décroissante à termes positifs, alors $\sum_{n\ge 1}u_n$ et $\sum_{n\ge 1}2^nu_{2^n}$ sont de mêmes natures
+    \end{proposition_xens}
+    \begin{proof}
+        On montre facilement l'encadrement $\sum_{n=1}^{2^N}u_n \le \sum_{n=1}^N2^nu_{2^n} \le 2\sum_{n=1}^{2^N}u_n$ qui donne le résultat 
+    \end{proof}
+    On peut alors démontrer les cas $\alpha=1$ des séries de Bertrand en une ligne !
+\end{xens}
+
 \subsection{Exemple de séries dans un espace vectoriel normé de dimension infinie}
 
 $\forall n \in \N, \, \fonction{f_n}{[0, 1 / 2]}{\R}{x}{x^n}$ dans $\mathscr C^0([0, 1 / 2], \R)$ 
@@ -692,6 +703,7 @@ donc diverge.
 \begin{remarque}
     On pourrait aussi calculer la somme.
 \end{remarque}
+
 
 \subsection{Séries matricielles}
 

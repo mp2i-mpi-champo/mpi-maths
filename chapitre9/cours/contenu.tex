@@ -1,4 +1,4 @@
-Soient $(E, N)$ et $(E', N')$ deux espaces vectoriels normés de dimension finie, avec 
+Soient $(E, N)$ et $(E', N')$ deux espaces vectoriels normés de dimension finie, et 
 $A \subset E$.
 
 \section{Différents types de convergence}
@@ -78,7 +78,7 @@ $A \subset E$.
 }
 
 \begin{proof}
-    Supposons $f_n \xrightarrow[CU]{} g$.
+    $1 \Rightarrow 2$: Supposons $f_n \xrightarrow[CU]{} g$.
 
     Posons $\varepsilon = 38$. Alors il existe $n_0 \in \N$ tel que $\forall n \geqslant n_0, \, \forall x \in A$ 
     
@@ -92,7 +92,7 @@ $A \subset E$.
 
     Donc $\displaystyle || f_n - g ||_{\infty} \xrightarrow[n\to +\infty]{} 0$.
 
-    \lvspace Supposons maintenant que pour $n$ assez grand, $f_n - g$ est bornée et que 
+    \lvspace $2 \Rightarrow 3$: Supposons maintenant que pour $n$ assez grand, $f_n - g$ est bornée et que 
     
     $\displaystyle || f_n - g ||_{\infty} \xrightarrow[n\to +\infty]{} 0$.
 
@@ -106,7 +106,7 @@ $A \subset E$.
 
     Donc $a_n$ convient. 
 
-    \lvspace Supposons maintenant qu'il existe une suite $(a_n)$ réelle telle que pour $n$ assez grand, 
+    \lvspace $: 3 \Rightarrow 1$ Supposons maintenant qu'il existe une suite $(a_n)$ réelle telle que pour $n$ assez grand, 
     $\forall x \in A, N'(f_n(x) - g(x)) \leqslant a_n$ et $a_n \xrightarrow[n\to +\infty]{} 0$.
 
     Soit $\varepsilon > 0$, et soit $n_1$ tel que $\forall n \geqslant n_1, \, \forall x, \, N'(f_n(x) - g(x)) \leqslant a_n$.
@@ -142,7 +142,7 @@ $A \subset E$.
 
 \begin{proposition}{Équivalence convergence uniforme et norme infinie}{}
     Soit $(f_n)$ une suite de fonctions bornées de $A$ dans $E'$ et $g$ une fonction bornée de $A$ dans $E'$.
-    Alors $f_n \xrightarrow[CU]{n \to + \infty} g$ ssi $\displaystyle f_n \xrightarrow[n \to + \infty]{||\cdot ||_{\infty}} g$.
+    Alors $f_n \xrightarrow[CU]{} g$ ssi $\displaystyle f_n \xrightarrow[n \to + \infty]{||\cdot ||_{\infty}} g$.
 \end{proposition}
 
 \begin{proof}
@@ -369,7 +369,7 @@ $A \subset E$.
     Si $E = \R$ et $a = \pm \infty$, le théorème s'applique aussi.
 \end{remarque}
 
-\idee{Principalement du découpage d'$\varepsilon$.}
+\idee{Montrer que $(\ell_n)$ est une suite de Cauchy grace à une double astuce du taupin, ce qui donne la convergence, puis conclure avec une astuce du taupin sur $g$ et $\lim_{n\to+\infty} \ell_n$.}
 
 \uline{Lemme :} (HP) Avec ces hypothèses, $(\ell_n)$ est de Cauchy.
 
@@ -610,7 +610,7 @@ Dans toute cette partie on prend $E = \R$ et $I$ un intervalle d'intérieur non 
 
     Donc $g$ continue sur $I$.
 
-    \lvspace Soit $S = [c, d] \subset I$ et $a \in I$. 
+    \lvspace Soit $S = [c, d] \subset I$. 
     
     Posons $S' = [\min(a, c), \max(a, d)]$.
 
@@ -620,9 +620,9 @@ Dans toute cette partie on prend $E = \R$ et $I$ un intervalle d'intérieur non 
         & \leqslant \left| \int_{a}^x N'(f_n(t) - g(t)) dt \right|
     \end{align*}
 
-    Soit $t \in [a, x], \, t \in S'$ car $S'$ intervalle donc convexe et $a, x \in S'$. 
+    Soit $t \in [a, x], \,$ alors $t\in S'$ car $S'$ est un intervalle donc est convexe et $a, x \in S'$. 
 
-    Or il y a convergence uniforme sur $S'$, donc $||f_n - g||_{\infty, S'} \to 0$.
+    Il y a convergence uniforme sur $S'$, donc $||f_n - g||_{\infty, S'} \to 0$.
     et donc :
     \begin{equation*}
     \begin{aligned}
@@ -636,7 +636,7 @@ Dans toute cette partie on prend $E = \R$ et $I$ un intervalle d'intérieur non 
 \end{proof}
 
 \begin{corollaire}{Conséquence du théorème d'intégration}{}
-    Soit $(f_n)$ suite de fonctions continues sur 
+    Soit $(f_n)$ une suite de fonctions continues sur 
     $[a, b]$ qui converge uniformément vers $g$ sur $[a, b]$. 
     
     Alors $g$ est continue, et
@@ -785,7 +785,7 @@ Comme $h$ est continue sur $I$, sa primitive $H$ est de classe $\mathcal{C}^1$ a
 
 \subsection{Cas des séries de fonctions}
 
-Tous les théorèmes précédents s'appliquent en posant $\displaystyle f_n = \sum_{k = 0}^n u_k$ somme partielle des 
+Tous les théorèmes précédents s'appliquent en posant $\displaystyle f_n = \sum_{k = 0}^n u_k$ la somme partielle d'une 
 séries de fonctions.
 
 \begin{theoreme}{Intégration séries}{}
@@ -853,7 +853,7 @@ séries de fonctions.
 \begin{exemple}
     $\fonction \zeta {]1, + \infty[}{\R} x {\sum_{n = 1}^{+ \infty} \frac 1 {n^x}}$.
 
-    Pososn $\forall n \geqslant 1, \, u_n(x) = \frac 1 {n^x} = e^{-x \ln(n)}$.
+    Posons $\forall n \geqslant 1, \, u_n(x) = \frac 1 {n^x} = e^{-x \ln(n)}$.
 
     $u_n$ est de classe $\mathscr {C}^{\infty}$ et $\forall k \geqslant 1, \, u_n^{(k)}(x) = \frac{(- \ln(n))^k}{n^x}$. 
 
@@ -864,7 +864,7 @@ séries de fonctions.
     général d'une série convergente, donc la série converge normalement. 
 
     Donc $\zeta$ est de classe $\mathscr{C}^{k}$ pour tout $k$ donc $\mathscr{C}^{\infty}$ et :
-    \[\zeta^{(k)}(x) = \sum_{n = 0}^{+ \infty} \frac{(- \ln(n))^k}{n^x}\]
+    \[\zeta^{(k)}(x) = \sum_{n = 1}^{+ \infty} \frac{(- \ln(n))^k}{n^x}\]
 \end{exemple}
 
 \subsection{Étude de fonctions définies comme somme de série}
@@ -930,7 +930,7 @@ On considère $f : \displaystyle x \mapsto \sum_{n = 0}^{+ \infty} u_n(x)$.
     Donc $||f - \varphi_n||_\infty \leqslant \frac 1 n $ donc $\varphi_n \xrightarrow[CU]{} f$ sur $[a, b]$.
 \end{proof}
 
-\marginenote{Remarque}{C'est valide avec $\cos$ aussi.}
+\marginenote{Remarque}{Le lemme général dit que $\lim_{x\to +\infty} \int_a^bf(t)e^{ixt}dt=0$, on retrouve la proposition en prenant la partie imaginaire}
 
 \begin{proposition}{Lemme de Lebesgue - LHP}{}
     Soit $f \in \mathscr C^{pm}([a, b], \R)$ alors \[\int_a^b f(t) \sin(nt) \mathrm d t \to 0\]
@@ -977,30 +977,21 @@ On considère $f : \displaystyle x \mapsto \sum_{n = 0}^{+ \infty} u_n(x)$.
 \begin{xens}[Fifty shades of lemme de Riemann-Lebesgue]
   Prérequis : chapitre d'intégration généralisée.
 
-  \begin{proposition_xens}{Cas $\mathrm{C}^1$ sur un segment}
-    Soit $f \in \mathrm{C}^1([a,b])$, $\displaystyle \lim_{x\to +\infty} \int_a^b f(t)e^{ixt}\,\mathrm{d}t = 0$.
-  \end{proposition_xens}
-    \begin{proof}
-      Intégration par parties :
-      \[\int_a^b f(t)e^{ixt}\,\mathrm{d}t = \frac{f(b)e^{ixb}-f(a)e^{ixa}}{ix} - \frac{1}{ix}\int_a^b f'(t)e^{ixt}\,\mathrm{d}t,\]
-      d'où $\displaystyle \left|\int_a^b f(t)e^{ixt}\,\mathrm{d}t\right| \leqslant \frac{|f(b)|+|f(a)|}{x} + \frac{1}{x}\int_a^b |f'(t)|\,\mathrm{d}t \to 0$.
-    \end{proof}
-
-  \begin{proposition_xens}{Fonction en escalier sur un segment}
+    \begin{proposition_xens}{Fonction en escalier sur un segment}{}
     Soit $f$ en escalier sur $[a,b]$, $\displaystyle \lim_{x\to +\infty} \int_a^b f(t)e^{ixt}\,\mathrm{d}t = 0$.
   \end{proposition_xens}
     \begin{proof}
       Pour $f = \mathbf{1}_{[c,d]}$ ($[c,d]\subseteq [a,b]$), $\displaystyle \left|\int_a^b f(t)e^{ixt}\,\mathrm{d}t\right| = \left|\frac{e^{ixd}-e^{ixc}}{ix}\right| \leqslant \frac{2}{x} \to 0$. Conclusion par linéarité.
     \end{proof}
 
-  \begin{proposition_xens}{Fonction continue par morceaux sur un segment}
+    \begin{proposition_xens}{Fonction continue par morceaux sur un segment}{}
     Soit $f$ continue par morceaux sur $[a,b]$, $\displaystyle \lim_{x\to +\infty} \int_a^b f(t)e^{ixt}\,\mathrm{d}t = 0$.
   \end{proposition_xens}
     \begin{proof}
       Soit $\varepsilon>0$ et $\varphi$ en escalier telle que $\|f-\varphi\|_\infty \leqslant \varepsilon$. Par le cas en escalier, il existe $X\in\mathbb{R}$ tel que pour $x\geqslant X$, $\left|\int_a^b \varphi(t)e^{ixt}\,\mathrm{d}t\right| \leqslant \varepsilon$, d'où par inégalité triangulaire $\left|\int_a^b f(t)e^{ixt}\,\mathrm{d}t\right| \leqslant ((b-a)+1)\varepsilon$.
     \end{proof}
 
-  \begin{proposition_xens}{Généralisation}
+    \begin{proposition_xens}{Généralisation}{}
     Soit $f$ intégrable et $I$ un intervalle quelconque,
     $\displaystyle \lim_{x\to +\infty} \int_I f(t)e^{ixt}\,\mathrm{d}t = 0$.
   \end{proposition_xens}
@@ -1008,6 +999,9 @@ On considère $f : \displaystyle x \mapsto \sum_{n = 0}^{+ \infty} u_n(x)$.
       Soit $\varepsilon>0$. Comme $f$ est intégrable, il existe un segment $J \subseteq I$ tel que $\displaystyle 0\leqslant \int_I |f| - \int_J |f| \leqslant \varepsilon$. On déduit du cas sur un segment : $\exists X\in\mathbb{R},\ \forall x\in\mathbb{R},\ x\geqslant X \Longrightarrow \left|\int_J f(t)e^{ixt}\,\mathrm{d}t\right| \leqslant \varepsilon$. On combine par inégalité triangulaire, pour tout $x\geqslant X$ :
       \[\left|\int_I f(t)e^{ixt}\,\mathrm{d}t\right| \leqslant \left|\int_{I\setminus J} f(t)e^{ixt}\,\mathrm{d}t\right| + \left|\int_J f(t)e^{ixt}\,\mathrm{d}t\right| \leqslant \int_{I\setminus J} |f(t)|\,\mathrm{d}t + \varepsilon \leqslant 2\varepsilon.\]
     \end{proof}
+    \begin{proposition_xens}{Encore plus généralisé}{}
+        Toutes les propositions précédentes sont vraies en remplaceant $x,t\mapsto e^{ixt}$ par $x,t\mapsto g(t)^x$ avec $g:\mathbb C \to \mathbb R$ periodique de periode $T$ et integrable sur $[0;T]$ 
+    \end{proposition_xens}
 \end{xens}
 
 \begin{theoreme}{Théorème de Weierstrass}{}

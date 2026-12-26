@@ -11,24 +11,23 @@ Soit $\K$ un sous-corps de $\C$ et $E$ un $\K$-espace vectoriel.
     linéaire, appelée endomorphisme induit par $u$ sur $F$.
 \end{definition}
 
-\subsection{Cas de la dimension finie}
+Dans la suite de la partie, $E$ est de dimension finie.
 
 \begin{proposition}{Supplémentaire et base adaptée}{}
     \index{Supplementaire@Supplémentaire}
     \index{Base adaptée}
-    Soit $E$ un $\K$-espace vectoriel de dimension finie $n$, $F$ un sous-espace vectoriel de $E$
-    de dimension $p$, avec $1 \leqslant p \leqslant n - 1$. 
+    Soit $E$ un $\K$-espace vectoriel de dimension finie $n$ et $F$ un sous-espace vectoriel de $E$
+    de dimension $p$ avec $1 \leqslant p \leqslant n - 1$. 
 
-    Soit $B_1$ une base de $F$, et complétons la en $B = B_1 \sqcup B_2$ une base de $E$. Alors 
-    $\Vect (B_2) = G$ est un supplémentaire de $F$ dans $E$ et 
+    Soit $B_1$ une base de $F$, complétons la en $B = B_1 \sqcup B_2$ une base de $E$.
+    Alors $\Vect (B_2) = G$ est un supplémentaire de $F$ dans $E$ et 
     $B$ est adaptée à la décomposition $E = F \oplus G$.
-
 \end{proposition}
 
 \begin{proposition}{Caractérisation matricielle de la stabilité}{}
     En reprenant les notations précédentes, soit $u \in \mathscr L(E)$ et $A = M_B(u) \in \mathscr M_n(\K)$. 
     Alors $F$ est stable par $u$ ssi 
-    $\exists A' \in \mathscr M_{p}(\K), C \in \mathscr M_{p, n - p}(\K)$ et $D \in \mathscr M_{n - p}(\K)$ tels que
+    $\exists A' \in \mathscr M_{p}(\K), C \in \mathscr M_{p, n - p}(\K)$ et $D \in \mathscr M_{n - p}(\K)$ telles que
     \[
         A = \begin{pmatrix}
             A' & C \\
@@ -55,10 +54,8 @@ Soit $\K$ un sous-corps de $\C$ et $E$ un $\K$-espace vectoriel.
     des vecteurs de $u(B_1)$.
 \end{proof}
 
-% \restaurergeometrie
-
-\section{\'Eléments propres d'un endomorphisme ou d'une matrice carrée }
-\subsection{Vecteur propre, valeur propre, sous-espace propre }
+\section{Éléments propres d'un endomorphisme ou d'une matrice carrée}
+\subsection{Vecteur propre, valeur propre, sous-espace propre}
 
 Soit $E$ un $\K$-espace vectoriel non nul et $u \in \mathscr L(E)$.
 
@@ -86,13 +83,17 @@ Soit $E$ un $\K$-espace vectoriel non nul et $u \in \mathscr L(E)$.
 \begin{definition}{Espace propre}{}
     \index{Espace propre!d'un endomorphisme}
     Soit $\lambda \in \K$ une valeur propre de $u$. On appelle \emph{espace propre} 
-    associé l'espace vectoriel 
-    \begin{align} E_\lambda(u) & = \{ x \in E \mid u(x) = \lambda x \} \\
+    associé à $\lambda$ l'espace vectoriel  :
+    \begin{align*} E_\lambda(u) & = \{ x \in E \mid u(x) = \lambda x \} \\
                         & = \Ker (u - \lambda \Id_E) 
-    \end{align}
+    \end{align*}
     Il est donc formé des vecteurs propres de $u$ associés à la valeur propre $\lambda$,
     ainsi que du vecteur nul.
 \end{definition}
+
+\begin{proof}
+    $E_\lambda(u)$ est clairement un sous-espace vectoriel de $E$.
+\end{proof}
 
 \begin{remarque}
     Si $\lambda$ n'est pas une valeur propre de $u$, alors $E_\lambda(u) = \{0\}$.
@@ -107,9 +108,10 @@ Soit $E$ un $\K$-espace vectoriel non nul et $u \in \mathscr L(E)$.
 \begin{definition}{Équation aux éléments propres}{}
     \index{Equation aux elements propres@\'Equation aux éléments propres!d'un endomorphisme}
     Soit $u \in \mathscr L(E)$. On appelle \emph{équation aux éléments propres} de $u$
-    l'équation \\ 
-    $u(x) = \lambda x$ où $x \in E \setminus \{0\}$ et $\lambda \in \K$ sont 
-    les inconnues. $(\lambda, x)$ est une solution de cette équation ssi $\lambda$ est une valeur propre 
+    l'équation :
+    \[u(x) = \lambda x\]
+    où $x \in E \setminus \{0\}$ et $\lambda \in \K$ sont les inconnues.
+    $(\lambda, x)$ est une solution de cette équation ssi $\lambda$ est une valeur propre 
     de $u$ et $x$ un vecteur propre associé.
 \end{definition}
 
@@ -119,16 +121,16 @@ Soit $E$ un $\K$-espace vectoriel non nul et $u \in \mathscr L(E)$.
 \begin{exemple}
     Soit $\lambda \in \K$ et $u = \lambda \Id_E$ l'homothétie de rapport $\lambda$. 
     Alors tout vecteur de $E$ est vecteur propre pour la valeur propre $\lambda$.
-    Donc $E_\lambda(u) = E$.
+    Donc $E_\lambda(u) = E$ et $\Sp(u) = \{\lambda\}$.
 
     \avspace Réciproquement, si tout vecteur non nul de $E$ est propre pour un endomorphisme $u$, 
-    alors $u$ est une homothétie (fais dans un exo du TD du chapitre 11).
+    alors $u$ est une homothétie (cf. TD11).
 \end{exemple}
 
 \subsubsection{Projections et symétries}
 
 \begin{exemple}
-    soient $F$ et $G$ deux sous-espaces vectoriels de $E$ tels que $E = F \oplus G$.
+    Soient $F$ et $G$ deux sous-espaces vectoriels de $E$ tels que $E = F \oplus G$.
     Soit $\pi$ la projection sur $F$ parallèlement à $G$ et $s = 2 \pi - \Id_E$ la symétrie associée. 
 
     Ainsi si $x = x_F + x_G \in E$, alors $\pi(x) = x_F$ et $s(x) = x_F - x_G$.
@@ -138,8 +140,6 @@ Soit $E$ un $\K$-espace vectoriel non nul et $u \in \mathscr L(E)$.
 
     Les valeurs propres de $s$ sont $-1$ et $1$ et les espaces propres associés sont 
     $E_{-1}(s) = G$ et $E_1(s) = F$.
-
-    \uindent{Preuve }
 
     \begin{proof} 
         Pour trouver vecteurs et valeurs propres on écrit l'équation aux éléments propres.
@@ -178,11 +178,9 @@ Soit $E$ un $\K$-espace vectoriel non nul et $u \in \mathscr L(E)$.
     \end{proof}
 \end{exemple}
 
-\subsubsection{Autres exemples }
+\subsubsection{Autres exemples}
 
 \marginenote{Important !}{Ce point peut s'avérer utile en exercice.}
-
-\avspace
 
 \begin{exemple}
     Soit $u \in \mathscr L(E)$. Alors $0$ est valeur propre de $u$ ssi $u$ n'est pas injectif.
@@ -220,17 +218,17 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     infiniment dérivables de $\R$ dans $\R$ et $\fonction u E E f {f'}$ la dérivation. 
 
     $\forall \lambda \in \R$, $\lambda$ est valeur propre pour les vecteurs propres 
-    $$\fonction{f_\lambda}{\R}{\R}{x}{e^{\lambda x}}$$ car
+    \[\fonction{f_\lambda}{\R}{\R}{x}{e^{\lambda x}}\] car
     $u(f_\lambda) = f_\lambda' = \lambda f_\lambda$.
 \end{exemple}
 
 \begin{exemple}
-    $E = \R^{\N}$ et $\fonction s E E {(a_n)_{n \in \N}}{(a_{n + 1})_{n \in \N}}$ l'application de décalage à gauche.
+    $E = \R^{\N}$ et $\fonction s E E {(a_n)_n}{(a_{n + 1})_n}$ l'application de décalage à gauche.
 
     Tout $\lambda \in \R$ est valeur propre pour le vecteur propre du terme général $a_n = \lambda^n$.
 \end{exemple}
 
-\subsection{Droites stables }
+\subsection{Droites stables}
 
 \begin{proposition}{Droite stable et vecteur propre}{}
     Soit $u \in \mathscr L(E)$, $a \in E \setminus \{0\}$ et $D = \Vect(a)$ une droite de $E$. 
@@ -252,7 +250,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     $u(x) = u(\mu a) = \mu u(a) = \mu \lambda a \in D$. Donc $D$ est stable par $u$.
 \end{proof}
 
-\subsection{Lien entre sous-espaces propres }
+\subsection{Lien entre sous-espaces propres}
 
 \begin{theoreme}{Nature famille de vecteurs propres associée à des valeurs propres distinctes}{}
     Toute famille de vecteurs propres pour un même endomorphisme 
@@ -269,11 +267,10 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
 
     Raisonnons par récurrence sur $k$ le cardinal de la famille. 
 
-    \uindent{Initialisation } $k = 1$
+    \uline{Initialisation ($k = 1$) :}
+    Soit $x$ un vecteur propre pour $u$ alors $x \neq 0$ donc la famille $(x)$ est libre.
 
-    \svspace soit $x$ un vecteur propre pour $u$ alors $x \neq 0$ donc la famille $(x)$ est libre.
-
-    \uindent{Hérédité } Supposons le résultat pour toute famille de $k$ vecteurs. 
+    \uline{Hérédité :} Supposons le résultat pour toute famille de $k$ vecteurs. 
 
     \svspace Soient $x_1, \ldots, x_{k + 1} \in E$ des vecteurs propres de $u$ pour les 
     valeurs propres $\lambda_1, \ldots, \lambda_{k + 1}$.
@@ -298,7 +295,8 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
 \end{proof}
 
 \begin{exemple}
-    Pour $\alpha \in \C$ notons $\fonction{f_\alpha}{\R}{\C}{x}{e^{\alpha x}}$.
+    Pour $\alpha \in \C$ notons $\fonction{f_\alpha}{\R}{\C}{x}{e^{\alpha x}}$,
+    cette famille est libre par le théorème du dessus (pour l'endomorphisme de dérivation).
 \end{exemple}
 
 \begin{theoreme}{Somme de sous-espaces propres}{}
@@ -351,7 +349,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
 
 \subsection{Stabilité de sous-espaces }
 
-\begin{proposition}{Commutation et stabilité des sous-espaces propres}{}
+\begin{proposition}{Commutativité et stabilité des sous-espaces propres}{}
     Soient $u, v \in \mathscr L(E)$ tel que $u \circ v = v \circ u$.
 
     Alors tout sous-espace propre de $u$ est stable par $v$.
@@ -363,14 +361,13 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     Soit $\lambda \in \K$ valeur propre de $u$ telle que $F = E_\lambda(u)$.
 
     Soit $x \in F$, montrons que $v(x) \in F$.
-
-    \begin{align}
+    \begin{align*}
         u(v(x)) & = (u \circ v)(x) \\
                 & = (v \circ u)(x) \\
                 & = v(u(x)) \\
                 & = v(\lambda x) \\
                 & = \lambda v(x)
-    \end{align}
+    \end{align*}
 
     Donc $v(x) \in F$.
 \end{proof}
@@ -397,12 +394,12 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     Immédiate par la proposition précédente. 
 \end{proof}
 
-\subsection{Eléments propres d'une matrice carrée }
+\subsection{Éléments propres d'une matrice carrée}
 
 \begin{definition}{}{}
     Soit $A \in \mathscr M_n(\K)$. On définit l'endomorphisme de $\mathscr M_{n, 1}(\K)$
-    identifié à $\K^n$ canoniquement associé à $A$ par 
-    $$\fonction{u_A}{\K^n = \mathscr M_{n, 1}(\K)}{\K^n}{X}{AX}$$
+    identifié à $\K^n$ canoniquement associé à $A$ par : 
+    \[\fonction{u_A}{\K^n = \mathscr M_{n, 1}(\K)}{\K^n}{X}{AX}\]
 \end{definition}
 
 \begin{definition}{Valeur propre d'une matrice}{}
@@ -422,33 +419,32 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
 \begin{definition}{Espace propre d'une matrice}{}
     \index{Espace propre!d'une matrice}
     Soit $\lambda \in \K$ une valeur propre de $A$. On appelle \emph{espace propre} 
-    associé l'espace vectoriel 
-    \begin{align} E_\lambda(A) & = E_\lambda(u_A) \\
+    associé l'espace vectoriel :
+    \begin{align*} E_\lambda(A) & = E_\lambda(u_A) \\
                         & = \{ X \in \K^n \mid AX = \lambda X \} \\
                         & = \Ker (u_A - \lambda \Id_{\K^n}) 
-    \end{align}
+    \end{align*}
 \end{definition}
 
 \begin{definition}{Spectre d'une matrice}{}
     \index{Spectre!d'une matrice}
     L'ensemble des valeurs propres de $A$ est appelé spectre de $A$ 
     et noté $\Sp(A)$.
-    
 \end{definition}
 
 \begin{definition}{Équation aux éléments propres d'une matrice}{}
     \index{Equation aux elements propres@\'Equation aux éléments propres!d'une matrice}
-    On appelle \emph{équation aux éléments propres} pour $A$ l'équation 
-    $$AX = \lambda X$$
-
+    On appelle \emph{équation aux éléments propres} pour $A$ l'équation : 
+    \[AX = \lambda X\]
+    Avec :
     \begin{itemize}
-        \item $\lambda \in K$
+        \item $\lambda \in \K$
         \item $X \in \K^n \setminus \{0\}$
     \end{itemize}
     
 \end{definition}
 
-\begin{proposition}{lien entre éléments propres d'un endomorphisme et de sa matrice dans une base}{}
+\begin{proposition}{Lien entre éléments propres d'un endomorphisme et de sa matrice dans une base}{}
     Soit $E$ un $\K$-espace vectoriel de dimension finie $n$, 
     $B = (e_1, \ldots, e_n)$ une base de $E$ et $u \in \mathscr L(E)$, 
     $A = M_B(u) \in \mathscr M_n(\K)$. 
@@ -470,13 +466,11 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     Deux matrices semblables ont le même spectre.
 \end{proposition}
 
-\idee{
-    Changement de base.
-}
+\idee{Changement de base.}
 
 \begin{proof}
-    Soient $A, A' \in \mathscr M_n(\K)$ deux matrices semblables, et 
-    soit $u \in \mathscr L(\K^n)$ canoniquement associée à $A$. 
+    Soient $A, A' \in \mathscr M_n(\K)$ deux matrices semblables et 
+    $u \in \mathscr L(\K^n)$ canoniquement associé à $A$. 
 
     Or $A' = P^{-1} A P$ pour une certaine matrice inversible $P \in \mathscr M_n(\K)$, 
     donc $A'$ est la matrice de $u$ dans une autre base de $\K^n$.
@@ -489,7 +483,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     Soit $A \in \mathscr M_n(\K)$. Alors on peut voir $A$ comme une matrice de 
     $\mathscr M_n(\K')$ et les endomorphismes 
     $\fonction{u_A}{\K^n}{\K^n}{X}{AX}$ et
-    $\fonction{u'_A}{\K'^n}{\K'^n}{X}{AX}$ peut avoir 2 spectres différents 
+    $\fonction{u'_A}{\K'^n}{\K'^n}{X}{AX}$ peuvent avoir deux spectres différents 
     $\Sp_{\K} (A)$ et $\Sp_{\K'}(A)$.
 
     Alors $\Sp_{\K} (A) \subset \Sp_{\K'}(A) \cap \K$.
@@ -579,21 +573,22 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
 \end{proof}
 
 \begin{proposition}{}{}
-    Soit $A \in \mathscr M_n (\K)$ matrice triangulaire, $A = (a_{i, j})$. Alors 
-    $\displaystyle \chi_A(X) = \prod_{i = 1 }^{ n } (X - a_{i, i})$.
+    Soit $A \in \mathscr M_n (\K)$ matrice triangulaire, $A = (a_{i, j})$.
+
+    Alors $\displaystyle \chi_A(X) = \prod_{i = 1 }^{ n } (X - a_{i, i})$.
 \end{proposition}
 
 \begin{proof}
-    Si $A$ est triangulaire supérieure, alors 
-    $$\chi_A = \begin{vmatrix}
+    Si $A$ est triangulaire supérieure, alors :
+    \[\chi_A = \begin{vmatrix}
         X - a_{1, 1} & -a_{1, 2} & \cdots & -a_{1, n} \\
         0 & X - a_{2, 2} & \cdots & -a_{2, n} \\
         \vdots & \vdots & \ddots & \vdots \\
         0 & 0 & \cdots & X - a_{n, n}
-    \end{vmatrix} = \prod_{i = 1 }^{ n } (X - a_{i, i})$$
+    \end{vmatrix} = \prod_{i = 1 }^{ n } (X - a_{i, i})\]
 \end{proof}
 
-\begin{definition}{Matrice compagnon, HP}{}
+\begin{definition}{Matrice compagnon - LHP}{}
     Soit $P$ polynôme unitaire de degré $n$. Notons 
     $\displaystyle P = X^n - \sum_{k = 0 }^{n - 1} a_k X^k$.
 
@@ -603,9 +598,9 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
         0 & 1 & \cdots & 0 & a_2 \\
         \vdots & \vdots & \ddots & \vdots & \vdots \\
         0 & 0 & \cdots & 1 & a_{n - 1}
-    \end{pmatrix} \in \mathscr M_n(\K)$ la matrice compagnon de $P$. On a donc une matrice par blocs, 
-    et on a alors $\chi_A = P$
+    \end{pmatrix} \in \mathscr M_n(\K)$ la matrice compagnon de $P$.
 
+    On a donc une matrice par blocs, alors $\chi_A = P$
 \end{definition}
 
 \idee{
@@ -615,7 +610,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
 \begin{proof}
     $\chi_A = \det(X I_n - A ) = \begin{vmatrix}
         X & 0 & 0 & \dots & -a_0\\
-        -1 & 0 & 0 & & -a_1 \\
+        -1 & X & 0 & & -a_1 \\
         0 & \ddots & & \ddots &  \\
         \vdots & & \ddots & & \vdots \\
         0 & \dots & 0 & -1 & X - a_{n - 1}
@@ -646,7 +641,6 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     $\displaystyle \chi_A = (-1)^n a_0 (-1)^{n - 1} + \sum_{i = 2 }^{ n -1} (-1)^{n + i + 1} X^{i - 1} (-1)^{n - i} a_{i - 1} + (X - a_{n - 1}) X^{n - 1}$
 
     $\displaystyle \chi_A = - a_0 + \sum_{i = 2 }^{ n -1} (-a_{i - 1}) X^{i - 1} - a_{n - 1} X^{n - 1} + X^n = P$
-    
 \end{proof}
 
 \begin{exemple}
@@ -676,9 +670,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     On notera de même $\chi_u(X) = \det(X \Id_E - u)$.
 \end{theoreme}
 
-\idee{
-    Astuce du topin.
-}
+\idee{Astuce du taupin.}
 
 \begin{proof}
     Soit $B'$ une autre base, et $A' = M_{B'}(u)$.
@@ -686,18 +678,18 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     Alors $\exists P \in GL_n(\K)$ tel que $A = P A' P^{-1}$.
 
     Pour $x \in \K$, 
-    \begin{align}
+    \begin{align*}
         \chi_A(x) & = \det(x I_n - A) \\
                         & = \det(x PP^{-1} - P A' P^{-1}) \\
                         & = \det(P(x I_n - A') P^{-1}) \\
                         & = \det(P) \det(x I_n - A') \det(P^{-1}) \\
                         & = \chi_{A'}(x)
-    \end{align}
+    \end{align*}
 
     Donc $\chi_A = \chi_{A'}$.
 \end{proof}
 
-\begin{corollaire}{matrices semblables et polynôme caractéristique}{}
+\begin{corollaire}{Matrices semblables et polynôme caractéristique}{}
     Deux matrices semblables ont le même polynôme caractéristique.
 \end{corollaire}
 
@@ -705,8 +697,11 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     Résulte directement de la preuve du théorème précédent.
 \end{proof}
 
+\begin{corollaire}{Matrices transposée et polynôme caractéristique}{}
+    Soit $A \in \mathscr M_n(\K)$ alors $A$ et $A^T$ ont le même polynôme caractéristique.
+\end{corollaire}
 
-\subsection{Lien avec les valeurs propres }
+\subsection{Lien avec les valeurs propres}
 
 \begin{theoreme}{Valeurs propres et polynôme caractéristique}{}
     Les valeurs propres d'un endomorphisme en dimension finie (respectivement d'une matrice carrée) 
@@ -715,7 +710,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
 
 \begin{proof}
     Soit $u \in \mathscr L(E)$ et $\lambda$ valeur propre de $u$ 
-    ssi $\ker(u - \lambda \Id_E) \neq \{0\}$
+    ssi $\Ker(u - \lambda \Id_E) \neq \{0\}$
     ssi $u - \lambda \Id_E \notin GL(E)$
     ssi $\det(u - \lambda \Id_E) = 0$
     ssi $\chi_u(\lambda) = 0$.
@@ -805,7 +800,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     $\chi_{\tilde u} \mid \chi_u$ et en particulier, $\Sp(\tilde u) \subset \Sp (u)$
 \end{proposition}
 
-\idee{Par blocs}
+\idee{Par blocs.}
 
 \begin{proof}
     Soit $B$ une base de $F$ de dimension $p$ et $B = B_1 \sqcup B_2$ base de $E$, alors 
@@ -814,7 +809,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
         0 & D
     \end{pmatrix}$.
 
-    \begin{align}
+    \begin{align*}
         \chi_u(X) & = \det(X I_n - M_B(u)) \\
                     & = \begin{vmatrix}
                         X I_p - M_{B_1}(\tilde u) & -C \\
@@ -822,7 +817,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
                     \end{vmatrix} \\
                     & = \det(X I_p - M_{B_1}(\tilde u)) \det(X I_{n - p} - D) \\
                     & = \chi_{\tilde u}(X) Q (X)
-    \end{align}
+    \end{align*}
 \end{proof}
 
 \begin{definition}{Multiplicité d'une valeur propre}{}
@@ -843,7 +838,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     Soit $u \in \mathscr L(E), \, E$ de dimension finie et $\lambda \in \Sp(u)$. 
 
     Alors en notant $m_\lambda$ son ordre de multiplicité et $E_\lambda(u)$ son espace propre associé, on a :
-    $$1 \leqslant \dim(E_\lambda(u)) \leqslant m_\lambda$$
+    \[1 \leqslant \dim(E_\lambda(u)) \leqslant m_\lambda\]
 
     En particulier si $\lambda$ est une valeur propre simple, $\dim E_\lambda (u) = 1$.
 \end{proposition}
@@ -894,16 +889,28 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
         2 & 2 & 2 \\
         2 & 2 & 2 \\
         2 & 2 & 2
-    \end{pmatrix}$ donc $\rg(A - 6 I_3) = 1$ donc $\dim E_6(A) = \dim \ker (A - 6 I_3) = 3 - 1 = 2$.
+    \end{pmatrix}$ donc $\rg(A - 6 I_3) = 1$ donc $\dim E_6(A) = \dim \Ker (A - 6 I_3) = 3 - 1 = 2$.
 
     Donc $6$ est valeur propre de multiplicité au moins $2$. Or $E_{12}(A) + E_6(A)$ est directe, donc 
     $\dim E_{12}(A) + \dim E_6(A) \leqslant 3$ donc $E = E_{12}(A) \oplus E_6(A)$ et $\dim E_{12}(A) = 1$.
 
     De plus $m_{12} \geqslant 1$ et $m_6 \geqslant 2$ et $\deg \chi_A = 3$ donc $m_{12} = 1$ et $m_6 = 2$
     et $\chi_A = (X - 12)(X - 6)^2$.
-
 \end{exemple}
 
+Soit $A \in \mathscr M_n(\K)$ et $\lambda \in \Sp(A)$.
+Pour trouver $\dim E_\lambda(A)$, plusieurs options :
+\begin{itemize}
+    \item Résoudre pour $X \in \K^n, AX = \lambda X$ et
+    trouver une base de $E_\lambda(A)$.
+
+    \item Utiliser le théorème du rang pour l'endomorphisme associé à $A - \lambda I_n$.
+\end{itemize}
+
+\begin{remarque}
+    Cela permet aussi de voir qu'un scalaire $\lambda \in \K$ est valeur propre
+    si $A - \lambda I_n$ n'est pas inversible.
+\end{remarque}
 
 \begin{proposition}{Polynôme caractéristique scindé}{}
     Comme $\K \subset \C$, on pourra toujours se ramener au cas de $\chi_A$ complexe, en 
@@ -911,7 +918,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
 
     Soit $A \in \mathscr M_n(\K)$, alors $\Sp(A) \neq \emptyset$ car $\chi_A$ admet au moins une racine dans $\K$
     et en notant $\Sp(A) = \{\lambda_1, \ldots, \lambda_p \}$, $\chi_A$ est scindé et on a :
-    $$\chi_A(X) = \prod_{i = 1 }^{ p } (X - \lambda_i)^{m_{\lambda_i}}$$
+    \[\chi_A(X) = \prod_{i = 1 }^{ p } (X - \lambda_i)^{m_{\lambda_i}}\]
 
     Donc par les relations coefficients racines, 
     \begin{itemize}
@@ -927,7 +934,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
         3 & 10 & -2
     \end{pmatrix}$. On cherche le polynôme caractéristique, valeurs propres et vecteurs propres. 
 
-    \uindent{Solution 1 } 
+    \uline{Solution 1 :} 
 
     \svspace On calcul $\chi_A = \begin{vmatrix}
         X - 1 & -7 & -3 \\
@@ -936,7 +943,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     \end{vmatrix}$ et on cherche ses racines. Puis pour chaque racine $\lambda$, on cherche le rang de 
     $(A - \lambda I_3)$.
 
-    \uindent{Solution 2 }
+    \uline{Solution 2 :}
 
     \svspace On remarque que $L_2 + L_3 = 2 L_1$ donc $A$ non inversible, donc $0$ est valeur propre de $A$. 
 
@@ -1028,7 +1035,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     Soit $u \in \mathscr L(E)$ et $\Sp(u) = \{\lambda_1, \ldots, \lambda_p\}$.
 
     Alors $u$ est diagonalisable ssi $E$ est la somme des sous-espaces propres de $u$ :
-    $$E = \bigoplus_{j = 1 }^{ p } E_{\lambda_j}(u)$$
+    \[E = \bigoplus_{j = 1 }^{ p } E_{\lambda_j}(u)\]
 \end{theoreme}
 
 \idee{
@@ -1049,7 +1056,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
     $u$ est diagonalisable.
 \end{proof}
 
-\begin{corollaire}{caractérisation dimensionnelle d'un endomorphisme diagonalisable}{}
+\begin{corollaire}{Caractérisation dimensionnelle d'un endomorphisme diagonalisable}{}
     Soit $u \in \mathscr L(E)$ de spectre $\Sp(u) = \{\lambda_1, \ldots, \lambda_p\}$.
     Alors $u$ est diagonalisable ssi $\displaystyle \sum_{j = 1 }^{p } \dim E_{\lambda_j}(u) = \dim E$.
 \end{corollaire}
@@ -1117,7 +1124,7 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
 \end{proof}
 
 \begin{theoreme}{Théorème spectral}{}
-    Toute matrice symétrique réelle $A$ est diagonalisable avec matrice de passage $P$ orthogonale
+    Toute matrice \textbf{symétrique réelle} $A$ est diagonalisable avec matrice de passage $P$ orthogonale
     c'est-à-dire telle que $P^{-1} = P^\top$.    
 \end{theoreme}
 
@@ -1132,71 +1139,71 @@ Un endomorphisme peut avoir une infinité de valeurs propres :
         2 & 2 & 3
     \end{pmatrix}$.
 
-    1. \textbf{Valeur propre 7 :}
-    On remarque que $V_1 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ vérifie $AV_1 = 7V_1$.
-    Donc $7$ est valeur propre et $\dim E_7(A) \geqslant 1$.
+    \begin{enumerate}
+        \item Valeur propre 7 :
+        On remarque que $V_1 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ vérifie $AV_1 = 7V_1$.
+        Donc $7$ est valeur propre et $\dim E_7(A) \geqslant 1$.
 
-    2. \textbf{Valeur propre 1 :}
-    Calculons $A - I = \begin{pmatrix}
-        2 & 2 & 2 \\
-        2 & 2 & 2 \\
-        2 & 2 & 2
-    \end{pmatrix}$.
-    Cette matrice est de rang $1$ (toutes les colonnes sont colinéaires).
-    D'après le théorème du rang, $\dim \ker(A - I) = 3 - \text{rang}(A-I) = 2$.
-    Donc $\dim E_1(A) = 2$.
+        \item Valeur propre 1 :
+        Calculons $A - I = \begin{pmatrix}
+            2 & 2 & 2 \\
+            2 & 2 & 2 \\
+            2 & 2 & 2
+        \end{pmatrix}$.
+        Cette matrice est de rang $1$ (toutes les colonnes sont colinéaires).
+        D'après le théorème du rang, $\dim \Ker(A - I) = 3 - \text{rang}(A-I) = 2$.
+        Donc $\dim E_1(A) = 2$.
 
-    3. \textbf{Conclusion :}
-    La somme des dimensions des espaces propres est $1 + 2 = 3$, ce qui correspond à la taille de la matrice.
-    On en déduit que $\dim E_7(A)$ est exactement $1$.
-    Ainsi, la famille $(V_1)$ est bien une base de $E_7(A)$.
+        \item Conclusion :
+        La somme des dimensions des espaces propres est $1 + 2 = 3$, ce qui correspond à la taille de la matrice.
+        On en déduit que $\dim E_7(A)$ est exactement $1$.
+        Ainsi, la famille $(V_1)$ est bien une base de $E_7(A)$.
 
-    \avspace Le polynôme caractéristique est donc $\chi_A(X) = (X - 7)(X - 1)^2$.
+        \avspace Le polynôme caractéristique est donc $\chi_A(X) = (X - 7)(X - 1)^2$.
 
-    $\begin{pmatrix}
-        x \\
-        y \\
-        z
-    \end{pmatrix} \in E_1(A)$ ssi $2x + 2y + 2z = 0$ ssi $x + y + z = 0$.
+        $\begin{pmatrix}
+            x \\
+            y \\
+            z
+        \end{pmatrix} \in E_1(A)$ ssi $2x + 2y + 2z = 0$ ssi $x + y + z = 0$.
 
-    Une base est $\begin{pmatrix}
-        1 \\
-        -1 \\
-        0
-    \end{pmatrix}, \begin{pmatrix}
-        0 \\
-        1 \\
-        -1
-    \end{pmatrix}$. Posons $D = \begin{pmatrix}
-        7 & 0 & 0 \\
-        0 & 1 & 0 \\
-        0 & 0 & 1
-    \end{pmatrix}$ et $P = \begin{pmatrix}
-        1 & 1 & 0 \\
-        1 & -1 & 1 \\
-        1 & 0 & -1
-    \end{pmatrix}$.
+        Une base est $\begin{pmatrix}
+            1 \\
+            -1 \\
+            0
+        \end{pmatrix}, \begin{pmatrix}
+            0 \\
+            1 \\
+            -1
+        \end{pmatrix}$. Posons $D = \begin{pmatrix}
+            7 & 0 & 0 \\
+            0 & 1 & 0 \\
+            0 & 0 & 1
+        \end{pmatrix}$ et $P = \begin{pmatrix}
+            1 & 1 & 0 \\
+            1 & -1 & 1 \\
+            1 & 0 & -1
+        \end{pmatrix}$.
 
-    Alors $A = P D P^{-1}$ et $P$ est inversible.
+        Alors $A = P D P^{-1}$ et $P$ est inversible.
+    \end{enumerate}
 \end{exemple}
 
-
-
-\subsection{Applications }
+\subsection{Applications}
 
 \begin{proposition}{Puissance d'une matrice diagonalisable}{}
     Soit $A \in \mathscr M_n(\K)$ diagonalisable. Notons $A = PDP^{-1}$ avec $P \in GL_n(\K)$ et $D$ diagonale.
-    Alors par récurrence, $$\forall k \in \N, \, A^k = P D^k P^{-1}$$
+    Alors par récurrence, \[\forall k \in \N, \, A^k = P D^k P^{-1}\]
 \end{proposition}
 
 \begin{proposition}{Suites récurrentes et matrices}{}
     Soient $(u_n)_{n \in \N}, (v_n)_{n \in \N}$ et $(w_n)_{n \in \N}$ définies par leur 
     premier terme et une relation de récurrence du type 
-    $$\forall n \in \N : \begin{cases}
+    \[\forall n \in \N : \begin{cases}
         u_{n + 1} = \alpha u_n + \beta v_n + \gamma w_n \\
         v_{n + 1} = \alpha' u_n + \beta' v_n + \gamma' w_n \\
         w_{n + 1} = \alpha'' u_n + \beta'' v_n + \gamma'' w_n
-    \end{cases}$$
+    \end{cases}\]
 
     Alors en posant $A = \begin{pmatrix}
         \alpha & \beta & \gamma \\
@@ -1341,15 +1348,15 @@ avec $A \in \mathscr M_n(\R)$, c'est-à-dire qu'en notant $X(t) = \begin{pmatrix
 x_1(t) \\
 \vdots \\
 x_n(t)
-\end{pmatrix}$, on a $$\forall t \in \R, \,(S) \begin{cases}
+\end{pmatrix}$, on a \[\forall t \in \R, \,(S) \begin{cases}
 \ds x_1'(t) & = \sum_{j = 1 }^{n } a_{1j} x_j(t) \\
 & \vdots \\
 \ds x_n'(t) & = \sum_{j = 1 }^{ n } a_{nj} x_j(t)
-\end{cases}$$
+\end{cases}\]
 
 et donc si on arrive à diagonaliser $A$, on peut écrire $A = PDP^{-1}$ avec $D$ diagonale
 et alors en posant $Y(t) = P^{-1} X(t)$, on a $Y \in \mathscr C^1(\R, \R^n)$ et
-$$\forall t \in \R, \, Y'(t) = P^{-1} X'(t) $$ car $U \mapsto P^{-1} U$ est linéaire et donc dérivable en chaque point.
+\[\forall t \in \R, \, Y'(t) = P^{-1} X'(t)\] car $U \mapsto P^{-1} U$ est linéaire et donc dérivable en chaque point.
 
 Donc $(S) \iff Y'(t) = D Y(t)$ que l'on résout facilement. 
 
@@ -1429,7 +1436,7 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     Identique à la preuve de la proposition sur la diagonalisabilité.
 \end{proof}
 
-\begin{theoreme}{caractérisation trigonalisable par le polynôme caractéristique}{}
+\begin{theoreme}{Caractérisation trigonalisable par le polynôme caractéristique}{}
     Un endomorphisme est trigonalisable ssi son polynôme caractéristique est scindé. 
 
     Il en est de même pour les matrices carrées.
@@ -1438,11 +1445,11 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 \idee{Par récurrence.}
 
 \begin{proof}
-    Avec le point de vu matriciel par récurrence sur la taille de la matrice.
+    $\Leftarrow$ Avec le point de vu matriciel par récurrence sur la taille de la matrice.
 
     Soit $A \in \mathscr M_1(\K)$. Alors $A = (a)$ est triangulaire supérieure donc trigonalisable.
 
-    HR : supposons le résultat vrai pour toute matrice de taille $\leqslant n$. 
+    \uline{Hypothèse de réccurrence :} supposons le résultat vrai pour toute matrice de taille $\leqslant n$. 
 
     Soit $A \in \mathscr M_{n + 1}(\K)$ telle que $\chi_A$ soit scindé.
 
@@ -1489,14 +1496,14 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     \end{pmatrix}$ qui est triangulaire supérieure.
 \end{proof}
 
-\begin{corollaire}{trigonalisabilité sur $\C$}{}
+\begin{corollaire}{Trigonalisabilité sur $\C$}{}
     Dans un $\C$-espace vectoriel de dimension finie, tout endomorphisme est trigonalisable.
 
     Toute matrice de $\mathscr M_n(\C)$ est trigonalisable.
 \end{corollaire}
 
 
-\begin{corollaire}{polynôme caractéristique d'une matrice trigonalisable}{}
+\begin{corollaire}{Polynôme caractéristique d'une matrice trigonalisable}{}
     Si $A$ est trigonalisable, alors $A = P \begin{pmatrix}
         \lambda_1 & * & \cdots & * \\
         0 & \lambda_2 & \cdots & * \\
@@ -1507,20 +1514,19 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     Donc $\displaystyle \chi_A(X) = \prod_{i = 1 }^{ n } (X - \lambda_i)$ est scindé.
 \end{corollaire}
 
-
 \begin{exemple}
     $A = \begin{pmatrix}
         2 & -2 & -3 \\
         2 & -1 & -6 \\
         -1 & 2 & 4
-    \end{pmatrix}$, et alors $A - I$ est de rang $1$. Donc $\dim \ker (A - I) = 2$, donc 
-    $1$ est valeur propre de multiplicité $\leqslant 2$.
+    \end{pmatrix}$, et alors $A - I$ est de rang $1$. Donc $\dim \Ker (A - I) = 2$, donc 
+    $1$ est valeur propre de multiplicité $\geqslant 2$.
 
     Donc $\chi_A(X) = (X - 1)^2 (X - a)$ avec $a \in \R$.
 
-    Or $\tr A = 3 = 2 + a$ donc $a = 1$ et donc $\chi_A(X) = (X - 1)^3$.
+    Or $\tr A = 5 = 2 + a$ donc $a = 3$ et donc $\chi_A(X) = (X - 1)^2(X - 3)$.
 
-    Donc $1$ est valeur propre de multiplicité $3$, $A$ non diagonalisable
+    Donc $1$ est valeur propre de multiplicité $2$, $A$ non diagonalisable
     mais $\chi_A$ est scindé donc $A$ est trigonalisable.
 
     \avspace Cherchons les vecteurs propres de $A$. 
@@ -1545,7 +1551,7 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
         0
     \end{pmatrix}$.
 
-    Alors $Ar_3 = \begin{pmatrix}
+    Alors $Ae_3 = \begin{pmatrix}
         2 \\
         2 \\
         -1
@@ -1559,14 +1565,14 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 \end{exemple}
 
 
-\subsection{Trace et déterminant }
+\subsection{Trace et déterminant}
 
 \begin{proposition}{Trace et déterminant d'un endomorphisme trigonalisable}{}
     Soit $u \in \mathscr L(E)$ (resp $A \in \mathscr M_n(\K)$) tel que $\chi_u$ (resp $\chi_A$) soit scindé, 
     c'est-à-dire que $u$ (resp $A$) est trigonalisable.
 
     Notons $\displaystyle \chi_u = \prod_{i = 1 }^{ p } (X - \lambda_i)^{m_i}$ avec $\lambda_1, \ldots, \lambda_p$ 
-    deux à deux distincts. Alors 
+    deux à deux distincts. Alors :
     \begin{itemize}
         \item $\tr(u) = \displaystyle \sum_{i = 1 }^{ p } m_i \lambda_i$
         \item $\det(u) = \displaystyle \prod_{i = 1 }^{ p } \lambda_i^{m_i}$
@@ -1574,19 +1580,12 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 \end{proposition}
 
 \begin{proof}
-    Par trigonalisation, il existe $B$ base de $E$ telle que 
-
-    $M_B(u) = \begin{pmatrix}
-        \lambda_1 & * & \cdots & * \\
-        0 & \lambda_2 & \cdots & * \\
-        \vdots & \vdots & \ddots & \vdots \\
-        0 & 0 & \cdots & \lambda_n
-    \end{pmatrix}$, d'où le résultat par calcul. 
+    Déjà fait plus tôt dans le chapitre.
 \end{proof}
 
 \begin{corollaire}{LHP}{}
-    Soit $A \in \mathscr M_n(\K)$ trigonalisable, alors 
-
+    Soit $A \in \mathscr M_n(\K)$ trigonalisable, alors :
+    
     $A = PTP^{-1}$ avec $T = \begin{pmatrix}
         \lambda_1 & * & \cdots & * \\
         0 & \lambda_2 & \cdots & * \\
@@ -1594,12 +1593,12 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
         0 & 0 & \cdots & \lambda_n
     \end{pmatrix}$ et $P \in GL_n(\K)$
     donc pour $k \in \N$, 
-    $$A^k = P T^k P^{-1} \text{ avec } T^k = \begin{pmatrix}
+    \[A^k = P T^k P^{-1} \text{ avec } T^k = \begin{pmatrix}
         \lambda_1^k & * & \cdots & * \\
         0 & \lambda_2^k & \cdots & * \\
         \vdots & \vdots & \ddots & \vdots \\
         0 & 0 & \cdots & \lambda_n^k
-    \end{pmatrix}$$
+    \end{pmatrix}\]
 
     Donc $\tr(A^k) = \displaystyle \sum_{i = 1 }^{ p } m_i\lambda_i^k$.
 \end{corollaire}
@@ -1609,7 +1608,6 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     supérieur à 1 ont cette valeur propre répétée avec multiplicité sur la 
     diagonale les unes à la suite des autres.
 \end{remarque}
-
 
 \begin{exemple}
     $A = \begin{pmatrix}
@@ -1631,17 +1629,16 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
             & 1 & & & 1 & \\
             & & & & & 1
         \end{pmatrix}$ a $n$ colonnes identiques, 
-        
         donc est de rang $\leqslant n + 1$.
 
-        Donc (théorme du rang), $\dim \ker(A + 2I) \geqslant 2n - (n + 1) = n - 1$.
+        Donc (théorme du rang), $\dim \Ker(A + 2I) \geqslant 2n - (n + 1) = n - 1$.
 
         Donc $-2$ valeur propre de multiplicité $\geqslant n - 1$.
 
         Par le même raisonnement, $A$ possède $n$ colonnes identiques, donc est 
         de rang $\leqslant n + 1$.
 
-        Donc (théorème du rang), $\dim \ker(A - I) \geqslant 2n - (n + 1) = n - 1$.
+        Donc (théorème du rang), $\dim \Ker(A - I) \geqslant 2n - (n + 1) = n - 1$.
 
         Donc $0$ valeur propre de multiplicité $\geqslant n - 1$.
 
@@ -1673,7 +1670,7 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 \end{exemple}
 
 \section{Polynômes d'endomorphismes et de matrices carrées}
-\subsection{Morphisme d'algèbre }
+\subsection{Morphisme d'algèbre}
 
 \begin{theoreme}{Morphisme d'algèbre polynôme}{}
     Soit $E$ un $\K$-espace vectoriel, $u \in \mathscr L(E)$ et 
@@ -1683,7 +1680,7 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 
     Alors l'application $\fonction{\varphi_u}{\K[X]}{\mathscr L(E)}{P}{P(u)}$ est un morphisme d'algèbres.
 
-    Son image est notée $\K[u]$, c'est une sous algèbre commutative de $\mathscr L(E)$
+    Son image est notée $\K[u]$, c'est une sous-algèbre commutative de $\mathscr L(E)$
     appelée algèbre des polynômes en $u$.
 
     Son noyau est un idéal de $\K[X]$ appelé idéal des polynômes annulateurs de $u$.
@@ -1694,13 +1691,13 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 
     Alors l'application $\fonction{\varphi_A}{\K[X]}{\mathscr M_n(\K)}{P}{P(A)}$ est un morphisme d'algèbres.
 
-    Son image notée $\K[A]$ est une sous algèbre commutative de $\mathscr M_n(\K)$ appelée 
-    sous algèbre des polynômes en $A$.
+    Son image notée $\K[A]$ est une sous-algèbre commutative de $\mathscr M_n(\K)$ appelée 
+    sous-algèbre des polynômes en $A$.
 
     Son noyau est un idéal de $\K[X]$ appelé idéal des polynômes annulateurs de $A$.
 
     De plus, si $E$ est de dimension finie $n$, $B$ base de $E$ et $A = M_B(u)$, alors
-    $\forall P \in \K[X], \, P(A) = M_B(P(u))$ et donc $\ker \varphi_u = \ker \varphi_A$.
+    $\forall P \in \K[X], \, P(A) = M_B(P(u))$ et donc $\Ker \varphi_u = \Ker \varphi_A$.
 \end{theoreme}
 
 \begin{proof}
@@ -1712,31 +1709,28 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     $\alpha, \beta \in \K$ alors $\displaystyle\alpha P + \beta Q = \sum_{k = 0 }^{n } (\alpha a_k + \beta b_k) X^k$.
 
     Donc 
-    \begin{align}
+    \begin{align*}
         \varphi_u(\alpha P + \beta Q) & = (\alpha P + \beta Q)(u) \\
         & = \sum_{k = 0 }^{ N } (\alpha a_k + \beta b_k) u^k \\
         & = \alpha \sum_{k = 0 }^{ N } a_k u^k + \beta \sum_{k = 0 }^{ N } b_k u^k \\
         & = \alpha P(u) + \beta Q(u) \\
-    \end{align}
+    \end{align*}
 
     $\displaystyle PQ = \sum_{k = 0 }^{ 2N } c_k X^k$ avec $\displaystyle c_k = \sum_{i = 0 }^{ k } a_i b_{k - i}$.
 
     Donc $\displaystyle (PQ)(u) = \sum_{k = 0 }^{ 2N } c_k u^k$ c'est-à-dire 
-
     $\displaystyle (PQ)(u) = \sum_{k = 0 }^{ N} \sum_{i = 0 }^{k } a_i b_{k - i} u^k$.
 
-    Or $\displaystyle P(u) \circ Q(u) = (\sum_{i = 0 }^{ N } a_i u^i)\circ( \sum_{j = 0 }^{ N } b_j u^j)
+    Or $\displaystyle P(u) \circ Q(u) = \left(\sum_{i = 0}^N a_i u^i\right)\circ \left(\sum_{j = 0}^N b_j u^j\right)
     = \sum_{i = 0 }^{ 2N} \sum_{j = 0 }^{2N } a_i b_j u^{i + j}$.
 \end{proof}
-
-
 
 \begin{exemple}
     Soit $A \in \mathscr M_n(\K)$ telle que $A^2 = 3A - 2 I_n$. 
 
     Posons $P = X^2 - 3X + 2 = (X - 1)(X - 2)$.
 
-    Alors $P(A) = 0$ et donc $P$ est annulateur de $A$ : $P \in \ker \varphi_A$.
+    Alors $P(A) = 0$ et donc $P$ est annulateur de $A$ : $P \in \Ker \varphi_A$.
 
     Effectuons la division euclidienne de $X^k$ par $P$. $X^k = PQ_k + R_k$ avec 
     $\deg R_k < \deg P = 2$.
@@ -1750,50 +1744,47 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     Or $P(A) = 0$ donc $A^k = a_k (A - I_n) + b_k (A - 2 I_n)$.
 
     Evaluons maintenant la relation en $1$ et $2$ les racines de $P$ : 
-    \begin{align}
+    \begin{align*}
         1^k & = a_k (1 - 1) + b_k (1 - 2) = -b_k \\
         2^k & = a_k (2 - 1) + b_k (2 - 2) = a_k
-    \end{align}
+    \end{align*}
 
     Donc $A^k = 2^k (A - I_n) - A + 2 I_n$.
 \end{exemple}
 
-
-\subsection{Polynôme minimal }
+\subsection{Polynôme minimal}
 
 \begin{theoreme}{Polynôme minimal d'endomorphismes}{}
     \index{Polynôme!minimal}
     Soit $E$ un $\K$-espace vectoriel de dimension finie et $u \in \mathscr L(E)$.\\
-    Alors $\ker \varphi_u  = \{P \in \K[X], P(u) = 0\} \neq \{0\}$ donc il existe un unique 
-    polynôme unitaire appelé polynôme minimal de $u$ et noté $\mu_u$ tel que 
-    $$\ker \varphi_u = \mu_u \K[X]$$
+    Alors $\Ker \varphi_u  = \{P \in \K[X], P(u) = 0\} \neq \{0\}$ donc il existe un unique 
+    polynôme unitaire appelé polynôme minimal de $u$ et noté $\mu_u$ tel que :
+    \[\Ker \varphi_u = \mu_u \K[X]\]
     Cet idéal est appelé idéal des polynômes annulateurs de $u$.
 \end{theoreme}
 
-\idee{
-    Dimension
-}
+\idee{Dimension.}
 
 \begin{proof}
     $\varphi_u: \K[X] \to \mathscr L(E)$ est un morphisme d'algèbres.
 
     $\im \varphi_u \subset \mathscr L(E)$ donc est de dimension finie.
 
-    Si on avait $\ker \varphi_u = \{0\}$, alors $\K[X]$ en serait un supp, 
+    Si on avait $\Ker \varphi_u = \{0\}$, alors $\K[X]$ en serait un supp, 
     donc (lemme du th du rang), il serait isomorphe à $\im \varphi_u$.
 
     Or $\K[X]$ de dimension infinie, et $\im \varphi_u$ de dimension finie : absurde. 
 
-    Donc $\ker \varphi_u \neq \{0\}$.
+    Donc $\Ker \varphi_u \neq \{0\}$.
 
-    $\K[X]$ est un anneau principal, donc $\ker \varphi_u$ est engendré par un unique polynôme unitaire
+    $\K[X]$ est un anneau principal, donc $\Ker \varphi_u$ est engendré par un unique polynôme unitaire
 \end{proof}
 
 \begin{theoreme}{Polynôme minimal matriciel}{}
     Soit $E$ un $\K$-espace vectoriel de dimension finie et $A \in \mathscr M_n(\K)$. \\
-    Alors $\ker \varphi_A = \{P \in \K[X], P(A) = 0\} \neq \{0\}$ donc il existe un unique
-    polynôme unitaire appelé polynôme minimal de $A$ et noté $\mu_A$ tel que
-    $$\ker \varphi_A = \mu_A \K[X]$$
+    Alors $\Ker \varphi_A = \{P \in \K[X], P(A) = 0\} \neq \{0\}$ donc il existe un unique
+    polynôme unitaire appelé polynôme minimal de $A$ et noté $\mu_A$ tel que :
+    \[\Ker \varphi_A = \mu_A \K[X]\]
     Cet idéal est appelé idéal des polynômes annulateurs de $A$.
 \end{theoreme}
 
@@ -1807,19 +1798,19 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 \end{theoreme}
 
 \begin{proof}
-    $\ker \varphi_u = \ker \varphi_A$ donc les polynômes minimaux sont égaux.
+    $\Ker \varphi_u = \Ker \varphi_A$ donc les polynômes minimaux sont égaux.
 \end{proof}
 
 \begin{remarque}
     $\deg \mu_A \geqslant 1$ car sinon $\mu_A$ serait constant égal à $1$ et donc
-    $\ker \varphi_A = \K[X]$ ce qui est absurde.
+    $\Ker \varphi_A = \K[X]$ ce qui est absurde.
 
     \avspace Si $\deg \mu_A = 1$ alors $\mu_A = X - \alpha$ et en ce cas 
     $\mu_A(A) = 0$ donc $A = \alpha I_n$.
 
     Ainsi $\deg \mu_A = 1$ ssi $A$ est la matrice d'une homothétie.
 
-    \avspace Pour trouver $\mu_A$ on peut utiliser l'algo suivant : 
+    \avspace Pour trouver $\mu_A$ on peut utiliser l'algorithme suivant : 
     \begin{itemize}
         \item Si $A$ est ma matrice d'une homothétie, alors $\deg \mu_A = 1$ et $\mu_A = X - \alpha$.
         \item Sinon, si $(\id, A, A^2)$ est liée alors $\deg \mu_A = 2$. Si elle est libre on itère 
@@ -1864,14 +1855,14 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     De plus il est de degré minimal, donc $\mu_A = X^3 - 2X^2 - 2X + 4$.
 \end{exemple}
 
-\begin{theoreme}{dimension de l'algèbre des polynômes d'un endomorphisme}{}
+\begin{theoreme}{Dimension de l'algèbre des polynômes d'un endomorphisme}{}
     Soit $u \in \mathscr L(E)$ un $\K$-espace vectoriel de dimension finie, 
     de polynôme minimal $\mu_u$. 
 
     Alors $\dim \K[u] = \deg \mu_u$ et $(\id, u, \ldots, u^{\deg \mu_u - 1})$ est une base de $\K[u]$.
 \end{theoreme}
 
-\begin{theoreme}{dimension de l'algèbre des polynômes d'une matrice}{}
+\begin{theoreme}{Dimension de l'algèbre des polynômes d'une matrice}{}
     Soit $A \in \mathscr M_n(\K)$ de polynôme minimal $\mu_A$.
 
     Alors $\dim \K[A] = \deg \mu_A$ et $(I_n, A, \ldots, A^{\deg \mu_A - 1})$ est une base de $\K[A]$.
@@ -1882,7 +1873,7 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 
     $\tilde \varphi_A$ est une application linéaire. 
 
-    Si $P \in \ker \tilde \varphi_A$, alors $P(A) = 0$ et donc $\mu_A | P$.
+    Si $P \in \Ker \tilde \varphi_A$, alors $P(A) = 0$ et donc $\mu_A | P$.
 
     Or $\deg \mu_A > \deg P$ et donc $P = 0$.
 
@@ -1989,7 +1980,7 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     Donc $\lambda$ n'est pas racine de $\mu_u$.
 \end{proof}
 
-\begin{theoreme}{Cayley Hamilton}{}
+\begin{theoreme}{Cayley-Hamilton}{}
     Soit $E$ un $\K$-espace vectoriel de dimension finie et $u \in \mathscr L(E)$.
 
     Alors $\mu_u | \chi_u$, c'est-à-dire que $\chi_u(u) = 0$. 
@@ -2001,7 +1992,7 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 \idee{Construire une base avec des vecteurs de la forme $x, u(x), \ldots, u^k(x)$.}
 
 \begin{proof}
-    Non exigible.
+    (Non exigible)
 
     Soit $u \in \mathscr L(E)$, $E$ de dimension finie. On veur montrer que 
     $\forall x \in E, \, (\chi_u(u))(x) = 0$.
@@ -2032,32 +2023,30 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
         \vdots & \vdots & \ddots & \vdots & \vdots \\
         0 & 0 & \cdots & 1 & \alpha_N
     \end{pmatrix}$ matrice compagnon de 
-    
     $\displaystyle Q(X) = X^{N + 1} - \sum_{k = 0 }^{ N } \alpha_k X^k$.
 
     Or $\chi_{\tilde u} \mid \chi_u$ donc $\exists P \in \K[X], \, \chi_u = P \cdot \chi_{\tilde u}$.
 
-    Donc 
-
-    \begin{align}
+    Donc :
+    \begin{align*}
         (\chi_u(u))(x) & = ((P \cdot \chi_{\tilde u})(u))(x) \\
         & = (P(u) \circ \chi_{\tilde u}(u))(x) \\
         & = P(u)(\chi_{\tilde u}(u)(x)) \\
-    \end{align}
+    \end{align*}
 
     Or $\displaystyle (\chi_{\tilde u}(\tilde u))(x) = (u^{N + 1} - \sum_{k = 0 }^{ N } \alpha_k u^k)(x) = e_{N + 1} - \sum_{k = 0 }^{ N } \alpha_k e_k = 0$.
 \end{proof}
 
-\begin{corollaire}{polynôme minimal et polynôme caractéristique}{}
+\begin{corollaire}{Polynôme minimal et polynôme caractéristique}{}
     Soit $u \in \mathscr L(E)$ un $\K$-espace vectoriel de dimension finie $n$.
 
     Dans le cas où $\chi_u$ est scindé (ce qui est toujours le cas si $\K = \C$), 
     notons $\Sp(u) = \{\lambda_1, \ldots, \lambda_p\}$. On a alors : 
-    $$\chi_u = \displaystyle \prod_{j = 1 }^{ p } (X - \lambda_j)^{m_j}$$
+    \[\chi_u = \displaystyle \prod_{j = 1 }^{ p } (X - \lambda_j)^{m_j}\]
 
     Avec $\ds \sum_{j = 1 }^{p } m_j = n$.
     Alors : 
-    $$\mu_u = \displaystyle \prod_{j = 1 }^{ p } (X - \lambda_j)^{k_j}$$
+    \[\mu_u = \displaystyle \prod_{j = 1 }^{ p } (X - \lambda_j)^{k_j}\]
 
     De plus on a : 
     \begin{itemize}
@@ -2069,14 +2058,14 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 \subsection{Lien avec la réduction}
 
 \begin{theoreme}{Lemme de décomposition des noyaux}{}
-    Soient $P_1, \dots, P_k \in \K[X]$ deux à deux premiers entre eux et 
-    $$P = \displaystyle \prod_{j = 1 }^{ k } P_j$$   
+    Soient $P_1, \dots, P_k \in \K[X]$ deux à deux premiers entre eux et :
+    \[P = \displaystyle \prod_{j = 1 }^{ k } P_j\]   
     
-    Soit $u \in \mathscr L(E)$ alors 
-    $$\displaystyle \ker P(u) = \bigoplus_{j = 1 }^{ k } \ker P_j(u)$$
+    Soit $u \in \mathscr L(E)$ alors :
+    \[\displaystyle \Ker P(u) = \bigoplus_{j = 1 }^{ k } \Ker P_j(u)\]
 \end{theoreme}
 
-\idee{Bézout}
+\idee{Bézout.}
 
 \begin{proof}
     Par récurrence sur $k$. 
@@ -2085,47 +2074,47 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 
     Si $k = 2$, soit $P_1, P_2 \in \K[X]$ premiers entre eux et $P = P_1 P_2$.
 
-    Soit $x \in \ker P(u)$. 
+    Soit $x \in \Ker P(u)$. 
 
     Par le théorème de Bézout, il existe $U, V \in \K[X]$ tels que $U P_1 + V P_2 = 1$.
 
     Par le morphisme d'algèbre $P \mapsto P(u)$, on a 
     $\id_E = P_1(u) \circ U(u) + P_2(u) \circ V(u)$ donc 
 
-    $$x = \underbrace{(P_1(u))((U(u))(x))}_{= x_1} + \underbrace{(P_2(u))((V(u))(x))}_{= x_2}$$
+    \[x = \underbrace{(P_1(u))((U(u))(x))}_{= x_1} + \underbrace{(P_2(u))((V(u))(x))}_{= x_2}\]
 
-    \begin{align}
+    \begin{align*}
         (P_1(u))(x_2) & = (P_1(u) \circ P_2(u) \circ V(u))(x) \\
         & = ((P_1 P_2V)(u))(x) \\
         & = ((PV)(u))(x) \\
         & = 0
-    \end{align}
+    \end{align*}
 
-    Donc $x_2 \in \ker P_1(u)$. De même, $x_1 \in \ker P_2(u)$.
+    Donc $x_2 \in \Ker P_1(u)$. De même, $x_1 \in \Ker P_2(u)$.
 
-    Donc $\ker P(u) \subset \ker P_1(u) + \ker P_2(u)$.
+    Donc $\Ker P(u) \subset \Ker P_1(u) + \Ker P_2(u)$.
 
 
-    \lvspace Soit $x \in \ker P_1(u) + \ker P_2(u)$, alors $\exists y \in \ker P_1 (u), 
-    \exists z \in \ker P_2(u)$ tels que $x = y + z$.
+    \lvspace Soit $x \in \Ker P_1(u) + \Ker P_2(u)$, alors $\exists y \in \Ker P_1 (u), 
+    \exists z \in \Ker P_2(u)$ tels que $x = y + z$.
 
     $P(u)(x) = (P(u))(y) + (P(u))(z) = P_2(u)(P_1(u)(y)) + P_1(u)(P_2(u)(z)) = 0$. 
 
-    Donc $\ker P_1 (u) + \ker P_2(u) \subset \ker P(u)$ d'où l'égalité. 
+    Donc $\Ker P_1 (u) + \Ker P_2(u) \subset \Ker P(u)$ d'où l'égalité. 
 
-    Soit $x \in \ker P_1(u) \cap \ker P_2(u)$. Par bézout, 
+    Soit $x \in \Ker P_1(u) \cap \Ker P_2(u)$. Par bézout, 
 
     $x = U(u)(P_1(u)(x)) + V(u)(P_2(u)(x)) = 0$ donc l'intersection est réduite à $\{0\}$.
 
-    \uindent{Hypthèse de récurrence } Supposons le résultat vrai pour $k$ polynômes. 
+    \uline{Hypthèse de récurrence :} Supposons le résultat vrai pour $k$ polynômes. 
 
     Soient $P_1, \dots, P_{k + 1} \in \K[X]$ deux à deux premiers entre eux et posons 
     $P = \displaystyle \prod_{i = 1}^{ k + 1 } P_i$ et $Q = \displaystyle \prod_{i = 1 }^{ k } P_i$.
 
     Alors $P = Q \cdot P_{k + 1}$ et $Q \wedge P_{k + 1} = 1$ avec le résultat pour $k = 2$.
 
-    $\ker P(u) = \ker Q(u) \oplus \ker P_{k + 1}(u)$. Or (HR), 
-    $\ker(Q(u)) = \bigoplus_{i = 1 }^{ k } \ker P_i(u)$ et la conclusion par associativité de 
+    $\Ker P(u) = \Ker Q(u) \oplus \Ker P_{k + 1}(u)$. Or (HR), 
+    $\Ker(Q(u)) = \bigoplus_{i = 1 }^{ k } \Ker P_i(u)$ et la conclusion par associativité de 
     la somme directe.
 \end{proof}
 
@@ -2134,10 +2123,10 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     Soit $u \in \mathscr L(E)$ et $P$ polynôme annulateur de $u$. Supposons que 
     $P = \displaystyle \prod_{i = 1}^{ k } P_i$ avec $P_1, \ldots, P_k$ deux à deux premiers entre eux.
 
-    Alors par le lemme des noyaux, $\ker P(u) = \bigoplus_{i = 1 }^{ k } \ker P_i(u)$.
+    Alors par le lemme des noyaux, $\ds \Ker P(u) = \bigoplus_{i = 1 }^{ k } \Ker P_i(u)$.
 
-    Or $P(u) = 0$ donc $\ker P(u) = E$. Donc 
-    $$E = \bigoplus_{i = 1 }^{ k } \ker P_i(u)$$
+    Or $P(u) = 0$ donc $\Ker P(u) = E$. Donc :
+    \[E = \bigoplus_{i = 1 }^{ k } \Ker P_i(u)\]
 \end{corollaire}
 
 \begin{theoreme}{Caractérisation de la diagonalisabilité}{}
@@ -2180,11 +2169,11 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     et $P(u) = 0$.
 
     Les $(X - \lambda_i)$ sont des polynômes deux à deux premiers entre eux. Donc 
-    (lemme des noyaux) $E = \displaystyle \bigoplus_{i = 1 }^{ k } \ker (u - \lambda_i \id)$.
+    (lemme des noyaux) $E = \displaystyle \bigoplus_{i = 1 }^{ k } \Ker (u - \lambda_i \id)$.
 
     Notons $\lambda_1, \dots, \lambda_p$ les $\lambda_i$ pour lesquels ce noyau est non trivial.
 
-    Donc $E = \displaystyle \bigoplus_{i = 1 }^{ p } \ker (u - \lambda_i \id) $ d'où le (1).
+    Donc $E = \displaystyle \bigoplus_{i = 1 }^{ p } \Ker (u - \lambda_i \id) $ d'où le (1).
 \end{proof}
 
 \begin{exemple}
@@ -2192,7 +2181,7 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
         1 & 2 & 4 \\
         -1 & 3 & 5 \\
         3 & 1 & 3 
-    \end{pmatrix}$ eet $L_3 + L_2 = 2L_1$. $A$ n'est pas inversible, donc $0$ est valeur propre de $A$.
+    \end{pmatrix}$ et $L_3 + L_2 = 2L_1$. $A$ n'est pas inversible, donc $0$ est valeur propre de $A$.
 
     $\begin{pmatrix}
         1 \\ 1 \\ 1
@@ -2202,8 +2191,8 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 
     Donc $\chi_A(X) = X^2 (X - 7)$ et $\dim E_7(A) = 1$ car valeur propre simple.
 
-    $\dim \ker A \geqslant 1$ et $\rg A \leqslant 2$, or $\rg A \notin \{0, 1\}$ (car $L_1$ et $L_2$
-    sont libres) donc $\rg A = 2$ et donc $\dim \ker A = 1$.
+    $\dim \Ker A \geqslant 1$ et $\rg A \leqslant 2$, or $\rg A \notin \{0, 1\}$ (car $L_1$ et $L_2$
+    sont libres) donc $\rg A = 2$ et donc $\dim \Ker A = 1$.
 
     $A$ non diagonalisable or $\mu_A \mid \chi_A$ et a les mêmes racines et unitaire donc 
     $\mu_A \in \{X(X - 7), X^2(X - 7)\}$ or $A$ non diagonalisable sonc $\mu_A$ n'est pas scindé à racines simples donc 
@@ -2218,7 +2207,6 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     Alors $\mu_{\tilde u} \mid \mu_u$.
 \end{proposition}
 
-
 \begin{proof}
     Soit $x \in F$.
 
@@ -2227,7 +2215,7 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     Donc $\mu_{\tilde u} \mid \mu_u$.
 \end{proof}
 
-\begin{corollaire}{endomorphisme induit et diagonalisabilité}{}
+\begin{corollaire}{Endomorphisme induit et diagonalisabilité}{}
     Un endomorphisme induit par un endomorphisme diagonalisable est lui aussi diagonalisable.
 \end{corollaire}
 
@@ -2245,6 +2233,8 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 
     On dit que $u$ et $v$ sont codiagonalisables.
 \end{corollaire}
+
+\marginenote{Classique}{Cette proposition est très utile et sera reprouvée très souvent en exercice.}
 
 \begin{proof}
     Notons $\lambda_1, \dots, \lambda_p$ les valeurs propres de $u$. 
@@ -2290,18 +2280,21 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 
 \subsection{Nilpotence}
 
-\begin{definition}{Endomorphisme et matrice nilpotent}{}
+\begin{definition}{Nilpotence d'un endomorphisme et d'une matrice}{}
     \index{Endomorphisme!nilpotent}
     \index{Matrice!nilpotente}
     Soit $E$ un $\K$-espace vectoriel de dimension finie et $u \in \mathscr L(E)$. 
 
     On dit que $u$ est nilpotent s'il existe $k \geqslant 1$ tel que $u^k = 0$.
 
-    Le plus petit entier vérifiant $u^k = 0$ est appelé indice de nilpotence de $u$.
+    Le plus petit entier $k$ vérifiant $u^k = 0$ est appelé indice de nilpotence de $u$.
     
     De même pour les matrices. 
 \end{definition}
 
+\begin{remarque}
+    L'unique endomorphisme nilpotent d'ordre $1$ est l'endomorphisme nul.
+\end{remarque}
 
 \begin{proposition}{Polynôme minimal et nilpotence}{}
     Soit $u \in \mathscr L(E)$, alors $u$ est nilpotent d'ordre $k$ ssi $\mu_u = X^k$.
@@ -2309,15 +2302,15 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 \end{proposition}
 
 \begin{proof}
-    Si $u$ nilpotent d'ordre $k$ alors $u^k = 0$, donc $X^k$ annule $u$, 
+    $\Rightarrow$ Si $u$ nilpotent d'ordre $k$ alors $u^k = 0$, donc $X^k$ annule $u$, 
     donc $\mu_u \mid X^k$, donc $\mu_u \in \{X, X^2, \ldots, X^k\}$.
 
     Or $u^{k - 1} \neq 0$ donc $\mu_u \notin \{X, X^2, \ldots, X^{k - 1}\}$, donc $\mu_u = X^k$.
 
-    Réciproquement, si $\mu_u = X^k$ alors $u^k = 0$ et $u^{k - 1} \neq 0$ donc $u$ est nilpotent d'ordre $k$.
+    $\Leftarrow$ Réciproquement, si $\mu_u = X^k$ alors $u^k = 0$ et $u^{k - 1} \neq 0$ donc $u$ est nilpotent d'ordre $k$.
 \end{proof}
 
-\begin{corollaire}{indice de nilpotence et dimension}{}
+\begin{corollaire}{Indice de nilpotence et dimension}{}
     Soit $u \in \mathscr L(E)$ nilpotent d'indice $k$ alors $k \leqslant n$.
 \end{corollaire}
 
@@ -2325,16 +2318,16 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     $\mu_u = X^k \mid \chi_u$ or $\deg \chi_u = n$ donc $k \leqslant n$. 
 \end{proof}
 
-\begin{corollaire}{caractérisation de la nilpotence}{}
+\begin{corollaire}{Caractérisation de la nilpotence}{}
     Soit $u \in \mathscr L(E)$, alors $u$ est nilpotent ssi $u$ est trigonalisable et $0$ est son unique valeur
     propre. 
 \end{corollaire}
 
 \begin{proof}
-    Si $u$ est nilpotent, alors $\exists k, \, \mu_u = X^k$ qui est scindé, donc $u$ est trigonalisable.
+    $\Rightarrow$ Si $u$ est nilpotent, alors $\exists k, \, \mu_u = X^k$ qui est scindé, donc $u$ est trigonalisable.
     De plus les valeurs propres de $u$ sont les racines de $\mu_u$, donc $0$ est l'unique valeur propre.
 
-    Réciproquement, si $u$ est trigonalisable et $0$ unique valeur propre, alors $\mu_u$ est scindé avec 
+    $\Leftarrow$ Réciproquement, si $u$ est trigonalisable et $0$ unique valeur propre, alors $\mu_u$ est scindé avec 
     $0$ comme unique racine. 
 
     Donc $\exists k, \, \mu_u = X^k$ donc $u$ est nilpotent.
@@ -2345,10 +2338,10 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 \end{corollaire}
 
 \begin{proof}
-    Si $u$ est nilpotent, $u$ trigonalisable et $\Sp(u) = \{0\}$ donc $\chi_u$ scindé avec $0$ pour unique 
+    $\Rightarrow$ Si $u$ est nilpotent, $u$ trigonalisable et $\Sp(u) = \{0\}$ donc $\chi_u$ scindé avec $0$ pour unique 
     racine donc $\chi_u = X^n$.
 
-    Si $\chi_u = X^n$ comme $\mu_u \mid \chi_u$, $\exists k, \, \mu_u = X^k$ donc $u$ nilpotente. 
+    $\Leftarrow$ Si $\chi_u = X^n$ comme $\mu_u \mid \chi_u$, $\exists k, \, \mu_u = X^k$ donc $u$ nilpotente. 
 \end{proof}
 
 \begin{remarque}
@@ -2373,9 +2366,9 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
 
     $\begin{pmatrix}
         x \\ y
-    \end{pmatrix} \in \ker A$ ssi $-2x + 4y = 0$
+    \end{pmatrix} \in \Ker A$ ssi $-2x + 4y = 0$
 
-    $\ker A = \Vect e_1$ avec $e_1 = \begin{pmatrix}
+    $\Ker A = \Vect e_1$ avec $e_1 = \begin{pmatrix}
         2 \\ 1
     \end{pmatrix}$.
 
@@ -2388,6 +2381,10 @@ On cherche $B$ avec des coefficients dans $\mathscr C(A)$.
     \end{pmatrix}$.
 \end{exemple}
 
+\begin{remarque}
+    Le seul endomorphisme nilpotent et diagonalisable est le nul,
+    en effet en ce cas $\mu_u$ est scindé à racines simples.
+\end{remarque}
 
 \subsection{Sous-espaces caractéristiques}
 
@@ -2398,21 +2395,21 @@ Dans toute cette partie, on suppose que le polynôme caractéristique est scind�
     Soit $u \in \mathscr L(E)$, $\K$-espace vectoriel de dimension finie. Supposons
     que $\chi_u$ est scindé, $\displaystyle \chi_u = \prod_{i = 1 }^{ p } (X - \lambda_i)^{m_i}$.
 
-    \marginenote{Remarque}{$\ker (u - \lambda_i \id )^{m_i}$ désigne le noyau d'une composition, et non pas d'un produit.}
+    \marginenote{Remarque}{$\Ker (u - \lambda_i \id )^{m_i}$ désigne le noyau d'une composition, et non pas d'un produit.}
     \lvspace \avspace 
 
-    Pour $i \in \ninter{1}{p}$, on définit le sous-espace caractéristique associé à $\lambda_i$ par 
-    $$C_{\lambda_i} = \ker (u - \lambda_i \id )^{m_i}$$
+    Pour $i \in \ninter{1}{p}$, on définit le sous-espace caractéristique associé à $\lambda_i$ par :
+    \[C_{\lambda_i} = \Ker (u - \lambda_i \id )^{m_i}\]
 
-    On a en particulier $E_{\lambda_i}(u) \subset C_{\lambda_i} $
+    On a en particulier $E_{\lambda_i}(u) \subset C_{\lambda_i}$.
 \end{definition}
 
 \begin{theoreme}{Somme directe des sous-espaces caractéristiques}{}
     Soit $u \in \mathscr L(E)$ tel que $\chi_u$ est scindé. Notons 
     $\chi_u = \displaystyle \prod_{i = 1 }^{ p } (X - \lambda_i)^{m_i}$ avec 
     $\lambda_1, \ldots, \lambda_p$ valeurs propres distinctes de $u$
-    et pour tout $i$, $C_{\lambda_i}(u) = \ker (u - \lambda_i \id)^{m_i}$.
-    Alors $$E = \displaystyle \bigoplus_{i = 1 }^{ p } C_{\lambda_i}(u)$$
+    et pour tout $i$, $C_{\lambda_i}(u) = \Ker (u - \lambda_i \id)^{m_i}$.
+    Alors \[E = \displaystyle \bigoplus_{i = 1 }^{ p } C_{\lambda_i}(u)\]
 
     L'espace est donc somme directe des sous-espaces caractéristiques.
 \end{theoreme}
@@ -2425,16 +2422,16 @@ Dans toute cette partie, on suppose que le polynôme caractéristique est scind�
     Posons pour $i \in \ninter 1 k $, $P_i = (X - \lambda_i)^{m_i}$, et
     pour $i \neq j$, $\lambda_i \neq \lambda_j$ donc $P_i$ et $P_j$ sont premiers entre eux.
 
-    Donc par le lemme des noyaux, $\displaystyle \ker \left(\prod_{i = 1 }^{ p } P_i(u) \right) = \bigoplus_{i = 1 }^{ p } \ker P_i(u)$.
+    Donc par le lemme des noyaux, $\displaystyle \Ker \left(\prod_{i = 1 }^{ p } P_i(u) \right) = \bigoplus_{i = 1 }^{ p } \Ker P_i(u)$.
     
-    Donc $\ds \ker \chi_u(u) = \bigoplus_{i = 1 }^{ p } C_{\lambda_i}(u)$, or $\chi_u$ annule $u$ donc 
-    $\ker \chi_u(u) = E$ d'où le résultat.
+    Donc $\ds \Ker \chi_u(u) = \bigoplus_{i = 1 }^{ p } C_{\lambda_i}(u)$, or $\chi_u$ annule $u$ donc 
+    $\Ker \chi_u(u) = E$ d'où le résultat.
 
 \end{proof}
 
-\begin{corollaire}{dimension des sous-espaces caractéristiques}{}
-    Avec les notations du théorème précédent, $$\forall i \in \ninter{1}{p}, 
-    \dim C_{\lambda_i}(u) = m_i$$
+\begin{corollaire}{Dimension des sous-espaces caractéristiques}{}
+    Avec les notations du théorème précédent, \[\forall i \in \ninter{1}{p}, 
+    \dim C_{\lambda_i}(u) = m_i\]
 \end{corollaire}
 
 \begin{proof}
@@ -2442,8 +2439,8 @@ Dans toute cette partie, on suppose que le polynôme caractéristique est scind�
     des sous-espaces stables. 
 
     Dans une base adaptée à cette somme directe, en notant pour tout $i$ 
-    $\tilde u_i$ l'endomorphisme induite par $u$ sur $C_{\lambda_i}(u)$, la 
-    matrice de $u$ est de la forme
+    $\tilde u_i$ l'endomorphisme induit par $u$ sur $C_{\lambda_i}(u)$, la 
+    matrice de $u$ est de la forme :
 
     $M_B(u) = \begin{pmatrix}
         M_1 & 0 & \cdots & 0 \\
@@ -2452,13 +2449,12 @@ Dans toute cette partie, on suppose que le polynôme caractéristique est scind�
         0 & 0 & \cdots & M_p
     \end{pmatrix}$ avec $M_i = M_{\mathcal B_i}(\tilde u_i)$.
 
-    Donc $M_B(u)$ est diagonale par blocs, et donc 
-
-    \begin{align}
+    Donc $M_B(u)$ est diagonale par blocs, donc :
+    \begin{align*}
         \chi_u & = \det (X I_n - M_B(u)) \\
         & = \prod_{i = 1 }^{ p } \det (X I_{\dim C_{\lambda_i}} - M_{B_i}(\tilde u_i)) \\
         & = \prod_{i = 1 }^{ p } \chi_{\tilde u_i}
-    \end{align}
+    \end{align*}
 
     On a pour $i \in \ninter 1 p$ et $x \in C_{\lambda_i}(u)$,
     $(\tilde u_i - \lambda_i \id)^{m_i}(x) = 0$ et notons $n_i = \tilde u_i - \lambda_i \id_{C_{\lambda_i}(u)} \in \mathscr L(C_{\lambda_i}(u))$.
@@ -2477,11 +2473,10 @@ Dans toute cette partie, on suppose que le polynôme caractéristique est scind�
     $\forall i \in \ninter{1}{p}, \, \dim C_{\lambda_i}(u) = m_i$.
 \end{proof}
 
-\begin{corollaire}{sous-espaces caractéristiques et diagonalisabilité}{}
+\begin{corollaire}{Sous-espaces caractéristiques et diagonalisabilité}{}
     Soit $u \in \mathscr L(E)$ diagonalisable et $\Sp (u) = \{\lambda_1, \ldots, \lambda_p\}$
-    alors 
-    
-    $$\forall i \in \ninter{1}{p}, \, E_{\lambda_i}(u) = C_{\lambda_i}(u)$$
+    alors :
+    \[\forall i \in \ninter{1}{p}, \, E_{\lambda_i}(u) = C_{\lambda_i}(u)\]
 \end{corollaire}
 
 \begin{proof}
@@ -2494,9 +2489,7 @@ Dans toute cette partie, on suppose que le polynôme caractéristique est scind�
 \end{proof}
 
 
-\subsubsection{Matrices diagonales par blocs}
-
-Voir quoi faire de ce pavé, si c'est une proposition ou pas et si le titre de la partie a un sens 
+\subsubsection{Traduction matricielle}
 
 Soit $A \in \mathscr M_n(\K)$ associée à $u \in \mathscr L(E)$ dans une base. On suppose 
 $\chi_A$ scindé.
@@ -2506,39 +2499,37 @@ $\chi_A = \chi_u = \displaystyle \prod_{i = 1 }^{ p } (X - \lambda_i)^{m_i}$.
 
 Notons pour tout $i$ : 
 \begin{itemize}
-    \item $C_{\lambda_i}(u) = \ker (u - \lambda_i \id)^{m_i}$
+    \item $C_{\lambda_i}(u) = \Ker (u - \lambda_i \id)^{m_i}$
     \item $\tilde u_i$ l'endomorphisme induit par $u$ sur $C_{\lambda_i}(u)$
     \item $n_i = \tilde u_i - \lambda_i \id_{C_{\lambda_i}(u)}$
 \end{itemize}
 
-Pour tout $i$, $n_i$ est nilpotent d'indice $\leqslant m_i$, 
-$n_i$ est donc trigonalisable (car de polynôme caractéristique $(X)^{m_i}$ scindé).
+Pour tout $i$, $\tilde n_i$ est nilpotent d'indice $\leqslant m_i$, 
+$\tilde n_i$ est donc trigonalisable (car de polynôme caractéristique $(X)^{m_i}$ scindé).
 
-Considérons $B_i$ base de $C_{\lambda_i}(u)$ dans laquelle la matrice de $n_i$ est 
-$$N_i = \begin{pmatrix}
+Considérons $B_i$ base de $C_{\lambda_i}(u)$ dans laquelle la matrice de $\tilde n_i$ est : 
+\[N_i = \begin{pmatrix}
     0 & * & \cdots & * \\
     0 & 0 & \cdots & * \\
     \vdots & \vdots & \ddots & \vdots \\
     0 & 0 & \cdots & 0
-\end{pmatrix}$$ matrice triangulaire stricte. 
+\end{pmatrix}\] matrice triangulaire supérieure stricte. 
 
-La matrice de $\tilde u_i$ dans cette base est donc 
-
-$$M_i = \begin{pmatrix}
+La matrice de $\tilde u_i$ dans cette base est donc :
+\[M_i = \begin{pmatrix}
     \lambda_i & * & \cdots & * \\
     0 & \lambda_i & \cdots & * \\
     \vdots & \vdots & \ddots & \vdots \\
     0 & 0 & \cdots & \lambda_i
-\end{pmatrix}$$ matrice triangulaire de diagonale $\lambda_i$.
+\end{pmatrix}\] matrice triangulaire de diagonale $\lambda_i$.
 
-Donc la matrice de $u$ dans la base $B = B_1 \cup \cdots \cup B_p$ est 
-
-$$A' = M_B(u) = \begin{pmatrix}
+Donc la matrice de $u$ dans la base $B = B_1 \cup \cdots \cup B_p$ est :
+\[A' = M_B(u) = \begin{pmatrix}
     M_1 & 0 & \cdots & 0 \\
     0 & M_2 & \cdots & 0 \\
     \vdots & \vdots & \ddots & \vdots \\
     0 & 0 & \cdots & M_p
-\end{pmatrix}$$ matrice triangulaire de diagonale constituée des valeurs propres de $u$
+\end{pmatrix}\] matrice triangulaire de diagonale constituée des valeurs propres de $u$
 et donc $A$ est semblable à $A'$. 
 
 \begin{exemple}
@@ -2560,9 +2551,9 @@ et donc $A$ est semblable à $A'$.
 
     Donc $\chi_A = X^2 (X - 15)$. 
 
-    $0$ est valeur propre double mais $\dim \ker A = 3 - \rg A = 1$ donc non diagonalisable.
+    $0$ est valeur propre double mais $\dim \Ker A = 3 - \rg A = 1$ donc non diagonalisable.
 
-    $\ker A = E_0(A) \subsetneq C_0(A) = \ker (A^2)$.
+    $\Ker A = E_0(A) \subsetneq C_0(A) = \Ker (A^2)$.
 
     $E_{15}(A) = C_{15}(A)$ de dimension 1 et base $\begin{pmatrix}
         1 \\ 1 \\ 1
@@ -2587,11 +2578,11 @@ et donc $A$ est semblable à $A'$.
         1 \\ 1 \\ 1
     \end{pmatrix}$, $e_2 = \begin{pmatrix}
         2 \\ -1 \\ 1
-    \end{pmatrix}$ et cherchons $e_3$ dans $\ker A^2$ non colinéaire à $e_2$.
+    \end{pmatrix}$ et cherchons $e_3$ dans $\Ker A^2$ non colinéaire à $e_2$.
 
     \avspace Solution 1 : Calculer $A^2$ 
 
-    \avspace Solution 2 : remarquons que $A(e_3) \in \ker A$ donc $A(e_3) $ est colinéaire à $e_2$.
+    \avspace Solution 2 : remarquons que $A(e_3) \in \Ker A$ donc $A(e_3) $ est colinéaire à $e_2$.
 
     Cherchons par exemple $e_3$ tel que $A(e_3) = e_2$ donc en notant $e_3 = \begin{pmatrix}
         x \\ y \\ z
@@ -2621,23 +2612,24 @@ et donc $A$ est semblable à $A'$.
     \end{pmatrix}$. On a donc bien une matrice triangulaire par blocs. 
 \end{exemple}
 
-\subsubsection{Complément HP : décomposition de Dunford }
+\marginenote{Histoire !}{Cette décomposition vient en fait de Jordan et Chevalley, elle est attribuée à tort à Dunford dont les travaux sont plus récents.}
 
+\subsubsection{Décomposition de Dunford - HP}
 
 Soit $u \in \mathscr L(E)$ tel que $\chi_u$ est scindé, 
 
 $\chi_u = \displaystyle \prod_{i = 1 }^{ p } (X - \lambda_i)^{m_i}$ et 
-$\forall i \in \ninter{1}{p}, \, C_{\lambda_i}(u) = \ker (u - \lambda_i \id)^{m_i}$.
+$\forall i \in \ninter{1}{p}, \, C_{\lambda_i}(u) = \Ker (u - \lambda_i \id)^{m_i}$.
 
 Alors $E = \displaystyle \bigoplus_{i = 1 }^{ p } C_{\lambda_i}(u)$ et
 en notant $\pi_1, \ldots, \pi_p$ les projecteurs associés, il existe un base adaptée $B = B_1 \cup \cdots \cup B_p$
-telle que 
-$$M_B(u) = \begin{pmatrix}
+telle que :
+\[M_B(u) = \begin{pmatrix}
     M_1 & 0 & \cdots & 0 \\
     0 & M_2 & \cdots & 0 \\
     \vdots & \vdots & \ddots & \vdots \\
     0 & 0 & \cdots & M_p
-\end{pmatrix}$$ avec $M_i = \begin{pmatrix}
+\end{pmatrix}\] avec $M_i = \begin{pmatrix}
     \lambda_i & * & \cdots & * \\
     0 & \lambda_i & \cdots & * \\
     \vdots & \vdots & \ddots & \vdots \\
@@ -2675,16 +2667,18 @@ $n_i$.
 $d$ est diagonalisable, de plus par produit par blocs, 
 $n_0 \circ d = d \circ n_0$. 
 
-
-
 \begin{theoreme}{Décomposition de Dunford}{}
     Pour $u \in \mathscr L(E)$ tel que $\chi_u$ scindé, alors il existe des endomorphismes 
-    $d, n_0 \in \mathscr L(E)$ uniques tels que 
+    $d, n_0 \in \mathscr L(E)$ uniques tels que :
     \begin{itemize}
-        \item $d$ diagonalisable
-        \item $n_0$ nilpotent
-        \item $d \circ n_0 = n_0 \circ d$
-        \item $u = d + n_0$
+        \item $d$ est diagonalisable.
+        \item $n_0$ est nilpotent.
+        \item $d \circ n_0 = n_0 \circ d$ ($d$ et $n_0$ commutent).
+        \item $u = d + n_0$.
+    \end{itemize}
+    
+    De plus :
+    \begin{itemize}
         \item $n_0 \in \K[u]$
         \item $d \in \K[u]$
     \end{itemize}

@@ -1,4 +1,3 @@
-% !TEX program = xelatex
 \section{Définitions et opérations}
 \subsection{Séries entières}
 
@@ -861,9 +860,14 @@ On a alors, en notant $\ds \forall x \in ]-R, R[, \, f(x) = \sum_{n = 0}^{+\inft
 
 \begin{xens}[Théorème des zéros isolés]
     \begin{theoreme_xens}{}{}
+        Soit $\sum_{n\ge0}a_nz^n$ une série entière non identiquement nulle de rayon de convergence $R>0$ et $f:z\mapsto\sum_{n=0}^{+\infty}a_nz^n$ défini pour $|z|<R$.\\
+        Soit $|z_0|<R$ tel que $f(z_0)=0$, alors il existe un voisinage de $z_0$ sur lequel $f$ ne s'annule pas.\\
     \end{theoreme_xens}
 
     \begin{proof}
+        Quitte à considérer $z\mapsto f(z_0+z)$, supposons que $z_0=0$.\\
+        Soit $p=\min\{n\in\mathbb N|a_n\not=0\}$ (qui est non vide car $f$ non identiquement nulle).\\
+        Alors pour $|z|<R$, $f(z)=z^p\sum_{n=p}^{+\infty}z^{n-p}a_n$, en posant $g:z\mapsto \sum_{n=p}^{+\infty}z^{n-p}a_n$, on a $g(0)\not=0$ donc par continuité de $g$ l'existence d'un voisinage sur lequel elle est non nulle, et donc $f$ est non nulle sur ce voisinage.
     \end{proof}
 \end{xens}
 

@@ -950,29 +950,12 @@ On a alors, en notant $\ds \forall x \in ]-R, R[, \, f(x) = \sum_{n = 0}^{+\inft
     \end{proposition_xens}
     
     \begin{proof}
-        Soient $\theta \in \mathbb{R}$ et $z \in \mathbb{C}$ tels que $|z| < R$. La série $\sum a_p z^p$ étant absolument convergente, la famille $\left(a_p \overline{a_q} z^p \overline{z}^q e^{i(p-q)\theta}\right)_{p,q}$ est sommable puisque :
+        $\left|f\left(r e^{i\theta}\right)\right|^2 = f\left(r e^{i\theta}\right) \overline{f\left(r e^{i\theta}\right)} = \left(\sum_{n=0}^{+\infty} a_n r^n e^{in\theta}\right) \left(\sum_{k=0}^{+\infty} \overline{a_k} r^k e^{-ik\theta}\right)$\\
+        Donc le segment $[0, 2\pi]$ étant borné et les fonctions continues, la convergence uniforme autorise l'interversion entre la somme et l'intégrale :
         \[
-        \sum_{p,q} \left| a_p \overline{a_q} z^p \overline{z}^q e^{i(p-q)\theta} \right| = \sum_{p,q} |a_p z^p| |a_q z^q| = \left( \sum_{p} |a_p z^p| \right)^2 < +\infty.
+        \int_{0}^{2\pi} \left| f(re^{i\theta}) \right|^{2} \, \mathrm{d}\theta = \sum_{n=0}^{+\infty} a_{n} r^{n} \int_{0}^{2\pi} e^{in\theta} \overline{f(re^{i\theta})} \, \mathrm{d}\theta
         \]
-        Par produit de Cauchy (ou théorème de Fubini), on peut donc développer :
-        \begin{align*}
-        \left|f\left(ze^{i\theta}\right)\right|^2
-        &= \left( \sum_{p} a_p z^p e^{ip\theta} \right) \left( \sum_{q} \overline{a_q} \overline{z}^q e^{-iq\theta} \right) \\
-        &= \sum_{p,q} a_p \overline{a_q} z^p \overline{z}^q e^{i(p-q)\theta} \\
-        &= \sum_{p} |a_p|^2 |z|^{2p} + \sum_{p \neq q} a_p \overline{a_q} z^p \overline{z}^q e^{i(p-q)\theta}.
-        \end{align*}
-
-        De plus, l'interversion somme-intégrale ci-dessous est justifiée par le théorème de Fubini, car :
-        \[
-        \sum_{p \neq q} \int_{0}^{2\pi} \left| a_p \overline{a_q} z^p \overline{z}^q e^{i(p-q)\theta} \right| \mathrm{d}\theta \leq 2\pi \sum_{p,q} |a_p z^p| |a_q z^q| = 2\pi \left( \sum_{p} |a_p z^p| \right)^2 < +\infty.
-        \]
-        En intégrant sur $[0, 2\pi]$, il vient alors :
-        \begin{align*}
-        \int_{0}^{2\pi} \left|f\left(ze^{i\theta}\right)\right|^2 \, \mathrm{d}\theta
-        &= 2\pi \sum_{p} |a_p|^2 |z|^{2p} + \sum_{p \neq q} a_p \overline{a_q} z^p \overline{z}^q \underbrace{\int_{0}^{2\pi} e^{i(p-q)\theta} \, \mathrm{d}\theta}_{=\, 0 \text{ car } p \neq q} \\
-        &= 2\pi \sum_{p} |a_p|^2 |z|^{2p}.
-        \end{align*}
-
+        Ce qui donne le résultat par la formule de Cauchy.
     \end{proof}
 
     Complément fait à partir du poly sur les séries entières de Marc Sage, trouvable facilement sur internet.

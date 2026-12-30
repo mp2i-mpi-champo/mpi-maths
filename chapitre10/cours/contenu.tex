@@ -1,16 +1,17 @@
+% !TEX program = xelatex
 \section{Définitions et opérations}
 \subsection{Séries entières}
 
 \begin{definition}{Série entière complexe}{}
     Soit $(a_n)$ une suite complexe. On définit la \textbf{série entière} de variable 
-    complexe de coefficients $(a_n)$ notée $\displaystyle \sum_{n \geqslant 0} a_n z^n$ comme étant la série de fonctions 
-    $\displaystyle \sum_{n \geqslant 0} u_n$ où :
+    complexe de coefficients $(a_n)$ notée $\ds \sum_{n \geqslant 0} a_n z^n$ comme étant la série de fonctions 
+    $\ds \sum_{n \geqslant 0} u_n$ où :
     \[\forall n \in \N, \, \fonction{u_n}{\C}{\C}{z}{a_n z^n}\]
 \end{definition}
 
 \begin{definition}{Série entière réelle}{}
-    On définit la série entière de variable réelle $\displaystyle \sum_{n \geqslant 0} a_n x^n$ comme étant la série de fonctions
-    $\displaystyle \sum_{n \geqslant 0} v_n$ où $\forall n \in \N, \, \fonction{v_n}{\R}{\C}{x}{a_n x^n}$.
+    On définit la série entière de variable réelle $\ds \sum_{n \geqslant 0} a_n x^n$ comme étant la série de fonctions
+    $\ds \sum_{n \geqslant 0} v_n$ où $\forall n \in \N, \, \fonction{v_n}{\R}{\C}{x}{a_n x^n}$.
 \end{definition}
 
 \subsection{Lemme d'Abel}
@@ -136,10 +137,10 @@
         \item $\sum_{n \geqslant 1} \frac{z^n} n$ et alors $R_a = 1$, et on montre que pour 
         $\theta \in ]0, 2 \pi[, \, \sum_{n \geqslant 1} \frac{e^{i n \theta}}{n}$ converge par une transformation d'Abel.
 
-        En effet, en posant $\forall n \in \N^*, \, v_n = \displaystyle \sum_{k = 0 }^{n } e^{i k \theta} = \frac{1 - e^{i (n + 1) \theta}}{1 - e^{i \theta}}$
+        En effet, en posant $\forall n \in \N^*, \, v_n = \ds \sum_{k = 0 }^{n } e^{i k \theta} = \frac{1 - e^{i (n + 1) \theta}}{1 - e^{i \theta}}$
         car $c = e^{i \theta} \neq 1$. 
     
-        Donc $\displaystyle \left| v_n \right| \leqslant \frac 2 {\left| 1 - e ^{i \theta} \right|}$ bornée.
+        Donc $\ds \left| v_n \right| \leqslant \frac 2 {\left| 1 - e ^{i \theta} \right|}$ bornée.
         \begin{align*}
             S_n & = \sum_{k = 1}^n \frac{e^{i k \theta}} k \\
             & = \sum_{k = 1}^n \left(v_k - v_{k - 1}\right) \frac 1 k \\
@@ -161,9 +162,9 @@
 
 \begin{exemple}
     \begin{itemize}
-        \item Pour $\displaystyle \sum x^n$, $R_a = 1$ et $A = ]-1, 1[$.
-        \item Pour $\displaystyle \sum \frac{x^n}{n^2}$, $R_a = 1$ et $A = [ -1, 1 ]$.
-        \item Pour $\displaystyle \sum \frac{x^n}{n}$, $R_a = 1$ et $A = [ -1, 1 [ $.
+        \item Pour $\ds \sum x^n$, $R_a = 1$ et $A = ]-1, 1[$.
+        \item Pour $\ds \sum \frac{x^n}{n^2}$, $R_a = 1$ et $A = [ -1, 1 ]$.
+        \item Pour $\ds \sum \frac{x^n}{n}$, $R_a = 1$ et $A = [ -1, 1 [ $.
     \end{itemize}
 \end{exemple}
 
@@ -191,7 +192,7 @@ On a déjà établi deux moyens de le calculer :
     Pour $\rho > 0$, on étudie le caractère borné de la suite $(|a_n| \rho^n)$.
 
     \item Par la proposition 10.3 :
-    Si pour $z_0 \in \C, \, \displaystyle \sum a_n z_0^n$ converge, alors $R_a \geqslant |z_0|$.
+    Si pour $z_0 \in \C, \, \ds \sum a_n z_0^n$ converge, alors $R_a \geqslant |z_0|$.
 
     Si $\sum a_n z_0^n$ diverge, alors $R_a \leqslant |z_0|$.
 \end{enumerate}
@@ -229,7 +230,7 @@ En voici deux autres :
     Soit $\sum_{n \geqslant 0} a_n z^n$ une série entière. On suppose que : 
     \begin{itemize}
         \item $a_n \neq 0$ à partir d'un certain rang.
-        \item $\displaystyle \left| \frac{a_{n + 1}}{a_n} \right| \to L \in \overline{\R}$.
+        \item $\ds \left| \frac{a_{n + 1}}{a_n} \right| \to L \in \overline{\R}$.
     \end{itemize}
 
     Alors :
@@ -256,7 +257,7 @@ En voici deux autres :
 
     \uline{Si $L = +\infty$ :} 
 
-    \avspace $\displaystyle \left| \frac{u_{n + 1}}{u_n } \right| \to + \infty$ donc la série diverge 
+    \avspace $\ds \left| \frac{u_{n + 1}}{u_n } \right| \to + \infty$ donc la série diverge 
     pour tout $\rho > 0$ donc $R_a = 0$.
 \end{proof}
 
@@ -303,7 +304,7 @@ En voici deux autres :
     de d'Alembert à la série numérique $\sum_{n \geqslant 0} a_n \rho^{2n}$ où $\rho > 0$.
 
     Si $\left| \frac{a_{n + 1}}{a_n} \right| \to l$ on a alors 
-    $\displaystyle \left| \frac{a_{n + 1} \rho^{2(n + 1)}}{a_n \rho^{2n}} \right| \to L \rho^2$. 
+    $\ds \left| \frac{a_{n + 1} \rho^{2(n + 1)}}{a_n \rho^{2n}} \right| \to L \rho^2$. 
 
     Si $\rho < \frac 1 {\sqrt L}$, $L \rho^2 < 1$ donc la série converge donc $R_a \geqslant \frac 1 {\sqrt L}$.
 
@@ -365,7 +366,7 @@ En voici deux autres :
     de rayons de convergence respectifs $R_a > 0$ et $R_b > 0$. On définit la série entière produit de Cauchy 
     de ces séries par :
     \[\sum_{n \geqslant 0} c_n z^n\] 
-    où $\displaystyle \forall n \in \N, \, c_n = \sum_{k = 0}^n a_k b_{n - k}$.
+    où $\ds \forall n \in \N, \, c_n = \sum_{k = 0}^n a_k b_{n - k}$.
 
     Alors $R_c \geqslant \min(R_a, R_b)$ et $\forall z \in \C$ tel que $|z| < \min(R_a, R_b)$, 
     \[\sum_{n = 0}^{+\infty} c_n z^n = \left( \sum_{n = 0}^{+\infty} a_n z^n \right) \left( \sum_{n = 0}^{+\infty} b_n z^n \right)\]
@@ -475,11 +476,11 @@ disques ouverts et fermés... ko}
 
     Soit $z_0 \in \C$ tel que $|z_0| < R_a$.
 
-    Posons $\displaystyle R = \frac{|z_0| + R_a }{2 }$, on a alors $|z_0| < R < R_a$.
+    Posons $\ds R = \frac{|z_0| + R_a }{2 }$, on a alors $|z_0| < R < R_a$.
 
     Alors par le théorème la série entière converge normalement sur $B'(0, R)$ 
     or $\forall n \in \N, \, z \mapsto a_n z^n$ est continue sur ce disque donc 
-    $\displaystyle f : z \mapsto \sum_{n = 0}^{+\infty} a_n z^n$ est limite uniforme de fonctions continues 
+    $\ds f : z \mapsto \sum_{n = 0}^{+\infty} a_n z^n$ est limite uniforme de fonctions continues 
     donc continue sur $B'(0, R)$ en particulier en $z_0$.
 
 
@@ -537,13 +538,13 @@ disques ouverts et fermés... ko}
     (Hors programme)
 
     On va montrer que la convergence est uniforme sur $[0, R_a]$. Posons pour $x \in [0, R_a]$, 
-    $\displaystyle R_n(x) = \sum_{k = n + 1}^{+\infty} a_k x^k$. La série converge en $R_a$. 
+    $\ds R_n(x) = \sum_{k = n + 1}^{+\infty} a_k x^k$. La série converge en $R_a$. 
 
-    Notons $\displaystyle r_n = \sum_{k = n + 1}^{+\infty} a_k R_a^k$. 
+    Notons $\ds r_n = \sum_{k = n + 1}^{+\infty} a_k R_a^k$. 
 
     Remarquons que $a_n R_a^n = r_{n - 1} - r_n$. 
 
-    Donc $\displaystyle \forall x, \, R_n(x) = \sum_{k = n + 1}^{+\infty} \frac{(r_{k - 1} - r_k)}{R_a^k } x^k$. 
+    Donc $\ds \forall x, \, R_n(x) = \sum_{k = n + 1}^{+\infty} \frac{(r_{k - 1} - r_k)}{R_a^k } x^k$. 
     
     Pour $N \geqslant n + 1$, on a
 
@@ -687,7 +688,7 @@ disques ouverts et fermés... ko}
 \end{corollaire}
 
 \begin{proof}
-    Posons $\displaystyle \forall x \in ]0, \alpha[, \, f(x) = \sum_{n = 0}^{+\infty} a_n x^n = \sum_{n = 0}^{+\infty} b_n x^n$. 
+    Posons $\ds \forall x \in ]0, \alpha[, \, f(x) = \sum_{n = 0}^{+\infty} a_n x^n = \sum_{n = 0}^{+\infty} b_n x^n$. 
 
     Ce sont des sommes de séries entières donc continues en $0$, donc l'égalité est vraie en 
     $x = 0$. Par ailleurs, ce sont des sommes de séries entières de rayon de convergence 
@@ -715,14 +716,14 @@ disques ouverts et fermés... ko}
     On cherche une solution à l'équation différentielle $x y'' + 3 y' + x^3 y = 0$ équation différentielle linéaire homogène 
     du second ordre à coefficients non constants polynomiaux. 
 
-    On cherche une solution somme d'une série entière $\displaystyle y(x) = \sum_{n = 0}^{+\infty} a_n x^n$
+    On cherche une solution somme d'une série entière $\ds y(x) = \sum_{n = 0}^{+\infty} a_n x^n$
     de rayon de convergence $R > 0$.
 
     Soit $y $ une telle série entière. Sa somme est de classe $\mathscr {C}^\infty$ et 
-    $\displaystyle \forall x \in ]-R, R[$, 
+    $\ds \forall x \in ]-R, R[$, 
     
-    \[\displaystyle y'(x) = \sum_{n = 1}^{+\infty} n a_n x^{n - 1} ~ \text{et} ~
-    \displaystyle y''(x) = \sum_{n = 2}^{+\infty} n (n - 1) a_n x^{n - 2}\]
+    \[\ds y'(x) = \sum_{n = 1}^{+\infty} n a_n x^{n - 1} ~ \text{et} ~
+    \ds y''(x) = \sum_{n = 2}^{+\infty} n (n - 1) a_n x^{n - 2}\]
     Donc :
     \begin{align*}
         G(x) & = xy''(x) + 3y'(x) + x^3y(x) \\
@@ -842,15 +843,15 @@ disques ouverts et fermés... ko}
     le sont aussi. 
 \end{proposition}
 
-On a alors, en notant $\displaystyle \forall x \in ]-R, R[, \, f(x) = \sum_{n = 0}^{+\infty} a_n x^n$ et
-    $\displaystyle \forall x \in ]-R, R[, \, g(x) = \sum_{n = 0}^{+\infty} b_n x^n$ alors 
+On a alors, en notant $\ds \forall x \in ]-R, R[, \, f(x) = \sum_{n = 0}^{+\infty} a_n x^n$ et
+    $\ds \forall x \in ]-R, R[, \, g(x) = \sum_{n = 0}^{+\infty} b_n x^n$ alors 
     
     \begin{itemize}
-        \item $\displaystyle (f + g)(x) = \sum_{n = 0}^{+\infty} (a_n + b_n) x^n$, 
-        \item $\displaystyle (\alpha f)(x) = \sum_{n = 0}^{+\infty} \alpha a_n x^n$,
-        \item $\displaystyle (fg)(x) = \sum_{n = 0}^{+\infty} c_n x^n$ où $\displaystyle c_n = \sum_{k = 0}^n a_k b_{n - k}$,
-        \item $\displaystyle f'(x) = \sum_{n = 1}^{+\infty} n a_n x^{n - 1}$
-        \item $\displaystyle \int_0^x f(t) dt = \sum_{n = 0}^{+\infty} \frac{a_n}{n + 1} x^{n + 1}$
+        \item $\ds (f + g)(x) = \sum_{n = 0}^{+\infty} (a_n + b_n) x^n$, 
+        \item $\ds (\alpha f)(x) = \sum_{n = 0}^{+\infty} \alpha a_n x^n$,
+        \item $\ds (fg)(x) = \sum_{n = 0}^{+\infty} c_n x^n$ où $\ds c_n = \sum_{k = 0}^n a_k b_{n - k}$,
+        \item $\ds f'(x) = \sum_{n = 1}^{+\infty} n a_n x^{n - 1}$
+        \item $\ds \int_0^x f(t) dt = \sum_{n = 0}^{+\infty} \frac{a_n}{n + 1} x^{n + 1}$
     \end{itemize}
 
 \begin{proof}
@@ -858,16 +859,24 @@ On a alors, en notant $\displaystyle \forall x \in ]-R, R[, \, f(x) = \sum_{n = 
     $[0, x]$ pour l'intégration.
 \end{proof}
 
+\begin{xens}[Théorème des zéros isolés]
+    \begin{theoreme_xens}{}{}
+    \end{theoreme_xens}
+
+    \begin{proof}
+    \end{proof}
+\end{xens}
+
 \subsection{Développements classiques sur \texorpdfstring{$\R$}{R} }
 
 \begin{proposition}{}{}
     Pour $\alpha \in \C, \forall x \in \R$ : 
     \begin{itemize}
-        \item $\displaystyle e^{\alpha x} = \sum_{n = 0}^{+\infty} \frac{(\alpha x)^n}{n!}$,
-        \item $\displaystyle \cos(x) = \sum_{n = 0}^{+\infty} (-1)^n \frac{x^{2n}}{(2n)!}$,
-        \item $\displaystyle \sin(x) = \sum_{n = 0}^{+\infty} (-1)^n \frac{x^{2n + 1}}{(2n + 1)!}$,
-        \item $\displaystyle \operatorname{ch } (x) = \sum_{n = 0}^{+\infty} \frac{x^{2n}}{(2n)!}$,
-        \item $\displaystyle \operatorname{sh } (x) = \sum_{n = 0}^{+\infty} \frac{x^{2n + 1}}{(2n + 1)!}$
+        \item $\ds e^{\alpha x} = \sum_{n = 0}^{+\infty} \frac{(\alpha x)^n}{n!}$,
+        \item $\ds \cos(x) = \sum_{n = 0}^{+\infty} (-1)^n \frac{x^{2n}}{(2n)!}$,
+        \item $\ds \sin(x) = \sum_{n = 0}^{+\infty} (-1)^n \frac{x^{2n + 1}}{(2n + 1)!}$,
+        \item $\ds \operatorname{ch } (x) = \sum_{n = 0}^{+\infty} \frac{x^{2n}}{(2n)!}$,
+        \item $\ds \operatorname{sh } (x) = \sum_{n = 0}^{+\infty} \frac{x^{2n + 1}}{(2n + 1)!}$
     \end{itemize}
     et donc de rayon $R = + \infty$.
 \end{proposition}
@@ -876,13 +885,13 @@ On a alors, en notant $\displaystyle \forall x \in ]-R, R[, \, f(x) = \sum_{n = 
 \begin{proposition}{}{}
     $\forall x \in ]-1, 1[$ : 
     \begin{itemize}
-        \item $\displaystyle \frac 1 {1 - x} = \sum_{n = 0}^{+\infty} x^n$,
-        \item $\displaystyle \frac 1 { 1 + x} = \sum_{n = 0}^{+\infty} (-1)^n x^n$,
-        \item $\displaystyle \ln(1 - x) = - \sum_{n = 1}^{+\infty} \frac{x^n}{n}$,
-        \item $\displaystyle \ln(1 + x) = \sum_{n = 1}^{+\infty} (-1)^{n + 1} \frac{x^n}{n}$,
-        \item $\displaystyle \arctan(x) = \sum_{n = 0}^{+\infty} (-1)^n \frac{x^{2n + 1}}{2n + 1}$
+        \item $\ds \frac 1 {1 - x} = \sum_{n = 0}^{+\infty} x^n$,
+        \item $\ds \frac 1 { 1 + x} = \sum_{n = 0}^{+\infty} (-1)^n x^n$,
+        \item $\ds \ln(1 - x) = - \sum_{n = 1}^{+\infty} \frac{x^n}{n}$,
+        \item $\ds \ln(1 + x) = \sum_{n = 1}^{+\infty} (-1)^{n + 1} \frac{x^n}{n}$,
+        \item $\ds \arctan(x) = \sum_{n = 0}^{+\infty} (-1)^n \frac{x^{2n + 1}}{2n + 1}$
         \item Soit $\alpha \in \R \setminus \N, $
-        $\displaystyle (1 + x)^\alpha =  1 + \sum_{n = 1}^{+\infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1)}{n! } x^n$
+        $\ds (1 + x)^\alpha =  1 + \sum_{n = 1}^{+\infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1)}{n! } x^n$
     \end{itemize}
     et donc de rayon de convergence $R = 1$.
 \end{proposition}
@@ -904,7 +913,7 @@ On a alors, en notant $\displaystyle \forall x \in ]-R, R[, \, f(x) = \sum_{n = 
     \end{align*}
     Donc la série $\sum a_n x^n$ a pour rayon de convergence $R = 1$.
 
-    Posons $\displaystyle \forall x \in ]-1, 1[, \, g(x) = 1 + \sum_{n = 1}^{+\infty} a_n x^n$. 
+    Posons $\ds \forall x \in ]-1, 1[, \, g(x) = 1 + \sum_{n = 1}^{+\infty} a_n x^n$. 
     $g(0) = 1 = (1 + 0)^\alpha = f(0)$ où $f(x) = (1 + x)^\alpha$. 
 
     De plus, $f$ est $\mathscr C^1$ et $\forall x \in ]-1, 1[, \, f'(x) = \alpha (1 + x)^{\alpha - 1} = \frac \alpha {1 + x} f(x)$.
@@ -915,7 +924,7 @@ On a alors, en notant $\displaystyle \forall x \in ]-R, R[, \, f(x) = \sum_{n = 
     \[g'(x) = \sum_{n = 1 }^{+ \infty  } \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1) x^{n - 1}}{(n - 1 )! }\] car série entière 
     Donc :
     \begin{align*}
-        (1 + x) g'(x) & = \displaystyle \sum_{n = 1}^{+\infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1) x^{n - 1}}{(n - 1)!} + \sum_{n = 1}^{+\infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1) }{(n - 1)!} x^n \\
+        (1 + x) g'(x) & = \ds \sum_{n = 1}^{+\infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1) x^{n - 1}}{(n - 1)!} + \sum_{n = 1}^{+\infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1) }{(n - 1)!} x^n \\
         & = \sum_{p = 0 }^{+ \infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - p)}{p!} x^p + \sum_{n = 1 }^{+ \infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1)}{(n - 1)!} x^n \\
         & = \alpha + \sum_{n = 1 }^{+ \infty} \frac{\alpha (\alpha - 1) \cdots (\alpha - n + 1)}{n! } (\alpha - n + n) x^n \\
         & = \alpha g(x)
@@ -923,3 +932,44 @@ On a alors, en notant $\displaystyle \forall x \in ]-R, R[, \, f(x) = \sum_{n = 
 
     Donc $g$ satisfait au même problème de Cauchy que $f$ donc $g = f$ 
 \end{proof}
+
+\begin{xens}[Les formules de Cauchy]
+    Ces formules apparaissent aussi régulièrement dans les sujets mine ponts et centrale.
+    \begin{proposition_xens}{formule de Cauchy}{}
+        Soit $\sum_{n\ge0}a_nz^n$ une série entière de rayon de convergence $R>0$ et $f:z\mapsto\sum_{n=0}^{+\infty}a_nz^n$ défini pour $|z|<R$.\\
+        Alors $\forall n \in \mathbb N, \forall |z|<R, a_nz^n = \frac 1 {2\pi} \ds\int_0^{2\pi}f(ze^{i\theta})e^{-in\theta}d\theta$
+    \end{proposition_xens}
+
+    \begin{proposition_xens}{formule de Perceval}{}
+        Soit $\sum_{n\ge0}a_nz^n$ une série entière de rayon de convergence $R>0$ et $f:z\mapsto\sum_{n=0}^{+\infty}a_nz^n$ défini pour $|z|<R$.\\
+        Soit $|z|<R$, $\sum_{n=0}^{+\infty}a_n^2z^{2n} = \frac 1 {2\pi} \ds \int_0^{2\pi} |f(ze^{i\theta})|^2d\theta $\\
+    \end{proposition_xens}
+    
+    \begin{proof}
+        Soient $\theta \in \mathbb{R}$ et $z \in \mathbb{C}$ tels que $|z| < R$. La série $\sum a_p z^p$ étant absolument convergente, la famille $\left(a_p \overline{a_q} z^p \overline{z}^q e^{i(p-q)\theta}\right)_{p,q}$ est sommable puisque :
+        \[
+        \sum_{p,q} \left| a_p \overline{a_q} z^p \overline{z}^q e^{i(p-q)\theta} \right| = \sum_{p,q} |a_p z^p| |a_q z^q| = \left( \sum_{p} |a_p z^p| \right)^2 < +\infty.
+        \]
+        Par produit de Cauchy (ou théorème de Fubini), on peut donc développer :
+        \begin{align*}
+        \left|f\left(ze^{i\theta}\right)\right|^2
+        &= \left( \sum_{p} a_p z^p e^{ip\theta} \right) \left( \sum_{q} \overline{a_q} \overline{z}^q e^{-iq\theta} \right) \\
+        &= \sum_{p,q} a_p \overline{a_q} z^p \overline{z}^q e^{i(p-q)\theta} \\
+        &= \sum_{p} |a_p|^2 |z|^{2p} + \sum_{p \neq q} a_p \overline{a_q} z^p \overline{z}^q e^{i(p-q)\theta}.
+        \end{align*}
+
+        De plus, l'interversion somme-intégrale ci-dessous est justifiée par le théorème de Fubini, car :
+        \[
+        \sum_{p \neq q} \int_{0}^{2\pi} \left| a_p \overline{a_q} z^p \overline{z}^q e^{i(p-q)\theta} \right| \mathrm{d}\theta \leq 2\pi \sum_{p,q} |a_p z^p| |a_q z^q| = 2\pi \left( \sum_{p} |a_p z^p| \right)^2 < +\infty.
+        \]
+        En intégrant sur $[0, 2\pi]$, il vient alors :
+        \begin{align*}
+        \int_{0}^{2\pi} \left|f\left(ze^{i\theta}\right)\right|^2 \, \mathrm{d}\theta
+        &= 2\pi \sum_{p} |a_p|^2 |z|^{2p} + \sum_{p \neq q} a_p \overline{a_q} z^p \overline{z}^q \underbrace{\int_{0}^{2\pi} e^{i(p-q)\theta} \, \mathrm{d}\theta}_{=\, 0 \text{ car } p \neq q} \\
+        &= 2\pi \sum_{p} |a_p|^2 |z|^{2p}.
+        \end{align*}
+
+    \end{proof}
+
+    Complément fait à partir du poly sur les séries entières de Marc Sage, trouvable facilement sur internet.
+\end{xens}

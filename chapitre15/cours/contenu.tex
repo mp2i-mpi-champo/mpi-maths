@@ -1,4 +1,3 @@
-% !TEX program = xelatex
 Dans tout le chapitre, $\K = \R$ ou $\C$. 
 
 \section*{Préambule}
@@ -331,11 +330,11 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$.
 \begin{xens}[La première formule de la moyenne]
     Une manière "classique" de prouver l'exemple précédent est d'utiliser la proposition suivante, qui est de manière général très utile pour s'occuper de certaines intégrales.
     \begin{proposition_xens}{}{}
-        Soit $I=[a,b]\subset \mathbb R$, $f$ continu sur $I$, $g$ continue par morceaux et positive sur $I$.\\
-        Alors il existe $c$ dans $I$ tel que $\int_a^bfg=f(c)\int_a^bg$
+        Soit $I=[a,b]\subset \mathbb R$, $f$ continue sur $I$, $g$ continue par morceaux et positive sur $I$.\\
+        Alors il existe $c$ dans $I$ tel que $\ds \int_a^bfg=f(c)\ds \int_a^bg$
     \end{proposition_xens}
     \begin{proof}
-    Soit $m=\inf_{t\in I} f(t), M=\sup_{t\in I} f(t)$, si $\int_a^bg=0$ c'est évident, sinon $m\int_a^bg\le\int_a^bfg\le M\int_a^bg$ et on conclut avec le TVI.
+    Soit $m=\ds\inf_{t\in I} f(t), M=\sup_{t\in I} f(t)$, si $\ds \int_a^bg=0$ c'est évident, sinon $m\ds \int_a^bg\le\ds\int_a^bfg\le M\ds\int_a^bg$ et on conclut avec le TVI.
     \end{proof}
 \end{xens}
 

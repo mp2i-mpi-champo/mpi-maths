@@ -1,3 +1,4 @@
+% !TEX program = xelatex
 Dans tout le chapitre, $\K = \R$ ou $\C$. 
 
 \section*{Préambule}
@@ -303,6 +304,17 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$.
 
     Donc $\ds \int_{1 }^{+ \infty   } \left| \frac{\sin t }{t } \right| \dt$ diverge.
 \end{exemple}
+
+\begin{xens}[La première formule de la moyenne]
+    Une manière "classique" de prouver l'exemple précédent est d'utiliser la proposition suivante, qui est de manière général très utile pour s'occuper de certaines intégrales.
+    \begin{proposition_xens}{}{}
+        Soit $I=[a,b]\subset \mathbb R$, $f$ continu sur $I$, $g$ continue par morceaux et positive sur $I$.\\
+        Alors il existe $c$ dans $I$ tel que $\int_a^bfg=f(c)\int_a^bg$
+    \end{proposition_xens}
+    \begin{proof}
+    Soit $m=\inf_{t\in I} f(t), M=\sup_{t\in I} f(t)$, si $\int_a^bg=0$ c'est évident, sinon $m\int_a^bg\le\int_a^bfg\le M\int_a^bg$ et on conclut avec le TVI.
+    \end{proof}
+\end{xens}
 
 
 
@@ -805,7 +817,43 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$.
     Donc $A = 0$. 
 \end{exemple}
 
+\begin{xens}[Règles de Bioche]
+    Les règles de Bioches est une méthode pour calculer les intégrales de type $\int R(\sin(t),\cos(t))$ avec $R$ une fraction rationelle en deux variables.\\
+    Elle est à privilégier face à la technique de l'angle moitié car souvent moins couteuse.\\
+    Elle sert aussi pour une fraction rationelle de trigonométrie hyperbolique, il suffit de considérer l'intégrale en trigonométrie classique, appliquer les règles, et repasser en trigonométrie hyperbolique (évidement, ne pas le rédiger comme cela, c'est une heuristique).\\
+    \begin{itemize}
+    \item si $R(\sin x, \cos x)\,\mathrm{d}x$ reste inchangé en changeant $x$ en $\pi - x$, on pose $t = \sin x$ ;
+    \item si $R(\sin x, \cos x)\,\mathrm{d}x$ reste inchangé en changeant $x$ en $-x$, on pose $t = \cos x$ ;
+    \item si $R(\sin x, \cos x)\,\mathrm{d}x$ reste inchangé en changeant $x$ en $\pi + x$, on pose $t = \tan x$.
+\end{itemize}
 
+N'oublie pas que le terme $\mathrm{d}x$ doit faire partie de l'expression invariante !
+
+    \begin{exemple_xens}
+    \[
+        I = \int \frac{\sin^3 x}{1 + \cos^2 x}\,\mathrm{d}x
+    \]
+
+    Posons $\omega(x) = \frac{\sin^3 x}{1 + \cos^2 x}\,\mathrm{d}x$ et testons l'invariance en remplaçant $x$ par $-x$ :
+    \begin{align*}
+        \omega(-x) &= \frac{\sin^3(-x)}{1 + \cos^2(-x)}\,\mathrm{d}(-x) \\
+                   &= \frac{(-\sin x)^3}{1 + (\cos x)^2}\,(-\mathrm{d}x) \\
+                   &= \frac{-\sin^3 x}{1 + \cos^2 x}\,(-\mathrm{d}x) \\
+                   &= \frac{\sin^3 x}{1 + \cos^2 x}\,\mathrm{d}x = \omega(x).
+    \end{align*}
+
+    L'expression reste inchangée : d'après les règles de Bioche, on effectue le changement de variable $t = \cos x$ (d'où $\mathrm{d}t = -\sin x\,\mathrm{d}x$) :
+    \begin{align*}
+        I &= \int \frac{\sin^2 x}{1 + \cos^2 x} \sin x\,\mathrm{d}x \\
+          &= \int \frac{1 - \cos^2 x}{1 + \cos^2 x} (-\mathrm{d}t) \\
+          &= \int \frac{t^2 - 1}{t^2 + 1}\,\mathrm{d}t \\
+          &= \int \left(1 - \frac{2}{t^2 + 1}\right)\mathrm{d}t \\
+          &= t - 2\arctan(t) + C \\
+          &= \cos x - 2\arctan(\cos x) + C \quad (C \in \mathbb{R}).
+    \end{align*}
+    \end{exemple_xens}
+
+\end{xens}
 
 \subsection{Propriétés des fonctions intégrables }
 
@@ -887,6 +935,32 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$.
     $f = 0$.
 \end{proof}
 
+\begin{xens}[Critère d'Abel]
+    \begin{proposition_xens}{Critère de Cauchy intégrale}{}
+        Soit $a,b\in\mathbb R, a<b$, $f$ continue par morceau sur $[a,b[$ alors $f$ est intégrable sur $[a,b]$ ssi $\forall \varepsilon >0, \exists A \in [a,b[, \forall [x,y] \subset [A,b[, \int_x^y|f|<\varepsilon$
+    \end{proposition_xens}
+
+    \begin{proposition_xens}{Deuxième formule de la moyenne}{}
+        Soit $f:[a,b]\to\mathbb R$ de classe $\mathscr C^1$, positive et décroissante, $g:[a,b]\to\mathbb R$ continue par morceau, alors il existe $c\in[a,b]$ tel que $\int_a^bfg=f(a)\int_a^cg$
+    \end{proposition_xens}
+
+    \begin{proof}
+    Soit $G:t\to\int_a^tg$, $m=\inf_{G\in [a,b]} f(t), M=\sup_{G\in [a,b]} f(t)$.\\
+    Si on montre $f(a)m\le\int_a^bfg\le f(a)M$, on a le résultat par le TVI, $G$ étant continue.\\
+    $\int_a^bfg=[Gf]_a^b-\int_a^bGf'=G(b)f(b)-\int_a^bGf'$\\
+    Hors $f(b)m\le G(b)f(b) \le f(b)M$
+    et $m(f(a)-f(b))\le -\int_a^bGf'\le M(f(a)-f(b))$\\
+    donc en aditionant les deux inégalités on trouve le résulat recherché.
+    \end{proof}
+
+    \begin{theoreme_xens}{Critère d'Abel}{}
+        Soit $I=[a,b[\subset \mathbb R$, $f:I\to \mathbb R$ de classe $\mathscr C^1$, décroissante et de limite nulle en $b$, $g:I\to\mathbb R$ continue tel que il existe $M$, majorant de $x\mapsto \int_a^xg$ sur $I$.\\
+        Alors $\int_Ifg$ est convergente.
+    \end{theoreme_xens}
+    \begin{proof}
+        C'est une simple application de la deuxième formule de la moyenne combinée au critère de Cauchy intégrale
+    \end{proof}
+\end{xens}
 
 \subsection{Intégration des relations de comparaison}
 
